@@ -24,7 +24,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_19",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_005",
   "premium": true,
@@ -204,7 +204,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_31",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_063",
   "premium": true,
@@ -384,7 +384,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_43",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_090",
   "premium": true,
@@ -518,7 +518,7 @@ const CREATIVE_RECIPES70=[
   "method": "炒める",
   "ingredients": [
    "egg_12",
-   "goods_3",
+   "crop_0",
    "crop_5"
   ],
   "art": "recipe67_015",
@@ -593,7 +593,7 @@ const CREATIVE_RECIPES70=[
   "method": "煮る",
   "ingredients": [
    "egg_17",
-   "goods_3",
+   "crop_0",
    "crop_5"
   ],
   "art": "tomatoOmelet",
@@ -668,7 +668,7 @@ const CREATIVE_RECIPES70=[
   "method": "焼く",
   "ingredients": [
    "egg_22",
-   "goods_3",
+   "crop_0",
    "crop_5"
   ],
   "art": "friedEgg",
@@ -789,7 +789,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "milk_11",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_049",
   "premium": true,
@@ -969,7 +969,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "milk_17",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_037",
   "premium": true,
@@ -1149,7 +1149,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "milk_23",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_023",
   "premium": true,
@@ -1269,7 +1269,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "rare_2",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_037",
   "premium": false,
@@ -2364,7 +2364,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_3",
    "crop_5",
-   "goods_3"
+   "crop_0"
   ],
   "art": "recipe67_050",
   "premium": false,
@@ -2454,7 +2454,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_1",
    "crop_5",
-   "goods_3"
+   "crop_0"
   ],
   "art": "recipe67_050",
   "premium": false,
@@ -2469,7 +2469,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_2",
    "crop_5",
-   "goods_3"
+   "crop_0"
   ],
   "art": "recipe67_065",
   "premium": false,
@@ -2559,7 +2559,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_0",
    "crop_5",
-   "goods_3"
+   "crop_4"
   ],
   "art": "recipe67_065",
   "premium": false,
@@ -3023,7 +3023,7 @@ const CREATIVE_RECIPES70=[
   "method": "煮る",
   "ingredients": [
    "egg_2",
-   "goods_3",
+   "crop_0",
    "crop_5"
   ],
   "art": "tomatoOmelet",
@@ -3082,7 +3082,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_5",
    "egg_0",
    "milk_0"
   ],
@@ -3092,12 +3092,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_207",
-  "name": "小麦粉のサンド",
+  "name": "小麦のサンド",
   "group": "bread",
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_2",
+   "crop_0",
    "fruit_0",
    "crop_4"
   ],
@@ -3127,7 +3127,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_0",
    "crop_4"
   ],
@@ -3137,12 +3137,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_210",
-  "name": "小麦粉の焼きパン",
+  "name": "とうもろこしの焼きパン",
   "group": "bread",
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "pork_0",
    "crop_3"
   ],
@@ -3172,7 +3172,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "pork_0",
    "crop_3"
   ],
@@ -3182,12 +3182,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_213",
-  "name": "小麦粉の特製トースト",
+  "name": "とうもろこしの特製トースト",
   "group": "bread",
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "fruit_15",
    "fruit_16"
   ],
@@ -3217,7 +3217,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_15",
    "fruit_16"
   ],
@@ -3227,12 +3227,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_216",
-  "name": "小麦粉のサンド・とうもろこし仕立て",
+  "name": "じゃがいものサンド・とうもろこし仕立て",
   "group": "bread",
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_2",
+   "crop_2",
    "crop_5",
    "crop_6"
   ],
@@ -3262,7 +3262,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_3",
+   "crop_1",
    "crop_5",
    "crop_6"
   ],
@@ -3272,12 +3272,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_219",
-  "name": "小麦粉の焼きパン・レモン仕立て",
+  "name": "とうもろこしの焼きパン・レモン仕立て",
   "group": "bread",
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "fruit_7",
    "fruit_9"
   ],
@@ -3307,7 +3307,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_7",
    "fruit_9"
   ],
@@ -3317,12 +3317,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_222",
-  "name": "小麦粉の特製トースト・オレンジ仕立て",
+  "name": "とうもろこしの特製トースト・オレンジ仕立て",
   "group": "bread",
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "fruit_1",
    "fruit_3"
   ],
@@ -3352,7 +3352,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_1",
    "fruit_3"
   ],
@@ -3362,12 +3362,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_225",
-  "name": "小麦粉のサンド・さくらんぼ仕立て",
+  "name": "とうもろこしのサンド・さくらんぼ仕立て",
   "group": "bread",
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "fruit_4",
    "milk_0"
   ],
@@ -3397,7 +3397,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "混ぜる",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_4",
    "milk_0"
   ],
@@ -3407,12 +3407,12 @@ const CREATIVE_RECIPES70=[
  },
  {
   "id": "creative70_228",
-  "name": "小麦粉の焼きパン・ぶどう仕立て",
+  "name": "とうもろこしの焼きパン・ぶどう仕立て",
   "group": "bread",
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_2",
+   "crop_5",
    "fruit_5",
    "fruit_6"
   ],
@@ -3442,7 +3442,7 @@ const CREATIVE_RECIPES70=[
   "cat": "bread",
   "method": "焼く",
   "ingredients": [
-   "goods_3",
+   "crop_2",
    "fruit_5",
    "fruit_6"
   ],
@@ -3459,7 +3459,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_0",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_117",
   "premium": false,
@@ -3474,7 +3474,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_1",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_118",
   "premium": false,
@@ -3549,7 +3549,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_7",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_106",
   "premium": false,
@@ -3564,7 +3564,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_8",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_005",
   "premium": false,
@@ -3609,7 +3609,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_11",
    "fruit_5",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_063",
   "premium": false,
@@ -3639,7 +3639,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_13",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "pancake",
   "premium": false,
@@ -3654,7 +3654,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_14",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_090",
   "premium": false,
@@ -3699,7 +3699,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_17",
    "fruit_5",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_118",
   "premium": false,
@@ -3729,7 +3729,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_4",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_038",
   "premium": false,
@@ -3744,7 +3744,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "crop_7",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_128",
   "premium": false,
@@ -3789,7 +3789,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_20",
    "fruit_5",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_005",
   "premium": true,
@@ -3819,7 +3819,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_22",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_088",
   "premium": true,
@@ -3834,7 +3834,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_23",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_063",
   "premium": true,
@@ -4164,7 +4164,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_20",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_108",
   "premium": true,
@@ -4239,7 +4239,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_25",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_049",
   "premium": true,
@@ -4254,7 +4254,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_26",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_100",
   "premium": true,
@@ -4344,7 +4344,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_32",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_049",
   "premium": true,
@@ -4419,7 +4419,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_37",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_023",
   "premium": true,
@@ -4434,7 +4434,7 @@ const CREATIVE_RECIPES70=[
   "ingredients": [
    "fruit_38",
    "fruit_15",
-   "goods_2"
+   "crop_0"
   ],
   "art": "recipe67_037",
   "premium": true,
