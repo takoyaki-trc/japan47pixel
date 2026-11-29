@@ -154,7 +154,7 @@ const REST_RECIPES67=[
   "sweet",
   "焼く",
   [
-   "goods_2",
+   "crop_0",
    "egg_0",
    "milk_0"
   ],
@@ -170,7 +170,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_0",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   3,
@@ -240,7 +240,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "crop_4",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "milk_0"
   ],
@@ -257,7 +257,7 @@ const REST_RECIPES67=[
   [
    "crop_2",
    "egg_0",
-   "goods_2"
+   "crop_0"
   ],
   3,
   "public",
@@ -285,7 +285,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_4",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   3,
@@ -529,7 +529,7 @@ const REST_RECIPES67=[
   [
    "fruit_7",
    "milk_0",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -615,7 +615,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "crop_8",
-   "goods_3"
+   "crop_0"
   ],
   2,
   "public",
@@ -699,7 +699,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_9",
-   "goods_3",
+   "crop_0",
    "egg_0"
   ],
   3,
@@ -807,7 +807,7 @@ const REST_RECIPES67=[
   [
    "fruit_10",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   3,
   "public",
@@ -849,7 +849,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_11",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "milk_0"
   ],
@@ -880,7 +880,7 @@ const REST_RECIPES67=[
   [
    "fruit_10",
    "fruit_11",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -954,7 +954,7 @@ const REST_RECIPES67=[
   [
    "fish_84",
    "fruit_12",
-   "goods_3"
+   "crop_0"
   ],
   3,
   "hidden",
@@ -1135,7 +1135,7 @@ const REST_RECIPES67=[
   "混ぜる",
   [
    "fish_97",
-   "goods_3",
+   "crop_0",
    "fruit_14"
   ],
   3,
@@ -1213,7 +1213,7 @@ const REST_RECIPES67=[
   [
    "fruit_15",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   3,
   "public",
@@ -1288,7 +1288,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_16",
-   "goods_2"
+   "crop_0"
   ],
   3,
   "public",
@@ -1303,7 +1303,7 @@ const REST_RECIPES67=[
   [
    "fruit_16",
    "fruit_10",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -1363,7 +1363,7 @@ const REST_RECIPES67=[
   [
    "fruit_18",
    "egg_0",
-   "goods_2",
+   "crop_0",
    "milk_0"
   ],
   4,
@@ -1379,7 +1379,7 @@ const REST_RECIPES67=[
   [
    "fruit_16",
    "fruit_15",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -1395,7 +1395,7 @@ const REST_RECIPES67=[
   [
    "fruit_14",
    "pork_0",
-   "goods_2"
+   "crop_0"
   ],
   4,
   "public",
@@ -1409,7 +1409,7 @@ const REST_RECIPES67=[
   "混ぜる",
   [
    "fruit_17",
-   "goods_3",
+   "crop_0",
    "milk_0"
   ],
   4,
@@ -1474,7 +1474,7 @@ const REST_RECIPES67=[
    "fruit_22",
    "fruit_32",
    "fruit_40",
-   "goods_2"
+   "crop_0"
   ],
   5,
   "hidden",
@@ -1503,7 +1503,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_20",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "milk_0"
   ],
@@ -1539,7 +1539,7 @@ const REST_RECIPES67=[
    "fruit_16",
    "fruit_17",
    "milk_0",
-   "goods_2"
+   "crop_0"
   ],
   5,
   "hidden",
@@ -1585,7 +1585,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fruit_20",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "milk_0",
    "fruit_32"
@@ -1728,7 +1728,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fish_123",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "fruit_14"
   ],
@@ -1793,7 +1793,7 @@ const REST_RECIPES67=[
   [
    "fruit_32",
    "fruit_23",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -1810,7 +1810,7 @@ const REST_RECIPES67=[
    "fruit_15",
    "fruit_16",
    "fruit_18",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   5,
@@ -1988,7 +1988,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fish_130",
-   "goods_2",
+   "crop_0",
    "egg_0"
   ],
   4,
@@ -2018,7 +2018,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fish_132",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "fruit_15"
   ],
@@ -2098,7 +2098,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fish_128",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "fruit_18"
   ],
@@ -2130,7 +2130,7 @@ const REST_RECIPES67=[
   "焼く",
   [
    "fish_129",
-   "goods_2",
+   "crop_0",
    "egg_0",
    "fruit_18"
   ],
