@@ -11,7 +11,7 @@ function restStaffCap67(r){let l=restLevel67(r);return l>=20?6:l>=10?5:l>=5?4:3}
 function restMenuCap67(r){let p=r.rep,l=restLevel67(r);return p>=90||l>=30?20:p>=75||l>=20?16:p>=55||l>=10?12:p>=40||l>=5?8:5}
 function restUnlocked67(a,r){return !!a&&(level()>=a[8]||((r.master[a[0]]||0)>0)||r.known.includes(a[0])||r.secret.includes(a[0]))}
 function restName67(a,r){return restEsc67(r.names67?.[a[0]]||a[1])}
-function restRate67(q){return restQualityRates67[Math.max(0,Math.min(4,Math.floor(Number(q)||0)))]}
+function restRate67(q){return restQualityRates67[restQualityLabel61(q)==='LR'?4:restQualityLabel61(q)==='R'?1:0]}
 function restAvailable67(a,r,items=restItems60()){return r.dishes.filter(d=>d.id===a[0]).length+Math.min(...a[4].map(id=>items.filter(v=>restBaseID60(v.id)===id).reduce((n,v)=>n+v.parts.reduce((z,p)=>z+p.count(),0),0)))}
 function restEstimate67(a,r,high=false,items=restItems60()){let d=r.dishes.find(q=>q.id===a[0]&&(!high||q.quality>=1));if(d)return {quality:d.quality,cost:d.cost};let p=restPlan60(a,items,high);if(!p)return null;let arr=p.map(q=>{let i=items.find(v=>v.id===q.id);return {q:restQuality60(i,i.parts[q.part],q.part),cost:i.parts[q.part].price||0}});return {quality:arr.reduce((n,x)=>n+x.q,0)/arr.length,cost:arr.reduce((n,x)=>n+x.cost,0)}}
 function restSessionStart67(r){return {start:now(),rep:r.rep,base:{sales:r.sales,tips:r.tips,wages:r.wages,cost:r.cost,served:r.served,upset:r.upset},hints:r.hints.length,visitors:r.guests.length,vip:r.guests.filter(g=>g.id>=40).length,good:0,normal:0,bad:0,full:false,available:[],sold:[],lastEvent:-100}}
