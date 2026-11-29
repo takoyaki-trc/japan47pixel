@@ -140,3 +140,12 @@
 @keyframes restReportIn67{0%,58%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
 @keyframes restEventIn67{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#restSceneOverlay67,#restSceneOverlay67 .restSceneSign67,#restSceneOverlay67 .restCloseReport67,#sheet .restEvent67{animation:none}}
+
+/* 0.68 native-resolution transparent dish artwork, downloaded only when visible. */
+.restDishArt68{display:inline-block;width:84px;height:84px;aspect-ratio:1;flex-shrink:0;vertical-align:middle;background-repeat:no-repeat;background-size:500% 300%;image-rendering:auto;max-width:100%}
+#sheet .restRecipe60 .restDishArt68{width:100%;max-width:88px;height:auto;aspect-ratio:1}
+#sheet .restBookRow67>.restDishArt68{width:76px;height:76px}
+#sheet .restIngredient60>.restDishArt68{width:54px;height:54px}
+#sheet .restTableDish62 .restDishArt68{display:block;width:100%;height:auto;aspect-ratio:1}
+#restModal61 .restPopDish61 .restDishArt68{width:min(35vw,118px);height:auto;aspect-ratio:1}
+#restModal61 .restPopResult61 .restDishArt68{width:min(57vw,180px);height:auto;aspect-ratio:1}
