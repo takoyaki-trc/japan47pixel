@@ -59,3 +59,14 @@
 #creativePicker72 button.c74Back{background:transparent;border-color:#617c77;color:#c7d8cd;font-size:12px;min-height:40px;border-radius:4px}
 @media(max-width:360px){#creativePicker72 .c74QualityPanel{padding:10px;gap:9px}#creativePicker72 .c74QualityGrid{gap:3px}#creativePicker72 button.c74QualityCell{min-height:58px}#creativePicker72 .c74QualityCell b{font-size:12px}#creativePicker72 .c74QualityCell small{font-size:11px}}
 @media(max-height:650px){#creativePicker72 .c74Grouped{min-height:80px;padding-top:4px}#creativePicker72 .c74FoodHead img{width:48px;height:48px}}
+
+/* v0.75: ingredients sit directly on the workbench, controls below. */
+#sheet .c75TableFood{position:absolute;top:59%;width:17%;height:23%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#sheet .c75TableFood img{width:90%;height:90%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(1px 3px 1px #38281e)}
+#sheet .c72Names>.c75IngredientSlot{padding:0;min-height:57px;justify-content:stretch;overflow:hidden}
+#sheet .c75IngredientPick{width:100%;flex:1;min-height:53px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:7px 2px;margin:0;border:0;border-radius:0;background:transparent;color:#ffe5ae;box-shadow:none;overflow-wrap:anywhere}
+#sheet .c75IngredientPick:active{background:#456057}
+#sheet .c72Names .c75Remove{margin:0 3px 4px;min-height:26px;padding:4px 10px}
+#creativePicker72 .c74QualityGrid.c75Three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#creativePicker72 .c75Three .c74QualityCell{min-height:64px}
+#sheet .creativeRanks71.c73Ranks{grid-template-columns:repeat(3,minmax(0,1fr))}
