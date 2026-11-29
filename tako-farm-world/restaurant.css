@@ -1,0 +1,87 @@
+/* Restaurant 0.60 */
+#sheet .restTabs60,#sheet .restActions60{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+#sheet .restTabs60 button{flex:1;padding:9px 2px;background:#183944;color:#bcd5d3;border:1px solid #36545b;border-radius:7px;font-size:11px}
+#sheet .restTabs60 .on60{background:#bce4d7;color:#17363b;font-weight:bold}
+#sheet .restActions60 button{flex:1;min-width:60px}
+#sheet .restTop60,#sheet .restStats60{display:flex;justify-content:space-between;gap:5px;color:#c5dcda;font-size:12px}
+#sheet .restTop60 span,#sheet .restStats60 b,.restGold60{color:#f9d36c}
+#sheet .restStage60{width:100%;aspect-ratio:3/4;position:relative;background:#9c7653;border:3px solid #5b4838;border-radius:8px;overflow:hidden;isolation:isolate;margin:8px 0}
+#sheet .restRoomFallback60{position:absolute;inset:0;background:#987451;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10%;color:#fff2c8}
+#sheet .restTables60{display:grid;grid-template-columns:1fr 1fr;gap:10% 42%;height:56%;width:100%}
+#sheet .restTables60 i{display:block;background:#dbc5a0;border:5px solid #61462c;box-shadow:0 4px #624a39}
+#sheet .restScene60{position:absolute;inset:0;background-image:url('assets09/restaurant-room-063.webp?v=063');background-size:100% 100%;image-rendering:auto}
+#sheet .restActor60{position:absolute;width:9%;aspect-ratio:5/7;transform:translate(-50%,-88%);padding:0;margin:0;border:0;background:transparent;box-shadow:none;overflow:visible;z-index:3;display:grid;place-items:end center}
+#sheet .restActor60 .restSprite60{width:100%;height:100%;min-width:0;min-height:0;pointer-events:none;object-fit:contain;object-position:center bottom;display:block} #sheet .restArtMissing65{color:#ffd77c;font-weight:bold;text-align:center} #sheet button.restActor60{touch-action:manipulation;min-width:0} #sheet button.restActor60:after{content:'';position:absolute;inset:-8px -7px;z-index:2} #sheet .restActor60 .restBubble60,#sheet .restActor60 .restVIP60{pointer-events:none} #sheet button.restActor60 .restBubble60{font-size:12px;top:-11px;left:72%}
+#sheet .restSprite60{display:inline-block;flex-shrink:0;width:48px;height:67.2px;object-fit:contain;object-position:center bottom;image-rendering:auto;vertical-align:middle;max-width:none;padding:0;border:0;background:none;box-shadow:none}
+#sheet .vipActor60 .restSprite60{filter:drop-shadow(0 0 2px #ffed00) drop-shadow(0 0 3px #ffdf00) drop-shadow(0 0 4px #ffcb00)}
+#sheet .vipActor60{z-index:5}
+#sheet .restVIP60,.restVIPStatic60{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ffe050;color:#4f3800;border:1px solid #8f6512;border-radius:3px;padding:1px 4px;font:900 9px/1.2 sans-serif;white-space:nowrap;box-shadow:0 1px 2px #473a13}
+#sheet .restBubble60{position:absolute;left:80%;top:-7px;background:#fff8e6;color:#4c392c;border:1px solid #664d36;border-radius:5px;padding:2px;font-size:11px;white-space:nowrap;z-index:1}
+#sheet .restChef60{pointer-events:none}
+#sheet .restActor60{transition:left .9s linear,top .9s linear}
+@media(prefers-reduced-motion:reduce){#sheet .restActor60{transition:none}}
+#sheet .restDirt60{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;background:#c69d61;color:#68482e;border:1px solid #795c37;border-radius:2px;z-index:6;font-weight:bold}
+#sheet .restDetail60,#sheet .restStaff60,#sheet .restIngredient60{display:flex;align-items:center;gap:7px;background:#193943;border:1px solid #45616a;border-radius:8px;padding:8px;margin:6px 0;flex-wrap:wrap}
+#sheet .restDetail60 div,#sheet .restStaff60 div{flex:1}
+#sheet .restDetail60 small,#sheet .restStaff60 small,#sheet .restIngredient60 small{display:block;color:#acc5c5;font-size:10px}
+#sheet .restTalk60{background:#203f49;border:1px solid #536d72;border-radius:8px;padding:10px;margin:8px 0;font-size:13px}
+#sheet .restTalk60 em{font-style:normal;color:#ffe16c;font-weight:bold}
+#sheet .restRecipeGrid60,#sheet .restGuestGrid60{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#sheet .restRecipe60,#sheet .restGuestCard60{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:7px 3px;border:1px solid #48656e;background:#193943;border-radius:7px;overflow:hidden;font-size:11px}
+#sheet .restRecipe60 img{width:58px;height:58px;object-fit:contain;image-rendering:pixelated}
+#sheet .restRecipe60 small,#sheet .restGuestCard60 small{font-size:10px;line-height:1.3}
+#sheet .restRecipe60 button{width:100%;padding:6px 2px;font-size:10px}
+#sheet .restUnknown60{height:58px;display:grid;place-items:center;font-size:32px;color:#8ba7ae}
+#sheet .restGuestCard60.vipCard60{border-color:#dfbf58}
+#sheet .restGuestCard60 .restVIPStatic60{top:2px}
+#sheet .restIngredient60 img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+#sheet .restIngredient60 button{font-size:10px;padding:5px;margin:2px}
+#sheet .restApplicant60{border:1px solid #4a646c;border-radius:9px;padding:8px;margin:8px 0}
+#sheet .restSkill60{display:flex;align-items:center;gap:8px;font-size:11px;margin:4px 0}
+#sheet .restSkill60 span{width:50px}
+#sheet .restSkill60 .meter10{flex:1}
+#sheet .restReportRow60{display:flex;justify-content:space-between;padding:10px 3px;border-bottom:1px solid #3c5961;font-size:12px}
+#sheet .restReaction62{left:50%!important;top:-22px!important;transform:translateX(-50%);font-size:19px!important;min-width:31px;line-height:1.25;text-align:center;padding:3px!important;z-index:8;border:2px solid #806344;background:#fff8e8}
+#sheet .restReaction62.good{background:#fff0ae}#sheet .restReaction62.bad{background:#e2e9ca}
+#sheet .vipActor60 .restReaction62{top:-36px!important}
+#sheet .restServer62{pointer-events:none;z-index:7}
+#sheet .restManual62{font-size:22px}
+#sheet .restTableDish62{position:absolute;transform:translate(-50%,-50%);width:7%;height:5%;z-index:2;pointer-events:none}
+#sheet .restTableDish62 img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#sheet .restTutorial64{padding:11px;margin:9px 0;background:#203d46;border:1px solid #d0b76c;border-radius:9px;color:#f8e5ab;font-size:13px}
+#sheet .restTutorial64 p{margin:7px 0;color:#e4eddf;line-height:1.45}
+#sheet .restTutProgress64{height:6px;background:#0c252f;border-radius:4px;overflow:hidden;margin:6px 0}
+#sheet .restTutProgress64 i{display:block;background:#e9c763;height:100%}
+#sheet .restRoles64{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+#sheet .restRoles64 span{font-size:11px;border-radius:4px;padding:5px 6px}
+#sheet .restRoles64 .missing64{background:#6c3f3c;color:#ffdbca}#sheet .restRoles64 .ready64{background:#31594b;color:#d4ebc8}
+#sheet .restTutorial64.compact64{padding:5px 8px;border-color:#45616a}#sheet .restTutorial64.compact64 button{font-size:10px;padding:4px 8px}
+#restModal61[hidden]{display:none!important}
+#restModal61{position:fixed;inset:0;z-index:99999;background:#061b25a6;display:flex;align-items:center;justify-content:center;padding:16px;isolation:isolate}
+#restModal61 .restPopup61{width:min(100%,340px);max-height:85dvh;overflow:auto;position:relative;background:#fff3d1;color:#44301e;border:3px solid #dba84c;border-radius:15px;box-shadow:0 6px 0 #77522b,0 12px 36px #10263099;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px}
+#restModal61 .restPopTitle61{font-weight:900;font-size:23px;color:#58381e}
+#restModal61 .restPopClose61{position:absolute;right:7px;top:7px;background:#e7d1a8;color:#513c27;border:0;border-radius:7px;width:34px;height:34px;padding:0;font-size:22px}
+#restModal61 .restPopGuest61,#restModal61 .restPopDish61{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
+#restModal61 .restPopGuest61 small,#restModal61 .restPopDish61 small,#restModal61 .restPopDish61 strong{display:block}
+#restModal61 .restPopDish61 img,#restModal61 .restPopResult61 img{width:82px;height:82px;object-fit:contain;image-rendering:pixelated}
+#restModal61 .restPopTalk61{background:#765739;color:#fff3d4;border-radius:8px;padding:10px;font-size:14px}
+#restModal61 .restPopTalk61 em{color:#ffe05a;font-style:normal;font-weight:bold}
+#restModal61 .primary{display:block;width:100%;padding:12px 8px;margin:5px 0;background:#f5ca63;color:#362715;border:1px solid #b48137;border-radius:9px;font-weight:bold;font-size:14px}
+#restModal61 .restPopResult61{display:flex;flex-direction:column;align-items:center;gap:7px}
+#restModal61 .restPopResult61 b{font-size:20px}
+#restModal61 .restQuality61{padding:5px 13px;border-radius:5px;background:#496d58;color:#fff}
+#restModal61 .rankR{background:#3779b0}#restModal61 .rankSR{background:#8856ae}#restModal61 .rankUR{background:#ce7434}#restModal61 .rankLR{background:#b68a13}
+#restModal61 .restStars61{font-size:23px;color:#af7712;letter-spacing:1px}
+#restModal61 .restPriceInput61{display:flex;gap:6px;align-items:center}
+#restModal61 .restPriceInput61 input{min-width:0;flex:1;width:100%;background:#fff;color:#43311f;border:1px solid #b89a62;padding:10px 2px;text-align:center;font-size:18px;border-radius:6px}
+#restModal61 .restPriceInput61 button{flex-shrink:0;padding:10px 6px;border:1px solid #b89a62;border-radius:6px;background:#e8d0a3;color:#43311f}
+#restOrderError61{color:#b32e24;font-weight:bold;min-height:0}
+#restModal61 .restSprite60{display:inline-block;flex-shrink:0;width:54px;height:75.6px;object-fit:contain;object-position:center bottom;image-rendering:auto;background:none;max-width:none;padding:0;border:0}
+#restModal61 .normal60{background-image:var(--rest-normal)}#restModal61 .tako60{background-image:var(--rest-tako)}#restModal61 .vip60{background-image:var(--rest-vip)}
+#sheet .restPrep61{display:flex;flex-direction:column;gap:4px;margin:8px 0;padding:9px;background:#193943;border:1px solid #47656b;border-radius:7px}
+#sheet .restPrep61 small,#sheet .restPrep61 span{font-size:12px;color:#b8d0ce}
+#sheet .restProgress61{height:9px;background:#09232e;border-radius:7px;overflow:hidden}
+#sheet .restProgress61 i{display:block;background:#f4cb65;height:100%}
+#sheet .restPriceLabel61{color:#f6d273;font-size:14px}
+
+
