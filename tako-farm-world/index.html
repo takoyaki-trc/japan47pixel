@@ -624,9 +624,57 @@ header{padding:7px 9px;background:#0d2530}.menu button{font-size:12px;min-height
 @keyframes purchasePop59{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}100%{transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){#app .seedToast58.bright59{animation:none}}
 
-</style></head><body><main id="app"><header><div class="title"><strong>☾ FARMELUNE</strong><small>TEST 0.59　<a href="classic-08.html" style="color:#e4ce91">旧版</a></small></div><div class="stats"><div class="stat"><span class="coin"><img id="coin011" alt=""></span><div><small>ファームコイン</small><b id="money"></b></div></div><button class="stat lunaStat37" data-menu="luna37" aria-label="ルナコインショップ"><span class="lunaCoin37" aria-hidden="true">☾</span><div><small>ルナコイン</small><b id="testLuna49">— LC</b></div></button><button class="stat seedStat56" data-menu="seedSelect56" aria-label="植える種を変更"><img id="seedimg" alt=""><div><small>選択中の種</small><b id="seed"></b></div><span class="seedChevron56" aria-hidden="true">⌄</span></button><button class="stat" data-menu="profile"><div><small>農園ランク</small><b id="rank"></b></div></button></div><div class="menu" id="menu"></div><div class="xp"><strong id="level"></strong><div class="bar"><i id="xpbar"></i></div><span id="xp"></span><span id="save">保存済み</span></div></header><section class="world" id="world"><div id="map"></div><div class="hud">☀ 晴れ ｜ わたしの農園</div><div class="tools"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="中央に戻る">⌂</button><button id="fields">畑へ</button></div><div class="toast" id="toast">畑をタップして種まき・収穫</div></section><div class="foot"><button id="plantall">一括種まき</button><button id="harvestall">一括収穫</button><button data-menu="stock">倉庫・出荷</button></div><div class="shade" id="shade" hidden></div><section class="sheet" id="sheet" hidden></section></main><script>window.FARMELUNE_ART={};</script><script src="assets09/sprites-01.js"></script><script src="assets09/sprites-02.js"></script><script src="assets09/sprites-03.js"></script><script src="assets09/sprites-04.js"></script><script src="assets09/sprites-05.js"></script><script src="assets09/sprites-06.js"></script><script src="assets09/sprites-07.js"></script><script src="assets09/sprites-08.js"></script><script src="assets09/sprites-09.js"></script><script src="assets09/sprites-10.js"></script><script src="assets09/sprites-11.js"></script>
+
+/* Restaurant 0.60 */
+#sheet .restTabs60,#sheet .restActions60{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+#sheet .restTabs60 button{flex:1;padding:9px 2px;background:#183944;color:#bcd5d3;border:1px solid #36545b;border-radius:7px;font-size:11px}
+#sheet .restTabs60 .on60{background:#bce4d7;color:#17363b;font-weight:bold}
+#sheet .restActions60 button{flex:1;min-width:60px}
+#sheet .restTop60,#sheet .restStats60{display:flex;justify-content:space-between;gap:5px;color:#c5dcda;font-size:12px}
+#sheet .restTop60 span,#sheet .restStats60 b,.restGold60{color:#f9d36c}
+#sheet .restStage60{width:100%;aspect-ratio:2/3;position:relative;background:#9c7653;border:3px solid #5b4838;border-radius:8px;overflow:hidden;isolation:isolate;margin:8px 0}
+#sheet .restRoomFallback60{position:absolute;inset:0;background:#987451;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10%;color:#fff2c8}
+#sheet .restTables60{display:grid;grid-template-columns:1fr 1fr;gap:10% 42%;height:56%;width:100%}
+#sheet .restTables60 i{display:block;background:#dbc5a0;border:5px solid #61462c;box-shadow:0 4px #624a39}
+#sheet .restScene60{position:absolute;inset:0;background-image:var(--rest-room);background-size:100% 100%;image-rendering:pixelated}
+#sheet .restActor60{position:absolute;width:12%;aspect-ratio:3/4;transform:translate(-50%,-88%);padding:0;margin:0;border:0;background:transparent;box-shadow:none;overflow:visible;z-index:3;display:grid;place-items:end center}
+#sheet .restActor60 .restSprite60{width:100%;height:100%}
+#sheet .restSprite60{display:inline-block;flex-shrink:0;width:48px;height:64px;background-repeat:no-repeat;image-rendering:pixelated;vertical-align:middle}
+#sheet .restSprite60.normal60{background-image:var(--rest-normal)}
+#sheet .restSprite60.tako60{background-image:var(--rest-tako)}
+#sheet .restSprite60.vip60{background-image:var(--rest-vip)}
+#sheet .restSprite60.staff60{background-image:var(--rest-staff,var(--rest-normal))}
+#sheet .restSprite60.chef60{background-image:var(--rest-chef,var(--rest-normal))}
+#sheet .vipActor60 .restSprite60{filter:drop-shadow(0 0 2px #ffed00) drop-shadow(0 0 3px #ffdf00) drop-shadow(0 0 4px #ffcb00)}
+#sheet .vipActor60{z-index:5}
+#sheet .restVIP60,.restVIPStatic60{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ffe050;color:#4f3800;border:1px solid #8f6512;border-radius:3px;padding:1px 4px;font:900 9px/1.2 sans-serif;white-space:nowrap;box-shadow:0 1px 2px #473a13}
+#sheet .restBubble60{position:absolute;left:80%;top:-7px;background:#fff8e6;color:#4c392c;border:1px solid #664d36;border-radius:5px;padding:2px;font-size:11px;white-space:nowrap;z-index:1}
+#sheet .restChef60{pointer-events:none}
+#sheet .restDirt60{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;padding:0;background:#c69d61;color:#68482e;border:1px solid #795c37;border-radius:2px;z-index:6;font-weight:bold}
+#sheet .restDetail60,#sheet .restStaff60,#sheet .restIngredient60{display:flex;align-items:center;gap:7px;background:#193943;border:1px solid #45616a;border-radius:8px;padding:8px;margin:6px 0;flex-wrap:wrap}
+#sheet .restDetail60 div,#sheet .restStaff60 div{flex:1}
+#sheet .restDetail60 small,#sheet .restStaff60 small,#sheet .restIngredient60 small{display:block;color:#acc5c5;font-size:10px}
+#sheet .restTalk60{background:#203f49;border:1px solid #536d72;border-radius:8px;padding:10px;margin:8px 0;font-size:13px}
+#sheet .restTalk60 em{font-style:normal;color:#ffe16c;font-weight:bold}
+#sheet .restRecipeGrid60,#sheet .restGuestGrid60{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#sheet .restRecipe60,#sheet .restGuestCard60{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:7px 3px;border:1px solid #48656e;background:#193943;border-radius:7px;overflow:hidden;font-size:11px}
+#sheet .restRecipe60 img{width:58px;height:58px;object-fit:contain;image-rendering:pixelated}
+#sheet .restRecipe60 small,#sheet .restGuestCard60 small{font-size:10px;line-height:1.3}
+#sheet .restRecipe60 button{width:100%;padding:6px 2px;font-size:10px}
+#sheet .restUnknown60{height:58px;display:grid;place-items:center;font-size:32px;color:#8ba7ae}
+#sheet .restGuestCard60.vipCard60{border-color:#dfbf58}
+#sheet .restGuestCard60 .restVIPStatic60{top:2px}
+#sheet .restIngredient60 img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+#sheet .restIngredient60 button{font-size:10px;padding:5px;margin:2px}
+#sheet .restApplicant60{border:1px solid #4a646c;border-radius:9px;padding:8px;margin:8px 0}
+#sheet .restSkill60{display:flex;align-items:center;gap:8px;font-size:11px;margin:4px 0}
+#sheet .restSkill60 span{width:50px}
+#sheet .restSkill60 .meter10{flex:1}
+#sheet .restReportRow60{display:flex;justify-content:space-between;padding:10px 3px;border-bottom:1px solid #3c5961;font-size:12px}
+
+</style></head><body><main id="app"><header><div class="title"><strong>☾ FARMELUNE</strong><small>TEST 0.60　<a href="classic-08.html" style="color:#e4ce91">旧版</a></small></div><div class="stats"><div class="stat"><span class="coin"><img id="coin011" alt=""></span><div><small>ファームコイン</small><b id="money"></b></div></div><button class="stat lunaStat37" data-menu="luna37" aria-label="ルナコインショップ"><span class="lunaCoin37" aria-hidden="true">☾</span><div><small>ルナコイン</small><b id="testLuna49">— LC</b></div></button><button class="stat seedStat56" data-menu="seedSelect56" aria-label="植える種を変更"><img id="seedimg" alt=""><div><small>選択中の種</small><b id="seed"></b></div><span class="seedChevron56" aria-hidden="true">⌄</span></button><button class="stat" data-menu="profile"><div><small>農園ランク</small><b id="rank"></b></div></button></div><div class="menu" id="menu"></div><div class="xp"><strong id="level"></strong><div class="bar"><i id="xpbar"></i></div><span id="xp"></span><span id="save">保存済み</span></div></header><section class="world" id="world"><div id="map"></div><div class="hud">☀ 晴れ ｜ わたしの農園</div><div class="tools"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="中央に戻る">⌂</button><button id="fields">畑へ</button></div><div class="toast" id="toast">畑をタップして種まき・収穫</div></section><div class="foot"><button id="plantall">一括種まき</button><button id="harvestall">一括収穫</button><button data-menu="stock">倉庫・出荷</button></div><div class="shade" id="shade" hidden></div><section class="sheet" id="sheet" hidden></section></main><script>window.FARMELUNE_ART={};</script><script src="assets09/sprites-01.js"></script><script src="assets09/sprites-02.js"></script><script src="assets09/sprites-03.js"></script><script src="assets09/sprites-04.js"></script><script src="assets09/sprites-05.js"></script><script src="assets09/sprites-06.js"></script><script src="assets09/sprites-07.js"></script><script src="assets09/sprites-08.js"></script><script src="assets09/sprites-09.js"></script><script src="assets09/sprites-10.js"></script><script src="assets09/sprites-11.js"></script>
 <script src="assets09/pixel-art-011.js"></script><script src="assets09/fishing-scene-015.js"></script><script src="assets09/fishing-scene-017.js"></script><script src="assets09/fishing-art-020.js"></script><script src="assets09/chicken-art-021.js?v=021"></script><script src="assets09/chicken-premium-026.js?v=026"></script><script src="assets09/cow-art-028.js?v=028"></script><script src="assets09/pig-art-029.js?v=029"></script><script src="assets09/fishing-art-045.js?v=045"></script><script src="assets09/loot-art-048.js?v=048"></script>
-<script src="assets09/orchard-art-055.js?v=058"></script><script>
+<script src="assets09/orchard-art-055.js?v=058"></script><script src="assets09/restaurant-art-060.js?v=060"></script><script src="assets09/restaurant-scene-060.js?v=060"></script><script>
 const A=window.FARMELUNE_ART;
 A["orchSapling59"]="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAASFBMVEUiYgJZmwIdJQZiLAmgTxEcjwPb4hKjzgHupAZiYQJ1wwGIOwyRqQWvta7EZxXd39lmcV8AAAACAwH5+faUxQGKuQGw1wJyuAGfcS3MAAAAGHRSTlP//////////////////////wD///////9yJ4tXAAACGElEQVR42u2W23LjMAiGAVlSfEizxTq8/5vuj5zZJm3s9TgXnXbCTLAV4ANJNha9Pyn0ArwAL8AL8AL8QIBe5RhAVHmapszMegiAzDGEEmI9BtA+ILzElEj3AD5PV0sIMTKX4netgXIwKXz1xjgm70spA+0DhAWQZKnCAMUjf6yke7ZRa0XKoZSUFsBQLX/CRfcBRBIqYM+JLaV64lrr4B/GP1xEwZ4FTJsNIAD4alV4lZ0A9TWh5krssWyaCcFeHuZfeQ4U2XOtiAfAtkNXolcB5HkYBiYA5AjAniUrG5PXSKKH3saWVrCQ2/Hb74IqRdInAFiM9BzgXRM/CZimJwGn7tsBb99Qwe1zewsQ3dkPzvO8dBITA1w7k86z/L+lqfkBoE5ldKLdiFvnGmUxbANU5jmEk7mK6xDZjSK4iEU3w0W3AfM/QNd1YwfGaBzXDKdm2Aag0BP8Ln8U0W/dIiMA5/lihi9zoE/fwDbTs73J3Q1gdFfL/KW50F08Pp7mJm3hLLRdbApYBZEGsC71GKA0lWpdED7ELvUImzKU3WXuxUwC012PuQX0JWb2QkITcx+57/spQiX7oceTiCC85jUA1RhjwSEgJwg+xjnhj2Qj/Ox0YNE5r1aA8uCVYzLPBAwGGbHQnBs3V2hPKwBrgUxWJJETck1/iNjAmb7bhnuAtGmaspVYYuyGroamZRXwcbbYlt920PwLskz698axn3YAAAAASUVORK5CYII=";
 A["orchDead59"]="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAASFBMVEWcUCRWKhRMaQrsmyvRdCklIQc5WAZskgtkXF6OnBOCPRylmZX6w0P8xD3FvLXqs0DHw8AAAAAYCQQrEwckDQZwNxq6ZC3FazK3naHKAAAAGHRSTlP//////////////////////wD///////9yJ4tXAAAEE0lEQVR42rVXgZaiMAxMS4EVde82Sdv//9ObFCiIoOzuO54PEcgkmUzSSl+/POjtGyr6OwChHwGozI6F5EcARKNnIfejCFikICjF2Z5Vv8UBCyVVcvyajBckqkspDbrYfxeAmWOqRkgpxp2Kviwja8xuvo5xyea8DiTTZCWJ9X0VwP1jlEak0aGSop4BcJSS8hogo4wqOUUn1Qsfp2C8pVUQACCRlCg6rcosHnjy88yBEcdzD+mQCZBQw8iAiKcSgM4K3yGRKSBqKhbIiSin2R7uPY8aIeFDAAnE04sAyjlH5tohvOkwWrXf0kgl5qn8OdFs/6XJbWVNs7UQrwBc9WkAWh9knVQOUa5TAPmR4iwCJqqlhE2KSwBja4CB+gItqiVKuaQmNYESTaoDwQewocpwxs86UDQPdITyoW0WgIwiTj8Yl3YMC/6zEsE5kq4AEFIqzMMxrgfICREcK5HRsqh7rrwLssJMM4EilDjWntdD7gFAGeSgHhVBYs5DZHUh5CVyiEgPABC7GhMT82ytgDEAdhEI8uJJTUF2AVCISachp0nwmRxOoeDM0mioafQJACSFxDKpAh7VZAgKHIilIbZLYQIQtgAioWlCJcdoQMD2FXMI0Niaed2JQHLTOHGzaNlaCHJCRSiEtJ2GuprwVIeuKGIIOgEYAiCQfkgr3S312lEi7JuJXmuNogcjgx4AtpNxicDsK4BQATAGYL/4U9nOdqpPzL5xy6LiIqF6YwEX+pS/DgGaZj3TGZSCQEhqAkCdhZ7XlsoB6vi4JEANpiAAgAL0ElkryjEAEHQz4cckEAF6JFkrISivmz0PHfOLrhusEHFIaZay7Tui8unFtVTS1oW5kRDXhsbXAPBNDwMGK81my/M2AgwS9BOvtk4h6zcALInVDNRkzUF6DsDWNRtpUVZKgvl5gGgMYCauqs8J7RXPApABDOsIrNgunOXAAAINQ3zUH8s5AFQcFGAaxegeVgLlswAIwBQMgMjf2OryJDouDWAqLO10GoD/Xq+Ws43UZCGQIVQh8xsA5s/Pz+vHB94kM3YlCRrnAPP1euVXAFxegf0Hi7WQzeUSQpnr5WHBPuxG9vIxHsUQ7IuNEedKEjI+PAZg7gzAtRjxbcnclS0itYJttsS21bYA+DUCLebSe991sL7dbTyauSuTBLfk3qi0Xde2OPf9KogVQH/p+x7L1u0WAia0dO3lciGzbu5lZJN4O3C393sAeNTLn3tzv+HlRtuubS5eWu/lVuyB6X1fzP0ugOH3mOx6u99vMOx75OP7ls32ZjtB3DLzrttLwWoAADw2Es2xXePUSnOB8xZ2CPHifQHYLaMF0ZUXcPh6dPW3fT243xFSi4PH7/HaPjzesRNv1fz+r++v/3z/b4B/bpr2liwhJNgAAAAASUVORK5CYII=";
@@ -1800,14 +1848,8 @@ function eventDelivery39(id,i,grade,n,clock=now(),schedule=eventSchedule39){
 function eventPeriodState39(e,t=now()){return t<e.start?'upcoming':t>=e.end?'ended':'active'}
 function eventPreviewStatus39(type){let e=eventActive39(type);if(!e)return '<div class="eventLocal39">大会ごとに新規記録。開始前・終了後の釣果や収穫は対象外です。</div>';let r=eventLedger39(e);return '<div class="eventLocal39">大会ID：'+chickenEscape24(e.id)+'<br>期間内の記録：<strong>'+(type==='fish'?fishWeightText38(r?.score||0):fmt(r?.score||0)+'個納品')+'</strong></div>'}
 
-function eventsPreview37(){
- let h='<p>定期開催予定の農園大会。参加無料。釣り大会でも装備の抽選補正は有効ですが、重量上限・最高レアリティは全装備共通です。開催日程と賞品の詳細は後日確定します。</p>';
- for(let a of [['釣り大会','fish12_0','大会期間中に対象魚を釣り、最も重い1匹の重量で順位を競う予定です。重量はグラム単位で集計。過去大会の記録・自己ベストは引き継ぎません。'],['収穫物納品大会','board','大会期間内に収穫した指定作物を期間内に納品して競います。開催前の在庫・過去大会の記録は得点に加えません。']]){
- h+='<div class="eventCard37"><div class="eventTop37">'+icon(a[1])+'<div><h3>'+a[0]+'</h3><small>開催準備中 ｜ オンライン大会</small></div></div><div class="eventDetails37">'+a[2]+'</div>'+eventPreviewStatus39(a[0]==='釣り大会'?'fish':'harvest')+'<div class="eventPrize37"><span class="lunaCoin37" aria-hidden="true">☾</span> 上位報酬：無償LC・大会限定ペット（予定）</div>'+b10('開催準備中','eventPending37',true)+'</div>'
- }
- h+='<p class="eventNotice37">現在は大会サーバー未接続のため、順位・スコア・賞品は確定しません。</p>'+b10('ルナコインを見る','nav:luna37');screen10('大会・イベント',h)
-}
 
+function eventsPreview37(){restSyncSchedule60();let sch=eventSchedule39,defs=[['釣り大会','fish12_0','1〜7日','大会期間内に釣った最も重い1匹で競う。','LC・限定ペット'],['納品大会','board','11〜17日','期間内に収穫した作物を納品して競う。','LC・限定スキン'],['料理品評会','bakery','21〜27日','熟練度25点＋食材品質35点＋難易度25点＋テーマ15点。1日3皿まで、最高得点で競う。','LC・秘伝のレシピ']];let h='<p>毎月各1回、7日間開催（日本時間）。テスト記録のみ。オンライン順位・報酬配布は準備中です。</p>';for(let i=0;i<3;i++){let a=defs[i],e=sch[i],rec=eventLedger39(e),status=eventPeriodState39(e),score=rec?.score||0;h+='<div class="eventCard37"><div class="eventTop37">'+icon(a[1])+'<div><h3>'+a[0]+'</h3><small>毎月 '+a[2]+' ｜ '+({active:'開催中（テスト）',upcoming:'準備期間',ended:'終了'}[status])+'</small></div></div><p>'+a[3]+'</p>'+(i===2?'<p>テーマ：'+(restCat60[restTheme60()]||'全料理')+'</p>':'')+'<div class="eventLocal39">今月の端末内記録：'+(i===0?fishWeightText38(score):fmt(score)+(i===1?'個':'点'))+'</div><div class="eventPrize37">上位報酬：'+a[4]+' ＋ 金銀銅トロフィー（予定）</div>';if(i===1&&status==='active'&&rec){for(let [key,n] of Object.entries(rec.harvested||{})){let [c,g]=key.split(':').map(Number),qty=Math.min(n-(rec.delivered[key]||0),s.stock[c]?.[g]||0);if(qty>0)h+=b10(crops[c][0]+' '+ranks[g]+' ×'+qty+'納品','eventDeliver60:'+c+':'+g+':'+qty)}}if(i===2)h+=b10('レストランへ','nav:restaurant52');h+='</div>'}h+='<p>正式な大会報酬・ランキングはサーバー接続後に有効化します。</p>';screen10('大会・イベント',h)}
 
 const playerLines39=[
  '今日も農園日和だね。','畑を見回りに行こうかな。','小麦が元気に育つといいな。','収穫の音って気持ちいいよね。','そろそろ種を買い足そうかな。','水やり、忘れてない？',
@@ -1912,7 +1954,7 @@ function homeRender51(){
  if(homeMove51>=0||homeChoice51>=0||p)html+=b10('選択を解除','homeCancel51');
  html+='<div class="homeSection51"><b>装飾の保管庫</b><small>報酬から入手</small></div><div class="homeInventory51">';
  for(let i=0;i<decor10.length;i++){let a=decor10[i];if(a[2]!==z)continue;html+='<button class="homeItem51 rank'+a[3]+(homeChoice51===i?' on51':'')+'" data-a="v10homeChoose51:'+i+'" '+(e.decor[i]?'':'disabled')+'><small>'+a[3]+'</small>'+icon(a[1])+'<b>'+a[0]+'</b><span>保管 ×'+e.decor[i]+'</span></button>'}
- html+='</div><div class="homeBottom51">'+b10('ミッション・報酬','nav:missions50')+b10('農園プロフィール','nav:profile')+'</div>';screen10(isGarden?'マイガーデン':'マイホーム',html)
+ html+='</div>'+(isGarden?'':'<div class="homeSection51"><b>大会トロフィー</b><small>正式大会の上位報酬</small></div><p>大会で獲得したトロフィーをここに展示できます（報酬配布は準備中）。</p>')+'<div class="homeBottom51">'+b10('ミッション・報酬','nav:missions50')+b10('農園プロフィール','nav:profile')+'</div>';screen10(isGarden?'マイガーデン':'マイホーム',html)
 }
 function homeCommand51(cmd,x){
  if(panel!=='home51')return false;let i=Number(x),e=extra10(),list=homeState51(e)[homeZone51];
@@ -2032,7 +2074,162 @@ function orchardCommand54(cmd,i){if(panel!=='orchard52')return;let e=extra10(),t
  if(cmd==='v10orchDeadAll59'){let dead=trees.filter(q=>q.left59<=0);if(dead.length&&confirm('枯れた木 '+dead.length+'本をすべて撤去しますか？')){for(let q of dead)orchardRemove54(q.slot54,e);orchardSelected54=-1;update(dead.length+'本の枯れ木を撤去しました')}return}
  if(cmd==='v10orchHarvestAll54'){let n=0,total=0;for(let q of trees){let k=orchardHarvest54(q,e,t);if(k){n++;total+=k}}if(n)update(n+'本から果実 '+total+'個を収穫！');return}
 }
-function restaurantRender52(){screen10('レストラン','<div class="facilityHero52">'+icon('restaurant52')+'<div><b>開店準備中</b><p>農園の食材を使った料理を提供する予定です。</p></div></div>'+b10('料理を作る','nav:kitchen25')+'<p>レストランでの料理販売は今後追加します。</p>')}
+
+/* FARMELUNE restaurant v0.60 — independent, save-compatible restaurant simulation */
+const restNames60=['旅の青年','麦わらの少女','紳士のおじいさん','料理好きのおばあさん','会社員','森の少女','音楽好きの少年','お菓子好きの少女','探検家','若い料理人','着物の女性','武道家','学生','音楽青年','おしゃれな女性','和食好きの老人','ゴシック少女','山歩きの旅人','スポーツ少年','冬服の女性','読書家','パン屋の女性','支配人','元気な少年','農夫','絵描き','花好きの女性','漁師','研究者','祭り好きの青年','法廷タコ民','３カウントタコ民','ドリフトタコ民','８番の客','職人タコ民','踏破タコ民','頭巾のタコ民','ニット帽のタコ民','判定タコ民','長髪のタコ民','国王','王女','大富豪','グルメ評論家','伝説の料理人','伝説の釣り師','大農園のオーナー','世界的な歌姫','大魔法使い','騎士団長','冒険家','天才科学者','仮面紳士','大海賊の船長','伝説の農園オーナー'];
+const restPrefs60=['bread','fruit','fish','egg','meat','veg','sweet','sweet','fish','egg','veg','meat','bread','fruit','sweet','fish','sweet','meat','meat','fruit','bread','bread','egg','sweet','veg','fruit','fruit','fish','veg','fish','egg','meat','fish','meat','egg','fruit','veg','meat','sweet','veg','meat','sweet','fruit','egg','egg','fish','veg','sweet','fruit','meat','fish','veg','sweet','fish','fruit'];
+const restPersonal60=['気長','せっかち','食通','気さく','きれい好き','食いしん坊'];
+function restGuestDef60(i){return {name:restNames60[i],vip:i>=40,kind:restPersonal60[(i*7+2)%6],pref:restPrefs60[i],patience:([95,48,68,85,60,80][(i*7+2)%6])+(i>=40?8:0),special:i>=40?.55:.15+(i%4)*.03}}
+const restCat60={bread:'パン',veg:'野菜',egg:'卵',fruit:'果実',sweet:'スイーツ',fish:'魚',meat:'肉'};
+const restRecipes60=[
+ ['wheatToast','小麦のトースト','bread','焼く',['crop_0'],1,'public','dish25_5'],
+ ['carrotSalad','にんじんサラダ','veg','混ぜる',['crop_1'],1,'public','dish25_2'],
+ ['potatoSoup','ポテトスープ','veg','煮る',['crop_2','milk_0'],2,'public','dish25_3'],
+ ['friedEgg','目玉焼き','egg','焼く',['egg_0'],1,'public','dish25_0'],
+ ['tomatoOmelet','トマトオムレツ','egg','炒める',['egg_0','crop_3'],2,'public','dish25_1'],
+ ['appleJuice','リンゴジュース','fruit','混ぜる',['fruit_0'],1,'public','dish25_10'],
+ ['fruitPlate','フルーツ盛り合わせ','fruit','混ぜる',['fruit_0','fruit_1','fruit_3'],2,'public','dish25_2'],
+ ['porkRoast','ポークソテー','meat','焼く',['pork_0','crop_1'],2,'public','dish25_1'],
+ ['fishGrill','三日月魚の塩焼き','fish','焼く',['fish_20'],2,'public','dish25_0'],
+ ['pancake','ふわふわパンケーキ','sweet','焼く',['goods_2','egg_0','milk_0'],3,'hidden','dish25_9'],
+ ['applePie','森のアップルパイ','sweet','焼く',['fruit_0','goods_2','egg_0'],3,'hidden','dish25_19'],
+ ['moonPudding','月実のプリン','sweet','煮る',['fruit_2','egg_0','milk_0'],4,'hidden','dish25_7'],
+ ['lemonFish','星降りベタのレモン焼き','fish','焼く',['fish_24','fruit_7'],3,'hidden','dish25_0'],
+ ['fruitSaute','果実と豚肉のソテー','meat','炒める',['pork_0','fruit_0','fruit_3'],4,'hidden','dish25_1'],
+ ['rainbowTart','七色のフルーツタルト','sweet','焼く',['fruit_22','fruit_32','fruit_40','goods_2'],5,'hidden','dish25_15'],
+ ['harvestStew','農園のごちそうシチュー','veg','煮る',['crop_1','crop_2','crop_6','milk_0'],4,'hidden','dish25_3'],
+ ['goldCake','黄金王宮のケーキ','sweet','焼く',['fruit_20','goods_2','egg_0','milk_0','fruit_32'],5,'secret','dish25_12'],
+ ['moonParfait','銀河のルナパフェ','sweet','混ぜる',['fruit_2','fruit_22','fruit_32','milk_0','fruit_23'],5,'secret','dish25_23'],
+ ['royalFeast','王国の幻の晩餐','meat','炒める',['pork_0','fruit_20','crop_8','fruit_7','fruit_32'],5,'secret','dish25_21']
+];
+const restBy60=id=>restRecipes60.find(a=>a[0]===id);
+const restMethods60=['焼く','煮る','炒める','混ぜる'];
+const restStaffNames60=['ミナ','ハルト','レイ','ソウ','ナナ','レオン','マリ','リリ','カイト','タクミ','エマ','ルカ','ノア','モモ','ゲン','セリア','リン','ユウ','アキ','バルト'];
+const restStaffDef60=i=>({id:i,name:restStaffNames60[i],speed:35+(i*17+8)%61,service:35+(i*23+16)%61,accuracy:35+(i*13+24)%61,stamina:45+(i*19+12)%51,growth:45+(i*11+3)%51,wage:30+Math.round((35+(i*17+8)%61+35+(i*23+16)%61+35+(i*13+24)%61)/8)*5});
+const restClamp60=(n,a=0,b=100)=>Math.max(a,Math.min(b,n));
+let restTab60='service',restSelected60=-1,restPick60=[],restMethod60='焼く',restLastPaint60=0;
+function restState60(){
+ if(!s.restaurant60||typeof s.restaurant60!=='object')s.restaurant60={open:false,clock:0,seq:0,spawn:0,rep:25,aff:Array(55).fill(0),visits:Array(55).fill(0),guests:[],dirt:[],staff:[],known:[],secret:[],hints:[],master:{},dishes:[],chefUntil:0,cashUntil:0,sales:0,tips:0,wages:0,cost:0,served:0,upset:0,failed:0,day:'',daySales:0,dayTips:0,dayWages:0,dayCost:0,dayServed:0,dayUpset:0,dayHints:0,trophies:[],skin:[]};
+ let r=s.restaurant60;
+ for(let k of ['aff','visits','guests','dirt','staff','known','secret','hints','dishes','trophies','skin'])if(!Array.isArray(r[k]))r[k]=[];
+ while(r.aff.length<55)r.aff.push(0);while(r.visits.length<55)r.visits.push(0);
+ if(!r.master||typeof r.master!=='object')r.master={};
+ for(let k of ['clock','seq','spawn','rep','chefUntil','cashUntil','sales','tips','wages','cost','served','upset','failed','daySales','dayTips','dayWages','dayCost','dayServed','dayUpset','dayHints'])if(!Number.isFinite(r[k]))r[k]=0;
+ if(r.day!==dkey10()){r.day=dkey10();for(let k of ['daySales','dayTips','dayWages','dayCost','dayServed','dayUpset','dayHints'])r[k]=0}
+ return r
+}
+function restStars60(id,r=restState60()){let n=r.master[id]||0;return n>=60?5:n>=30?4:n>=15?3:n>=5?2:n>=1?1:0}
+function restQuality60(item,p,idx){let label=p.label||'',g=ranks.indexOf(label);if(g>=0)return g;let n=['通常','上質','特選','極上','幻'].indexOf(label);if(n>=0)return n;return item.cat==='fruit'?(item.special?2:0):item.cat==='animal'?Math.min(4,idx+(/^(egg|milk|pork)_[1-9]/.test(item.id)?1:0)):0}
+function restItems60(){return invItems27().filter(a=>['crop','animal','fish','fruit','process'].includes(a.cat)&&a.sub!=='wool'&&a.sub!=='loot')}
+function restPlan60(a,items=restItems60(),high=false){if(!a)return null;let out=[];for(let id of a[4]){let item=items.find(v=>v.id===id);if(!item)return null;let options=item.parts.map((p,i)=>({p,i,quality:restQuality60(item,p,i)})).filter(v=>v.p.count()>0).sort((x,y)=>high?y.quality-x.quality:x.quality-y.quality);if(!options.length)return null;out.push({id,part:options[0].i})}return out}
+function restConsume60(picks,items=restItems60()){if(!Array.isArray(picks)||!picks.length||picks.length>5||new Set(picks.map(p=>p.id)).size!==picks.length)return null;let arr=picks.map(q=>{let item=items.find(a=>a.id===q.id),p=item?.parts[q.part];return p&&p.count()>0?{item,p,quality:restQuality60(item,p,q.part)}:null});if(arr.some(x=>!x))return null;let quality=arr.reduce((n,x)=>n+x.quality,0)/arr.length,cost=arr.reduce((n,x)=>n+Math.round(x.p.price||0),0);for(let x of arr)x.p.take(1);return {quality,cost}}
+function restTheme60(t=now()){let d=new Date(t+9*3600000),types=['fish','veg','sweet','fruit','egg','meat','all'];return types[(d.getUTCFullYear()*12+d.getUTCMonth())%types.length]}
+
+
+
+function restKnown60(a,r=restState60()){return !!a&&(a[6]==='public'||a[6]==='hidden'&&r.known.includes(a[0])||a[6]==='secret'&&r.secret.includes(a[0]))}
+function restPrice60(a,m){return Math.max(30,Math.ceil(m.cost*(1.30+(a[6]==='secret'?.15:0))+12+a[4].length*12))}
+function restScore60(a,quality,stars,theme=restTheme60()){return restClamp60(Math.round(stars*5+restClamp60(quality,0,4)*8.75+a[5]*5+(theme==='all'||a[2]===theme?15:0)))}
+function restFinishDish60(a,m,r=restState60()){r.master[a[0]]=(r.master[a[0]]||0)+1;let stars=restStars60(a[0],r);return {id:a[0],quality:m.quality,stars,score:restScore60(a,m.quality,stars),cost:m.cost,value:restPrice60(a,m),at:now(),uid:++r.seq}}
+function restMake60(id,picks,method,research=false){let r=restState60(),a=restBy60(id),items=restItems60();
+ if(research){let key=picks.map(p=>p.id).sort().join(',');a=restRecipes60.find(q=>q[3]===method&&q[4].slice().sort().join(',')===key&&(q[6]!=='secret'||restKnown60(q,r)))}else{if(!restKnown60(a,r))return false;picks=restPlan60(a,items,method==='high');if(!picks)return false}
+ let m=restConsume60(picks,items);if(!m)return false;
+ if(!a){r.failed++;r.cost+=m.cost;r.dayCost+=m.cost;update('研究失敗：不思議な料理を作りました');return true}
+ let found=!restKnown60(a,r);if(found&&a[6]==='hidden')r.known.push(a[0]);let dish=restFinishDish60(a,m,r);r.dishes.push(dish);r.cost+=m.cost;r.dayCost+=m.cost;update((found?'NEW！ レシピ発見：':'料理完成：')+a[1]);return true
+}
+function restHint60(r,g,rng=Math.random){let list=restRecipes60.filter(a=>a[6]==='hidden'&&!restKnown60(a,r)&&!r.hints.includes(a[0]));if(!list.length)return;let a=list.filter(x=>x[2]===restGuestDef60(g.id).pref);if(!a.length)a=list;let hint=a[Math.floor(rng()*a.length)];r.hints.push(hint[0]);r.dayHints++;r.lastHint=hint[0]}
+function restHintText60(id){let a=restBy60(id);if(!a)return '';let items=restItems60(),names=a[4].map(k=>items.find(x=>x.id===k)?.name||'食材');return 'この前、<em>'+names[0]+'</em>を使ってね。<em>'+a[3]+'</em>と美味しかったんだ。'+(names.length>1?'確か <em>'+names[1]+'</em> も入っていたよ。':'')+(names.length>2?' あとは何だったかな…？':'')}
+function restMenu60(r,items=restItems60()){return restRecipes60.filter(a=>restKnown60(a,r)&&(r.dishes.some(d=>d.id===a[0])||restPlan60(a,items)))}
+function restSpawn60(r,force=false,rng=Math.random){if(r.guests.length>=6)return false;let used=new Set(r.guests.map(g=>g.id)),seats=new Set(r.guests.map(g=>g.seat));let vip=force||r.rep>=20&&rng()<(.04+r.rep*.001);let pool=restNames60.map((n,i)=>i).filter(i=>!used.has(i)&&(vip?i>=40:i<40));if(!pool.length)return false;let id=pool[Math.floor(rng()*pool.length)],def=restGuestDef60(id),seat=Array.from({length:6},(_,i)=>i).find(i=>!seats.has(i)),menu=restMenu60(r),fav=menu.filter(a=>a[2]===def.pref),choice=(fav.length?fav:menu);let a=choice[Math.floor(rng()*choice.length)]||restRecipes60[0],special=rng()<def.special;
+ r.guests.push({uid:++r.seq,id,seat,state:'arrive',at:r.clock,until:r.clock+5,order:a[0],special,quality:0,stars:0,value:0,satisfaction:100,waitSince:0});r.visits[id]++;r.spawn=r.clock+7+Math.floor(rng()*5);return true}
+function restSeat60(seat){return seat<3?[15,38+seat*11.5]:[85,44+(seat-3)*11.5]}
+function restPosition60(g,r){let seat=restSeat60(g.seat),p=restClamp60((r.clock-g.at)/Math.max(1,g.until-g.at),0,1);let lerp=(a,b,n)=>[a[0]+(b[0]-a[0])*n,a[1]+(b[1]-a[1])*n];let aisle=seat[0]<50?42:58;if(g.state==='arrive'){if(p<.2)return lerp([50,88],[aisle,75],p/.2);if(p<.7)return lerp([aisle,75],[aisle,seat[1]],(p-.2)/.5);return lerp([aisle,seat[1]],seat,(p-.7)/.3)}if(g.state==='walkcash'){if(p<.3)return lerp(seat,[aisle,seat[1]],p/.3);if(p<.75)return lerp([aisle,seat[1]],[aisle,33],(p-.3)/.45);return lerp([aisle,33],[70,34],(p-.75)/.25)}if(g.state==='cashwait'||g.state==='cashwork')return [70+(g.seat%2)*7,34+Math.min(2,r.guests.filter(q=>['cashwait','cashwork'].includes(q.state)&&q.uid<g.uid).length)*5];if(g.state==='leave'){let start=g.exitFrom||seat;if(p<.25)return lerp(start,[aisle,start[1]],p/.25);if(p<.8)return lerp([aisle,start[1]],[aisle,76],(p-.25)/.55);return lerp([aisle,76],[50,91],(p-.8)/.2)}return seat}
+function restChange60(g,state,r,duration=0){g.state=state;g.at=r.clock;g.until=r.clock+duration}
+function restDirty60(r,g,rng=Math.random){if(r.dirt.length>=8||rng()>(restGuestDef60(g.id).kind==='食いしん坊'?.5:.22))return;let p=restSeat60(g.seat);r.dirt.push({uid:++r.seq,x:p[0]<50?p[0]+8:p[0]-8,y:p[1]+4,type:Math.floor(rng()*4),at:r.clock})}
+function restClean60(r){return Math.max(0,100-r.dirt.length*12)}
+function restLeave60(r,g,paid=false,rng=Math.random){let def=restGuestDef60(g.id),clean=restClean60(r),ok=paid&&g.satisfaction>=50;
+ if(paid){let tip=ok?Math.floor(g.value*(g.id>=40?.25:.06)):0;s.coins+=g.value+tip;r.sales+=g.value;r.tips+=tip;r.daySales+=g.value;r.dayTips+=tip;r.served++;r.dayServed++;extra10().earned+=g.value+tip}
+ if(ok){let change=g.specialDone?12:3;if(clean<60&&def.kind==='きれい好き')change-=5;r.aff[g.id]=restClamp60(r.aff[g.id]+change);r.rep=restClamp60(r.rep+(clean>=85?1:clean<60?-1:0));if(g.specialDone&&rng()<.55||r.aff[g.id]>=40&&rng()<.12)restHint60(r,g,rng)}
+ else{r.aff[g.id]=restClamp60(r.aff[g.id]-(g.id>=40?8:4));r.rep=restClamp60(r.rep-(g.id>=40?3:1));r.upset++;r.dayUpset++}
+ g.exitFrom=restPosition60(g,r);restChange60(g,'leave',r,5)
+}
+function restOrder60(r,g,normal=false){if(!g||g.state!=='call')return false;let a=restBy60(g.order),items=restItems60();if(normal){let menu=restMenu60(r,items);a=menu.find(q=>q[2]===restGuestDef60(g.id).pref)||menu[0];if(!a)return false;g.order=a[0]}
+ if(!restKnown60(a,r))return false;let high=g.special&&!normal,existing=r.dishes.findIndex(d=>d.id===a[0]&&(!high||d.quality>=1));let dish;
+ if(existing>=0)dish=r.dishes.splice(existing,1)[0];else{let plan=restPlan60(a,items,high);if(!plan)return false;if(high&&plan.reduce((n,q)=>{let item=items.find(x=>x.id===q.id);return n+restQuality60(item,item.parts[q.part],q.part)},0)/plan.length<1)return false;let m=restConsume60(plan,items);if(!m)return false;dish=restFinishDish60(a,m,r);r.cost+=m.cost;r.dayCost+=m.cost}
+ g.specialDone=high;g.quality=dish.quality;g.stars=dish.stars;g.value=Math.round(dish.value*(high?1.25:1)*(g.id>=40?1.15:1));g.cookStart=Math.max(r.clock,r.chefUntil);g.cookEnd=g.cookStart+(existing>=0?3:5+a[5]*2);r.chefUntil=g.cookEnd;restChange60(g,'cook',r,g.cookEnd-r.clock);return true
+}
+function restEmployee60(r,role){return r.staff.find(a=>a.role===role&&a.active!==false)}
+function restSkill60(a,k){return Math.min(100,restStaffDef60(a.id)[k]+Math.floor((a.xp||0)/15))}
+function restCheckout60(r,g,manual=false){if(!g||g.state!=='cashwait'||r.cashUntil>r.clock)return false;let staff=restEmployee60(r,'cash');if(!manual&&!staff)return false;let speed=manual?75:restSkill60(staff,'speed'),dur=Math.max(2,Math.ceil(12-speed/10));r.cashUntil=r.clock+dur;g.cashStaff=manual?-1:staff.id;restChange60(g,'cashwork',r,dur);return true}
+function restTickState60(r,rng=Math.random){if(!r.open)return false;r.clock++;let changed=false;
+ for(let a of r.staff){if(a.active===false)continue;let w=restStaffDef60(a.id).wage;a.pay=(a.pay||0)+w/60;let n=Math.floor(a.pay);if(n){if(s.coins<n){a.active=false;a.pay=0;changed=true;continue}s.coins-=n;a.pay-=n;r.wages+=n;r.dayWages+=n;changed=true}}
+ if(r.clock>=r.spawn&&r.guests.length<6){if(restSpawn60(r,false,rng))changed=true}
+ for(let g of r.guests){let d=restGuestDef60(g.id),age=r.clock-g.at;
+  if(g.state==='arrive'&&r.clock>=g.until){restChange60(g,'think',r,4+g.id%4);changed=true}
+  else if(g.state==='think'&&r.clock>=g.until){restChange60(g,'call',r);changed=true}
+  else if(g.state==='call'&&age>d.patience){restLeave60(r,g,false,rng);changed=true}
+  else if(g.state==='cook'&&r.clock>=g.until){let delay=r.clock-g.at;restChange60(g,'eat',r,9);if(delay>d.patience)g.satisfaction-=15;changed=true}
+  else if(g.state==='eat'&&r.clock>=g.until){restDirty60(r,g,rng);restChange60(g,'walkcash',r,5);changed=true}
+  else if(g.state==='walkcash'&&r.clock>=g.until){restChange60(g,'cashwait',r);g.waitSince=r.clock;changed=true}
+  else if(g.state==='cashwait'&&age>d.patience){g.satisfaction=40;restLeave60(r,g,true,rng);changed=true}
+  else if(g.state==='cashwork'&&r.clock>=g.until){let a=r.staff.find(q=>q.id===g.cashStaff);if(a){a.xp=(a.xp||0)+2;if(r.clock-g.waitSince>Math.max(6,d.patience/3))g.satisfaction-=40;if(rng()>(restSkill60(a,'accuracy')/100))g.satisfaction-=8;if(restSkill60(a,'service')>=80)g.satisfaction+=8}if(restClean60(r)<50)g.satisfaction-=d.kind==='きれい好き'?45:20;restLeave60(r,g,true,rng);changed=true}
+ }
+ let old=r.guests.length;r.guests=r.guests.filter(g=>g.state!=='leave'||g.until>r.clock);if(r.guests.length!==old)changed=true;
+ let cash=r.guests.find(g=>g.state==='cashwait');if(cash&&restCheckout60(r,cash))changed=true;
+ let cleaner=restEmployee60(r,'clean');if(cleaner&&r.dirt.length&&r.clock>=(cleaner.next||0)){r.dirt.shift();cleaner.next=r.clock+Math.max(3,Math.ceil(14-restSkill60(cleaner,'speed')/10));cleaner.xp=(cleaner.xp||0)+1;changed=true}
+ if(r.clock%30===0&&restClean60(r)<60){r.rep=restClamp60(r.rep-1);changed=true}
+ return changed
+}
+function restSprite60(id,kind='guest',work=false){let type,idx,cols,rows;if(kind==='staff'){type='staff';idx=(Math.floor(id/5)*10)+(id%5)*2+(work?1:0);cols=10;rows=4}else if(kind==='chef'){type='chef';idx=id;cols=4;rows=2}else if(id>=40){type='vip';idx=id-40;cols=5;rows=3}else if(id>=30){type='tako';idx=id-30;cols=5;rows=2}else{type='normal';idx=id;cols=10;rows=3}return '<span aria-hidden="true" class="restSprite60 '+type+'60" style="background-size:'+cols*100+'% '+rows*100+'%;background-position:'+(idx%cols)/(cols-1)*100+'% '+Math.floor(idx/cols)/(rows-1)*100+'%"></span>'}
+function restArtInit60(){let src=window.RESTAURANT_ART60||{},extra=window.RESTAURANT_SCENE60||{};for(let [k,v] of Object.entries({...src,...extra}))if(typeof v==='string'&&v.startsWith('iVBOR'))document.documentElement.style.setProperty('--rest-'+k,'url(data:image/png;base64,'+v+')')}
+function restGuestHTML60(g,r){let p=restPosition60(g,r),def=restGuestDef60(g.id),status={think:'…',call:'✋',cook:'🍳',eat:'🍽',cashwait:'💰',cashwork:'…'}[g.state]||'';return '<button class="restActor60 '+(def.vip?'vipActor60 ':'')+(g.state==='arrive'||g.state==='walkcash'||g.state==='leave'?'walk60':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%" data-a="v10restGuest60:'+g.uid+'" aria-label="'+def.name+' '+g.state+'">'+(def.vip?'<span class="restVIP60">VIP</span>':'')+restSprite60(g.id)+(status?'<span class="restBubble60">'+status+'</span>':'')+'</button>'}
+function restStage60(r){let h='<div class="restStage60"><div class="restRoomFallback60"><span>厨房</span><div class="restTables60">'+Array.from({length:6},(_,i)=>'<i></i>').join('')+'</div><span>入口</span></div><div class="restScene60"></div><div id="restActors60">'+restActors60(r)+'</div></div>';return h}
+function restActors60(r){let h=r.guests.map(g=>restGuestHTML60(g,r)).join('');let work=r.guests.some(g=>g.state==='cook'&&g.cookStart<=r.clock),chefFrame=work?[1,3,4,6][r.clock%4]:r.open?[0,1,2][r.clock%3]:0;h+='<div class="restActor60 restChef60" style="left:'+(31+(r.clock%9)*4)+'%;top:19%">'+restSprite60(chefFrame,'chef')+'<span class="restBubble60">'+(work?'🍳':'シェフ')+'</span></div>';
+ for(let a of r.staff){if(a.active===false)continue;let dirt=r.dirt[0],p=a.role==='cash'?[80,29]:dirt?[dirt.x,dirt.y]:[39,75];h+='<div class="restActor60" style="left:'+p[0]+'%;top:'+p[1]+'%">'+restSprite60(a.id,'staff',true)+'<span class="restBubble60">'+(a.role==='cash'?'レジ':'清掃')+'</span></div>'}
+ for(let d of r.dirt)h+='<button class="restDirt60" style="left:'+d.x+'%;top:'+d.y+'%" data-a="v10restClean60:'+d.uid+'" aria-label="ゴミを片付ける">'+['▰','✦','●','▧'][d.type]+'</button>';return h}
+function restService60(r){let h='<div class="restStats60"><span>評判 <b id="restRep60">'+r.rep+'</b></span><span>清潔度 <b id="restCleanStat60">'+restClean60(r)+'%</b></span><span>来店中 <b id="restN60">'+r.guests.length+'/6</b></span></div><div class="restActions60">'+b10(r.open?'閉店する':'開店する','restOpen60')+b10('VIP来店（テスト）','restVIP60',!r.open||r.guests.length>=6)+'</div>'+restStage60(r)+'<p>✋ をタップして注文を聞く。💰 をタップして手動会計。床のゴミもタップできます。レストラン画面を離れると営業は一時停止します。</p>';
+ let g=r.guests.find(q=>q.uid===restSelected60);if(g){let def=restGuestDef60(g.id),a=restBy60(g.order);h+='<div class="restDetail60">'+restSprite60(g.id)+'<div><b>'+(def.vip?'VIP ｜ ':'')+def.name+'</b><small>'+def.kind+' ｜ 好感度 '+r.aff[g.id]+'/100</small></div></div>';if(g.state==='call'){h+='<div class="restTalk60">'+(g.special?'今日は <em>上質な食材</em> を使った '+a[1]+' が食べたいな！':a[1]+' をお願いします。')+'</div>'+b10(g.special?'特別注文を受ける':'注文を受ける','restAccept60:'+g.uid)+b10('通常メニューを勧める','restNormal60:'+g.uid)+b10('注文をお断りする','restDecline60:'+g.uid)}else if(g.state==='cashwait')h+=b10('会計する','restPay60:'+g.uid);else h+='<p>'+({arrive:'入店中',think:'メニューを見ています',cook:'調理中',eat:'お食事中',walkcash:'レジへ移動中',cashwork:'会計中',leave:'お帰り中'}[g.state]||'')+'</p>'}
+ if(r.lastHint)h+='<div class="restTalk60"><b>新しいレシピのヒント！</b><br>'+restHintText60(r.lastHint)+'</div>';return h}
+function restRecipeHtml60(r){let items=restItems60(),h='<p>食材を使って調理。熟練度は料理ごとに ★1〜5。高品質素材で品評会の点数が上がります。</p><div class="restRecipeGrid60">';
+ for(let a of restRecipes60){let known=restKnown60(a,r),stars=restStars60(a[0],r);h+='<div class="restRecipe60">'+(known?icon(a[7]):'<strong class="restUnknown60">?</strong>')+'<b>'+(known?a[1]:a[6]==='secret'?'秘伝のレシピ':'未発見レシピ')+'</b><small class="restGold60">'+'★'.repeat(stars)+'☆'.repeat(5-stars)+'</small>';
+ if(known){h+='<small>難易度 '+a[5]+' ｜ '+a[3]+' ｜ '+(r.master[a[0]]||0)+'回</small><small>'+a[4].map(id=>items.find(x=>x.id===id)?.name||id).join('・')+'</small>'+b10('通常素材で調理','restMake60:'+a[0]+':low',!restPlan60(a,items))+b10('高品質素材で調理','restMake60:'+a[0]+':high',!restPlan60(a,items,true))}else if(a[6]==='secret')h+='<small>料理品評会の上位報酬（予定）</small>';h+='</div>'}
+ h+='</div><h3>自由調理・レシピ研究</h3><div class="restActions60">'+restMethods60.map(m=>b10((restMethod60===m?'✓ ':'')+m,'restMethod60:'+m)).join('')+'</div><p>食材 '+restPick60.length+'/5種類：'+restPick60.map(q=>items.find(x=>x.id===q.id)?.name||q.id).join('・')+'</p>';
+ let ids=new Set(restRecipes60.filter(a=>a[6]!=='secret'||restKnown60(a,r)).flatMap(a=>a[4]));for(let item of items.filter(x=>ids.has(x.id)&&x.count)){let selected=restPick60.find(x=>x.id===item.id);h+='<div class="restIngredient60">'+icon(item.art)+'<b>'+item.name+'</b><div>'+item.parts.map((p,i)=>p.count()?b10((selected?.part===i?'✓ ':'')+p.label+' ×'+p.count(),'restPick60:'+item.id+':'+i):'').join('')+'</div></div>'}h+=b10('研究調理をする','restResearch60',!restPick60.length)+b10('食材選択を解除','restReset60');
+ h+='<h3>ヒント手帳</h3>'+(r.hints.map(id=>'<div class="restTalk60">'+restHintText60(id)+'</div>').join('')||'<p>まだヒントがありません。客の好感度を上げましょう。</p>');
+ h+='<h3>作った料理</h3>'+(r.dishes.slice(-30).reverse().map(d=>{let a=restBy60(d.id);return a?'<div class="restIngredient60">'+icon(a[7])+'<div><b>'+a[1]+'</b><small>★'+d.stars+' ｜ 品質 '+d.quality.toFixed(1)+'/4 ｜ '+fmt(d.value)+' G</small></div>'+b10('品評会に出品','restContest60:'+d.uid,!restContestAllowed60(d,r))+'</div>':''}).join('')||'<p>まだ料理を作っていません。</p>')+(r.failed?b10('不思議な料理 '+r.failed+'個を出荷（'+r.failed*5+' G）','restFailed60'):'');return h}
+function restStaffHtml60(r){let h='<p>時給はゲーム内の営業60秒ごとに計算。閉店中・他画面では人件費も発生しません。</p><h3>勤務スタッフ</h3>';
+ for(let a of r.staff){let d=restStaffDef60(a.id);h+='<div class="restStaff60">'+restSprite60(a.id,'staff',true)+'<div><b>'+d.name+'</b><small>'+ (a.role==='cash'?'レジ':'清掃')+' ｜ '+d.wage+' G/時 ｜ 経験 '+(a.xp||0)+'</small></div>'+b10(a.active===false?'勤務再開':'休ませる','restStaffToggle60:'+a.id)+b10('解雇','restFire60:'+a.id)+'</div>'}
+ h+='<h3>アルバイト応募者</h3><p>候補者20人。毎日4人が応募します。レジと清掃を各1人雇えます。</p>';let day=Math.floor((now()+9*3600000)/86400000);for(let j=0;j<4;j++){let i=(day*4+j)%20,d=restStaffDef60(i);if(r.staff.some(a=>a.id===i))continue;h+='<div class="restApplicant60"><div class="restDetail60">'+restSprite60(i,'staff')+restSprite60(i,'staff',true)+'<div><b>'+d.name+'</b><small>時給 '+d.wage+' G</small></div></div>'+[['作業速度','speed'],['接客力','service'],['正確性','accuracy'],['体力','stamina'],['成長力','growth']].map(([n,k])=>'<div class="restSkill60"><span>'+n+'</span>'+meter10(d[k],100)+'<b>'+d[k]+'</b></div>').join('')+'<div class="restActions60">'+b10('レジ採用','restHire60:'+i+':cash',r.staff.some(a=>a.role==='cash'))+b10('清掃採用','restHire60:'+i+':clean',r.staff.some(a=>a.role==='clean'))+'</div></div>'}return h}
+function restGuestList60(r){return '<p>一般客40人・VIP15人。好物や性格、好感度を確認できます。</p><div class="restGuestGrid60">'+restNames60.map((n,i)=>{let d=restGuestDef60(i);return '<div class="restGuestCard60 '+(d.vip?'vipCard60':'')+'">'+(d.vip?'<span class="restVIPStatic60">VIP</span>':'')+restSprite60(i)+'<b>'+n+'</b><small>'+d.kind+' / '+restCat60[d.pref]+'</small><small>好感度 '+r.aff[i]+'/100</small>'+meter10(r.aff[i],100)+'<small>来店 '+r.visits[i]+'回</small></div>'}).join('')+'</div>'}
+function restReport60(r){return '<h3>本日の営業結果</h3>'+[['来店・会計完了',r.dayServed+'人'],['料理売上',fmt(r.daySales)+' G'],['チップ',fmt(r.dayTips)+' G'],['人件費',fmt(r.dayWages)+' G'],['食材の参考原価',fmt(r.dayCost)+' G'],['営業利益（原価控除後）',fmt(r.daySales+r.dayTips-r.dayWages-r.dayCost)+' G'],['不満客',r.dayUpset+'人'],['レシピのヒント',r.dayHints+'件']].map(([a,b])=>'<div class="restReportRow60"><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<p>食材原価は参考値で、所持Gから二重に引きません。</p>'}
+function restaurantRender52(){let r=restState60();restArtInit60();let tabs=[['service','営業'],['recipe','料理'],['staff','求人'],['guest','客図鑑'],['report','売上']];let h='<div class="restTabs60">'+tabs.map(([k,n])=>'<button class="'+(restTab60===k?'on60':'')+'" data-a="v10restTab60:'+k+'">'+n+'</button>').join('')+'</div><div class="restTop60"><b>'+ (r.open?'営業中':'閉店中')+'</b><span>'+fmt(s.coins)+' G</span></div>';h+=restTab60==='service'?restService60(r):restTab60==='recipe'?restRecipeHtml60(r):restTab60==='staff'?restStaffHtml60(r):restTab60==='guest'?restGuestList60(r):restReport60(r);screen10('レストラン',h)}
+function restTick60(){if(panel!=='restaurant52'||restTab60!=='service'||document.hidden)return;let r=restState60();if(!r.open)return;let changed=restTickState60(r);if(changed){save();stats()}let el=$('restActors60');if(el)el.innerHTML=restActors60(r);for(let [id,value] of [['restRep60',r.rep],['restCleanStat60',restClean60(r)+'%'],['restN60',r.guests.length+'/6']])if($(id))$(id).textContent=value;let sel=r.guests.find(q=>q.uid===restSelected60);if(restSelected60>=0&&(!sel||sel.state!=='call'&&sel.state!=='cashwait')){restSelected60=-1;render()}if(r.clock%10===0)save()}
+function restSchedule60(t=now()){let d=new Date(t+9*3600000),y=d.getUTCFullYear(),m=d.getUTCMonth(),start=Date.UTC(y,m,1)-9*3600000,id=y+'-'+String(m+1).padStart(2,'0');return [['fish',0,7],['harvest',10,17],['cook',20,27]].map(([type,a,b])=>({id:id+'-'+type,type,start:start+a*86400000,end:start+b*86400000}))}
+function restSyncSchedule60(){let sch=restSchedule60();if(eventSchedule39[0]?.id!==sch[0].id)eventSchedule39.splice(0,eventSchedule39.length,...sch)}
+function restContestAllowed60(d,r=restState60(),t=now()){let e=eventActive39('cook',d.at,t);if(!e)return false;let rec=eventLedger39(e),day=new Date(t+9*3600000).toISOString().slice(0,10);return !!rec&&((rec.cookDays60||{})[day]||0)<3}
+function restContest60(uid,r=restState60()){let i=r.dishes.findIndex(d=>d.uid===uid),d=r.dishes[i];if(!d||!restContestAllowed60(d,r))return false;let e=eventActive39('cook',d.at,now()),rec=eventLedger39(e),day=new Date(now()+9*3600000).toISOString().slice(0,10);if(!rec.cookDays60)rec.cookDays60={};rec.cookDays60[day]=(rec.cookDays60[day]||0)+1;let score=restScore60(restBy60(d.id),d.quality,d.stars);if(score>rec.score){rec.score=score;rec.best={id:d.id,score,at:d.at}}r.dishes.splice(i,1);update('品評会に出品：'+score+'点（端末内テスト記録）');return true}
+function restCommand60(cmd,x,y){let r=restState60(),i=Number(x),g=r.guests.find(q=>q.uid===i);if(panel!=='restaurant52')return false;
+ if(cmd==='v10restTab60'){if(['service','recipe','staff','guest','report'].includes(x)){restTab60=x;restSelected60=-1;render()}return true}
+ if(cmd==='v10restOpen60'){r.open=!r.open;if(r.open)r.spawn=r.clock;update(r.open?'開店しました':'閉店しました');return true}
+ if(cmd==='v10restVIP60'){if(r.open&&restSpawn60(r,true)){update('VIPのお客様が来店！')}return true}
+ if(cmd==='v10restGuest60'){if(g){restSelected60=i;if(g.state==='cashwait'&&!restEmployee60(r,'cash'))restCheckout60(r,g,true);update()}return true}
+ if(cmd==='v10restAccept60'||cmd==='v10restNormal60'){if(restOrder60(r,g,cmd==='v10restNormal60')){restSelected60=-1;update('注文を受け付けました')}else seedNotice58('必要な食材がありません。通常メニューも確認してください。',false);return true}
+ if(cmd==='v10restDecline60'){if(g?.state==='call'){g.exitFrom=restPosition60(g,r);restChange60(g,'leave',r,5);restSelected60=-1;update('注文をお断りしました')}return true}
+ if(cmd==='v10restPay60'){if(restCheckout60(r,g,true)){restSelected60=-1;update()}return true}
+ if(cmd==='v10restClean60'){let j=r.dirt.findIndex(q=>q.uid===i);if(j>=0){r.dirt.splice(j,1);update('店内をきれいにしました')}return true}
+ if(cmd==='v10restHire60'){let day=Math.floor((now()+9*3600000)/86400000),candidates=Array.from({length:4},(_,j)=>(day*4+j)%20);if(candidates.includes(i)&&['cash','clean'].includes(y)&&!r.staff.some(a=>a.id===i||a.role===y)){r.staff.push({id:i,role:y,xp:0,active:true,pay:0});update(restStaffDef60(i).name+'を採用しました')}return true}
+ if(cmd==='v10restFire60'){let j=r.staff.findIndex(a=>a.id===i);if(j>=0&&confirm(restStaffDef60(i).name+'を解雇しますか？')){r.staff.splice(j,1);update('雇用を終了しました')}return true}
+ if(cmd==='v10restStaffToggle60'){let a=r.staff.find(q=>q.id===i);if(a){a.active=a.active===false;update()}return true}
+ if(cmd==='v10restMake60'){if(!restMake60(x,[],y))seedNotice58('食材が不足しています',false);return true}
+ if(cmd==='v10restMethod60'){if(restMethods60.includes(x)){restMethod60=x;render()}return true}
+ if(cmd==='v10restPick60'){let item=restItems60().find(a=>a.id===x),part=Number(y);if(item?.parts[part]?.count()){let old=restPick60.find(q=>q.id===x);if(old?.part===part)restPick60=restPick60.filter(q=>q.id!==x);else if(old)old.part=part;else if(restPick60.length<5)restPick60.push({id:x,part});render()}return true}
+ if(cmd==='v10restReset60'){restPick60=[];render();return true}
+ if(cmd==='v10restResearch60'){if(restMake60('',restPick60,restMethod60,true)){restPick60=[];render()}else seedNotice58('食材を確認してください',false);return true}
+ if(cmd==='v10restFailed60'){let n=r.failed;if(n){s.coins+=n*5;r.failed=0;update('不思議な料理を出荷しました')}return true}
+ if(cmd==='v10restContest60'){restContest60(i,r);return true}
+ return false
+}
+
 
 
 let seedToastTimer58;
@@ -2048,6 +2245,8 @@ const renderBefore16=render;render=function(){if(panel==='seedSelect56')return s
 const clickBefore16=$('sheet').onclick;
 $('sheet').onclick=function(ev){
  let b=ev.target.closest('[data-a]');if(!b||b.disabled)return;let a=b.dataset.a,[cmd,x,y,z]=a.split(':'),i=Number(x),j=Number(y),breed=Number(z),valid=i>=0&&i<3&&Number.isInteger(i);
+ if(cmd==='v10eventDeliver60'&&panel==='events37'){let e=eventActive39('harvest');if(e&&eventDelivery39(e.id,i,j,Number(z)))update('大会に納品しました');return}
+ if(/^v10rest/.test(cmd))return restCommand60(cmd,x,y);
  if(cmd==='v10seedBuy58')return seedPurchase58(i,j);
  if(cmd==='v10seedChoose56'&&panel==='seedSelect56'){if(seedChoose56(i)){close();update(crops[i][0]+'の種を選択しました')}return}
  if(/^v10orch(?:Tab|Choose|Unlock)55$/.test(cmd)||cmd==='v10orchBuy59')return orchardPickerCmd55(cmd,x,j);
@@ -2123,5 +2322,5 @@ $('sheet').addEventListener('keydown',ev=>{let a=ev.target.closest('.chicken21[d
 barnState16();cookState25();fishProgress32();fishClearResult36();save();
 
 // Restore timer labels without re-creating the map or resetting the camera.
-homeArt51();homeState51();orchardState54();save();playerInit39();npcInit52();takopiMapInit47();setInterval(takopiPaint47,100);stats();updateMap();resize();refreshArt13().catch(()=>{});setInterval(()=>{work10();takopiHelp47();updateMap();if(panel==='facility'&&barnIndex17(facility)>=0&&s.fac[facility])barnTick16();else if(panel==='orchard52')orchardTick52();else if(panel==='kitchen25')cookTick25();else if(panel==='orders')orderTick30();else if(panel==='barnBreeds17'||panel==='barnManage18'){}else if(['facility','fac','pets','explore','shop','water','helper'].includes(panel))render()},1000);
+homeArt51();homeState51();orchardState54();restSyncSchedule60();restState60();save();setInterval(restSyncSchedule60,60000);setInterval(restTick60,1000);playerInit39();npcInit52();takopiMapInit47();setInterval(takopiPaint47,100);stats();updateMap();resize();refreshArt13().catch(()=>{});setInterval(()=>{work10();takopiHelp47();updateMap();if(panel==='facility'&&barnIndex17(facility)>=0&&s.fac[facility])barnTick16();else if(panel==='orchard52')orchardTick52();else if(panel==='kitchen25')cookTick25();else if(panel==='orders')orderTick30();else if(panel==='barnBreeds17'||panel==='barnManage18'){}else if(['facility','fac','pets','explore','shop','water','helper'].includes(panel))render()},1000);
 </script></body></html>
