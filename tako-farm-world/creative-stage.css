@@ -36,3 +36,26 @@
 #sheet .creativeCard70:not(:has(.creativeArt70:not(.silhouette70))){background:#20313b;border-style:solid} #sheet .creativeCard70 .silhouette70{background:#152631;border:1px solid #5c717a;border-radius:6px} #sheet .creativeCard70.rank70LR .silhouette70{border-color:#b29350} #sheet .creativeCard70 .silhouette70>span:not(.restDishArt68){color:#d9c79c;text-shadow:1px 1px #172430}
 @media(max-height:650px){#creativePicker72 .c72FoodCard{min-height:70px} #creativePicker72 .c72FoodCard img{height:32px;width:32px} #creativeScene72 .c72ResultTitle{margin-top:4vh} #creativeScene72 .c72Discovery .restDishArt68{max-height:18vh;max-width:18vh}}
 @media(prefers-reduced-motion:reduce){#creativeScene72 .c72Blackout,#creativeScene72 .c72ResultTitle,#creativeScene72 .c72Discovery,#creativeScene72 .c72Falling span,#creativeScene72 .c72Steam i{animation:none!important} #creativeScene72 .c72Blackout,#creativeScene72 .c72Falling,#creativeScene72 .c72Steam{display:none} #creativeScene72 .c72Progress i{transition:none}}
+
+/* v0.74 grouped ingredient cards and compact quality selection */
+#creativePicker72 .c74Grouped{border:1px solid #68877f;padding:8px 3px 5px;gap:4px;min-height:100px;justify-content:flex-start}
+#creativePicker72 .c74Grouped img{margin-top:2px}
+#creativePicker72 .c74Grouped small{margin-top:auto}
+#creativePicker72 .c74Owned{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:100%;min-height:12px}
+#creativePicker72 .c74Owned span{font-size:9px;line-height:1.15;padding:1px 3px;color:var(--grade);border:1px solid var(--grade);border-radius:2px;white-space:nowrap}
+#creativePicker72 .c74QualityPanel{width:min(calc(100% - 20px),440px);gap:12px;padding:14px;background:#102e38;border:2px solid #a18b5d;border-radius:9px;box-shadow:inset 0 0 0 3px #203c43,0 12px 32px #000}
+#creativePicker72 .c74FoodHead{display:flex;align-items:center;gap:13px;padding:10px;background:#203b43;border:1px solid #607b77;border-radius:5px}
+#creativePicker72 .c74FoodHead img{width:66px;height:66px;object-fit:contain;image-rendering:pixelated;flex:none}
+#creativePicker72 .c74FoodHead b{display:block;font-size:19px;color:#ffe4a6}
+#creativePicker72 .c74FoodHead small{display:block;font-size:12px;color:#d6d4bd;margin-top:5px}
+#creativePicker72 .c74QualityGrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;width:100%}
+#creativePicker72 .c74QualityGrid.c74Five{grid-template-columns:repeat(5,minmax(0,1fr))}
+#creativePicker72 button.c74QualityCell{min-width:0;min-height:62px;padding:6px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid var(--grade);border-radius:4px;background:#223b43;box-shadow:inset 0 -3px 0 #0e252d;color:#f5eee0}
+#creativePicker72 .c74QualityCell b{font-size:14px;line-height:1.2;color:var(--grade);white-space:nowrap}
+#creativePicker72 .c74QualityCell small{font-size:12px;line-height:1.1;color:#f7eee1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#creativePicker72 button.c74QualityCell:disabled{opacity:.42;background:#142b34;box-shadow:none}
+#creativePicker72 button.c74QualityCell:active:not(:disabled){background:#48605b;box-shadow:inset 0 0 0 1px var(--grade)}
+#creativePicker72 .c74QualityHint{font-size:11px;color:#abc2bd;text-align:center;margin:0}
+#creativePicker72 button.c74Back{background:transparent;border-color:#617c77;color:#c7d8cd;font-size:12px;min-height:40px;border-radius:4px}
+@media(max-width:360px){#creativePicker72 .c74QualityPanel{padding:10px;gap:9px}#creativePicker72 .c74QualityGrid{gap:3px}#creativePicker72 button.c74QualityCell{min-height:58px}#creativePicker72 .c74QualityCell b{font-size:12px}#creativePicker72 .c74QualityCell small{font-size:11px}}
+@media(max-height:650px){#creativePicker72 .c74Grouped{min-height:80px;padding-top:4px}#creativePicker72 .c74FoodHead img{width:48px;height:48px}}
