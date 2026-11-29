@@ -149,3 +149,22 @@
 #sheet .restTableDish62 .restDishArt68{display:block;width:100%;height:auto;aspect-ratio:1}
 #restModal61 .restPopDish61 .restDishArt68{width:min(35vw,118px);height:auto;aspect-ratio:1}
 #restModal61 .restPopResult61 .restDishArt68{width:min(57vw,180px);height:auto;aspect-ratio:1}
+
+/* v0.69: guest speech, kitchen poses and prepared stock */
+#sheet .restSpeech69{position:absolute;bottom:100%;margin-bottom:6px;z-index:6;min-width:65px;max-width:112px;width:max-content;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:10px;font-weight:600;text-align:left;background:#fff8e6;color:#523b2c;padding:5px 7px;border:1px solid #8d6947;border-radius:7px;box-shadow:0 1px 2px #38291a66;pointer-events:none}
+#sheet .restSpeech69.left69{left:0}
+#sheet .restSpeech69.right69{right:0}
+#sheet .restSpeech69:after{content:"";position:absolute;top:100%;left:12px;width:7px;height:7px;background:#fff8e6;border-right:1px solid #8d6947;border-bottom:1px solid #8d6947;transform:translateY(-4px) rotate(45deg)}
+#sheet .restSpeech69.right69:after{left:auto;right:12px}
+#sheet .restActor60:has(.restSpeech69){z-index:6}
+#sheet .restActor60:has(.restSpeech69) .restVIP60{top:0;left:-9px}
+#sheet .restActor60:has(.restSpeech69) .restBubble60{top:12%;left:76%}
+#sheet .restActor60.restChef60{width:10%;transition:left .9s linear,top .9s linear}
+#sheet .restStock69{display:block;padding:5px 4px;background:#244c45;color:#d9f2c5;border-radius:5px;font-weight:bold}
+#sheet .restPickerRow69{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #38555c}
+#sheet .restPickerRow69 .restDishArt68{width:50px;height:50px;flex:none}
+#sheet .restPickerRow69>div{flex:1;min-width:0}
+#sheet .restPickerRow69 b,#sheet .restPickerRow69 small{display:block;font-size:12px;overflow-wrap:anywhere}
+#sheet .restPickerRow69 small{color:#b7d1bd;font-size:10px}
+#sheet .restPickerRow69 button{flex:none;font-size:11px;min-width:44px}
+@media(max-width:390px){#sheet .restSpeech69{max-width:90px;min-width:55px;font-size:9px;padding:4px 5px}}
