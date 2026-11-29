@@ -1,0 +1,77 @@
+/* v0.73: pixel-art sheet, independent clickable controls */
+#sheet[data-panel="creative71"]{border:2px solid #c8a35e;box-shadow:inset 0 0 0 3px #173b43,inset 0 0 0 4px #7e7146,0 12px 35px #0007;}
+#sheet[data-panel="creative71"]>.close{background:none;border:0;box-shadow:none;padding:0;width:40px;height:40px;min-height:40px;display:grid;place-items:center}
+#sheet[data-panel="creative71"]>.close .c73Sprite{width:100%}
+#sheet[data-panel="creative71"]>h2{padding-right:46px;margin:2px 0 10px}
+#sheet .c73Title{display:block;width:100%;max-width:420px}
+#sheet .c73Sprite{display:block;width:100%;background-image:url('assets09/creative73/buttons.webp?v=073');background-repeat:no-repeat;image-rendering:pixelated;flex:none;pointer-events:none}
+#sheet .c73Text{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sheet[data-panel="creative71"] .creativeNav71{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 13px}
+#sheet[data-panel="creative71"] button.c73Button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:42px;width:100%;padding:1px;margin:0;border:0;background:none;box-shadow:none;border-radius:0;line-height:1;touch-action:manipulation}
+#sheet[data-panel="creative71"] button.c73Button:not(:disabled):active{transform:translateY(2px);filter:brightness(.84)}
+#sheet[data-panel="creative71"] button.c73Button:focus-visible{outline:2px solid #ffdc7a;outline-offset:2px}
+#sheet[data-panel="creative71"] button.c73Button:disabled{opacity:.4;filter:saturate(.5)}
+#sheet[data-panel="creative71"] .c73Categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+#sheet[data-panel="creative71"] .c73Category.c73Active{outline:2px solid #8cd3a0;outline-offset:0;background:#1b5547;border-radius:5px}
+#sheet .c73Check{position:absolute;right:2px;top:0;background:#165a39;color:#fff4cb;border:1px solid #b7eeaa;border-radius:3px;font-size:10px;line-height:1;padding:2px;pointer-events:none}
+#sheet[data-panel="creative71"] .c73Ranks{gap:4px;margin:6px 0}
+#sheet[data-panel="creative71"] .c73Rank{gap:2px;background:#1c3038;border:1px solid #54686c;border-radius:4px;padding:1px 1px 4px}
+#sheet[data-panel="creative71"] .c73Rank.c73Active{border-color:#ecd078;background:#344440;box-shadow:0 0 4px #f1d76a}
+#sheet[data-panel="creative71"] .c73Count{display:block;font-size:10px;font-weight:bold;line-height:1.1;color:#f3e6c8;font-variant-numeric:tabular-nums}
+#sheet[data-panel="creative71"] .c73All{width:41%;max-width:165px;min-height:40px;margin:3px 0 9px}
+#sheet[data-panel="creative71"] .c73Arrow{width:42px;min-height:42px}
+#sheet[data-panel="creative71"] .c73Section{display:flex;align-items:center;gap:7px;font-size:15px;color:#f8e5ba;margin:12px 0 7px}
+#sheet[data-panel="creative71"] .c73Section:after{content:'';height:1px;background:#bfa064;flex:1}
+#sheet[data-panel="creative71"] .creativeTop71{border-color:#bfa064;border-radius:5px}
+#sheet[data-panel="creative71"] .creativeCard70{border-radius:4px}
+#sheet[data-panel="creative71"] .creativeCard70 .silhouette70{border-radius:3px;border-color:#9a8458}
+@media(max-width:370px){#sheet[data-panel="creative71"] .creativeNav71{gap:3px}#sheet[data-panel="creative71"] .c73Categories{gap:3px}#sheet[data-panel="creative71"] button.c73Button{min-height:40px}#sheet[data-panel="creative71"] .c73Count{font-size:9px}}
+#sheet .c73-nav-home-normal{aspect-ratio:284/94;background-size:608.450704% 995.744681%;background-position:0.138504% 0.593824%}
+#sheet .c73-nav-lab-normal{aspect-ratio:274/96;background-size:630.656934% 975.000000%;background-position:20.288858% 0.476190%}
+#sheet .c73-nav-dex-normal{aspect-ratio:284/95;background-size:608.450704% 985.263158%;background-position:40.027701% 0.475624%}
+#sheet .c73-nav-reverse-normal{aspect-ratio:273/96;background-size:632.967033% 975.000000%;background-position:59.862543% 0.476190%}
+#sheet .c73-nav-menu-normal{aspect-ratio:284/92;background-size:608.450704% 1017.391304%;background-position:79.916898% 0.710900%}
+#sheet .c73-nav-journal-normal{aspect-ratio:275/94;background-size:628.363636% 995.744681%;background-position:99.518238% 0.593824%}
+#sheet .c73-nav-reward-normal{aspect-ratio:284/93;background-size:608.450704% 1006.451613%;background-position:0.138504% 12.930012%}
+#sheet .c73-nav-home-selected{aspect-ratio:284/94;background-size:608.450704% 995.744681%;background-position:20.083102% 12.945368%}
+#sheet .c73-nav-lab-selected{aspect-ratio:275/96;background-size:628.363636% 975.000000%;background-position:40.055058% 12.857143%}
+#sheet .c73-nav-dex-selected{aspect-ratio:284/96;background-size:608.450704% 975.000000%;background-position:59.972299% 12.857143%}
+#sheet .c73-nav-reverse-selected{aspect-ratio:272/96;background-size:635.294118% 975.000000%;background-position:79.670330% 12.857143%}
+#sheet .c73-nav-menu-selected{aspect-ratio:284/92;background-size:608.450704% 1017.391304%;background-position:99.861496% 13.033175%}
+#sheet .c73-nav-journal-selected{aspect-ratio:275/94;background-size:628.363636% 995.744681%;background-position:0.412939% 25.296912%}
+#sheet .c73-nav-reward-selected{aspect-ratio:283/94;background-size:610.600707% 995.744681%;background-position:20.069204% 25.296912%}
+#sheet .c73-rank-N-normal{aspect-ratio:218/88;background-size:792.660550% 1063.636364%;background-position:40.463576% 25.471698%}
+#sheet .c73-rank-R-normal{aspect-ratio:207/88;background-size:834.782609% 1063.636364%;background-position:59.434583% 25.471698%}
+#sheet .c73-rank-SR-normal{aspect-ratio:210/88;background-size:822.857143% 1063.636364%;background-position:78.458498% 25.471698%}
+#sheet .c73-rank-UR-normal{aspect-ratio:209/88;background-size:826.794258% 1063.636364%;background-position:97.366689% 25.471698%}
+#sheet .c73-rank-LR-normal{aspect-ratio:212/88;background-size:815.094340% 1063.636364%;background-position:2.506596% 37.735849%}
+#sheet .c73-rank-N-selected{aspect-ratio:218/91;background-size:792.660550% 1028.571429%;background-position:21.390728% 37.633136%}
+#sheet .c73-rank-R-selected{aspect-ratio:206/90;background-size:838.834951% 1040.000000%;background-position:40.538765% 37.706856%}
+#sheet .c73-rank-SR-selected{aspect-ratio:209/90;background-size:826.794258% 1040.000000%;background-position:59.447005% 37.706856%}
+#sheet .c73-rank-UR-selected{aspect-ratio:209/90;background-size:826.794258% 1040.000000%;background-position:78.406847% 37.706856%}
+#sheet .c73-rank-LR-selected{aspect-ratio:209/90;background-size:826.794258% 1040.000000%;background-position:97.366689% 37.706856%}
+#sheet .c73-cat-all{aspect-ratio:274/76;background-size:630.656934% 1231.578947%;background-position:0.481431% 50.000000%}
+#sheet .c73-cat-meat{aspect-ratio:279/75;background-size:619.354839% 1248.000000%;background-position:20.151829% 49.941928%}
+#sheet .c73-cat-fish{aspect-ratio:283/76;background-size:610.600707% 1231.578947%;background-position:40.000000% 50.000000%}
+#sheet .c73-cat-veg{aspect-ratio:273/77;background-size:632.967033% 1215.584416%;background-position:59.862543% 49.941793%}
+#sheet .c73-cat-fruit{aspect-ratio:279/78;background-size:619.354839% 1200.000000%;background-position:79.779158% 50.000000%}
+#sheet .c73-cat-egg{aspect-ratio:284/77;background-size:608.450704% 1215.584416%;background-position:99.861496% 49.941793%}
+#sheet .c73-cat-dairy{aspect-ratio:274/77;background-size:630.656934% 1215.584416%;background-position:0.481431% 62.048894%}
+#sheet .c73-cat-bread{aspect-ratio:279/76;background-size:619.354839% 1231.578947%;background-position:20.151829% 62.093023%}
+#sheet .c73-cat-sweet{aspect-ratio:284/76;background-size:608.450704% 1231.578947%;background-position:40.027701% 62.093023%}
+#sheet .c73-cat-drink{aspect-ratio:273/78;background-size:632.967033% 1200.000000%;background-position:59.862543% 62.121212%}
+#sheet .c73-cat-fantasy{aspect-ratio:280/78;background-size:617.142857% 1200.000000%;background-position:79.834254% 62.121212%}
+#sheet .c73-cat-found{aspect-ratio:284/77;background-size:608.450704% 1215.584416%;background-position:99.861496% 62.048894%}
+#sheet .c73-cat-unknown{aspect-ratio:273/79;background-size:632.967033% 1184.810127%;background-position:0.481100% 74.212369%}
+#sheet .c73-cat-premium{aspect-ratio:280/79;background-size:617.142857% 1184.810127%;background-position:20.165746% 74.212369%}
+#sheet .c73-cat-favorite{aspect-ratio:284/80;background-size:608.450704% 1170.000000%;background-position:40.027701% 74.299065%}
+#sheet .c73-rank-all-normal{aspect-ratio:268/79;background-size:644.776119% 1184.810127%;background-position:59.863014% 74.212369%}
+#sheet .c73-rank-all-selected{aspect-ratio:268/82;background-size:644.776119% 1141.463415%;background-position:79.589041% 74.355972%}
+#sheet .c73-close-normal{aspect-ratio:93/94;background-size:1858.064516% 995.744681%;background-position:94.006116% 74.703088%}
+#sheet .c73-close-gold{aspect-ratio:93/93;background-size:1858.064516% 1006.451613%;background-position:5.932722% 86.951364%}
+#sheet .c73-close-red{aspect-ratio:95/94;background-size:1818.947368% 995.744681%;background-position:23.515003% 87.054632%}
+#sheet .c73-prev-normal{aspect-ratio:84/82;background-size:2057.142857% 1141.463415%;background-position:41.240876% 86.533958%}
+#sheet .c73-next-normal{aspect-ratio:83/82;background-size:2081.927711% 1141.463415%;background-position:58.723404% 86.533958%}
+#sheet .c73-prev-selected{aspect-ratio:83/81;background-size:2081.927711% 1155.555556%;background-position:76.231003% 86.432749%}
+#sheet .c73-next-selected{aspect-ratio:83/81;background-size:2081.927711% 1155.555556%;background-position:93.738602% 86.432749%}
+#sheet .c73-title{aspect-ratio:684/100;background-size:252.631579% 936.000000%;background-position:0.191571% 99.760766%}
