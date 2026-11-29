@@ -14,14 +14,14 @@ const restRecipes60=[
  ['fruitPlate','フルーツ盛り合わせ','fruit','混ぜる',['fruit_0','fruit_1','fruit_3'],2,'public','dish25_2'],
  ['porkRoast','ポークソテー','meat','焼く',['pork_0','crop_1'],2,'public','dish25_1'],
  ['fishGrill','三日月魚の塩焼き','fish','焼く',['fish_20'],2,'public','dish25_0'],
- ['pancake','ふわふわパンケーキ','sweet','焼く',['goods_2','egg_0','milk_0'],3,'hidden','dish25_9'],
- ['applePie','森のアップルパイ','sweet','焼く',['fruit_0','goods_2','egg_0'],3,'hidden','dish25_19'],
+ ['pancake','ふわふわパンケーキ','sweet','焼く',['crop_0','egg_0','milk_0'],3,'hidden','dish25_9'],
+ ['applePie','森のアップルパイ','sweet','焼く',['fruit_0','crop_0','egg_0'],3,'hidden','dish25_19'],
  ['moonPudding','月実のプリン','sweet','煮る',['fruit_2','egg_0','milk_0'],4,'hidden','dish25_7'],
  ['lemonFish','星降りベタのレモン焼き','fish','焼く',['fish_24','fruit_7'],3,'hidden','dish25_0'],
  ['fruitSaute','果実と豚肉のソテー','meat','炒める',['pork_0','fruit_0','fruit_3'],4,'hidden','dish25_1'],
- ['rainbowTart','七色のフルーツタルト','sweet','焼く',['fruit_22','fruit_32','fruit_40','goods_2'],5,'hidden','dish25_15'],
+ ['rainbowTart','七色のフルーツタルト','sweet','焼く',['fruit_22','fruit_32','fruit_40','crop_0'],5,'hidden','dish25_15'],
  ['harvestStew','農園のごちそうシチュー','veg','煮る',['crop_1','crop_2','crop_6','milk_0'],4,'hidden','dish25_3'],
- ['goldCake','黄金王宮のケーキ','sweet','焼く',['fruit_20','goods_2','egg_0','milk_0','fruit_32'],5,'secret','dish25_12'],
+ ['goldCake','黄金王宮のケーキ','sweet','焼く',['fruit_20','crop_0','egg_0','milk_0','fruit_32'],5,'secret','dish25_12'],
  ['moonParfait','銀河のルナパフェ','sweet','混ぜる',['fruit_2','fruit_22','fruit_32','milk_0','fruit_23'],5,'secret','dish25_23'],
  ['royalFeast','王国の幻の晩餐','meat','炒める',['pork_0','fruit_20','crop_8','fruit_7','fruit_32'],5,'secret','dish25_21']
 ];
@@ -62,7 +62,7 @@ function restStars60(id,r=restState60()){let n=r.master[id]||0;return n>=60?5:n>
 function restQuality60(item,p,idx){return ({N:0,R:1,LR:4}[p.label]??0)}
 function restBaseID60(id){return /^(egg|milk|pork)_\d+$/.test(id)?id.split('_')[0]+'_0':id}
 
-function restItems60(){return invItems27().filter(a=>['crop','animal','fish','fruit','process'].includes(a.cat)&&a.sub!=='wool'&&a.sub!=='loot')}
+function restItems60(){return invItems27().filter(a=>['crop','animal','fish','fruit'].includes(a.cat)&&a.sub!=='wool'&&a.sub!=='loot')}
 function restPlan60(a,items=restItems60(),high=false){if(!a)return null;let out=[];for(let id of a[4]){let options=items.filter(v=>restBaseID60(v.id)===id).flatMap(item=>item.parts.map((p,i)=>({item,p,i,quality:restQuality60(item,p,i)}))).filter(v=>v.p.count()>0).sort((x,y)=>high?y.quality-x.quality||(y.p.price||0)-(x.p.price||0):x.quality-y.quality||(x.p.price||0)-(y.p.price||0));if(!options.length)return null;out.push({id:options[0].item.id,part:options[0].i})}return out}
 
 function restConsume60(picks,items=restItems60()){if(!Array.isArray(picks)||!picks.length||picks.length>5||new Set(picks.map(p=>restBaseID60(p.id))).size!==picks.length)return null;let arr=picks.map(q=>{let item=items.find(a=>a.id===q.id),p=item?.parts[q.part];return p&&p.count()>0?{item,p,quality:restQuality60(item,p,q.part)}:null});if(arr.some(x=>!x))return null;let quality=arr.reduce((n,x)=>n+x.quality,0)/arr.length,cost=arr.reduce((n,x)=>n+Math.round(x.p.price||0),0);for(let x of arr)x.p.take(1);return {quality,cost}}
