@@ -1,10 +1,10 @@
 /* FARMELUNE 0.70 — creative recipe laboratory (no external AI API). */
-const creativeBy70=new Map(CREATIVE_RECIPES70.map(a=>[a.id,a])),creativeKey70=ids=>ids.slice().sort().join('|'),creativeMatch70=new Map(CREATIVE_RECIPES70.map(a=>[creativeKey70(a.ingredients),a])),creativeRank70=['N','R','SR','UR','LR'];
+const creativeBy70=new Map(CREATIVE_RECIPES70.map(a=>[a.id,a])),creativeKey70=ids=>ids.slice().sort().join('|'),creativeMatch70=new Map(CREATIVE_RECIPES70.map(a=>[creativeKey70(a.ingredients),a])),creativeRank70=['N','R','LR'];
 const creativeGroups70={all:'全種類',meat:'肉料理',fish:'魚介',veg:'野菜',fruit:'果実',egg:'卵',dairy:'乳製品',bread:'パン',sweet:'スイーツ',drink:'ドリンク',fantasy:'幻想料理'};
 const creativeMilestones70=[[10,30],[30,50],[50,100],[100,0],[150,200],[200,0],[250,0],[300,500]];
 let creativeTab70='lab',creativeGroup70='all',creativePage70=0,creativeSelected70=[],creativeItemGroup70='all',creativeItemPage70=0,creativeDetail70='',creativeResult70='';
 function creativeState70(r){if(!r.creative70||typeof r.creative70!=='object')r.creative70={};let c=r.creative70;if(!c.discovered||typeof c.discovered!=='object')c.discovered={};if(!c.hints||typeof c.hints!=='object')c.hints={};if(!c.failed||typeof c.failed!=='object')c.failed={};if(!Array.isArray(c.menu))c.menu=[];if(!Array.isArray(c.rewards))c.rewards=[];if(!Number.isFinite(c.researches))c.researches=0;c.menu=c.menu.filter(id=>c.discovered[id]&&creativeBy70.has(id)).slice(0,5);return c}
-function creativeTuple70(a){let ref=REST_RECIPES67.find(q=>q[0]===a.art);return [a.id,a.name,a.cat,a.method,a.ingredients,Math.min(5,2+creativeRank70.indexOf(a.rank)),'public',ref?.[7]||'dish25_3',1]}
+function creativeTuple70(a){let ref=REST_RECIPES67.find(q=>q[0]===a.art);return [a.id,a.name,a.cat,a.method,a.ingredients,({N:2,R:3,LR:5}[a.rank]||2),'public',ref?.[7]||'dish25_3',1]}
 function creativeRegister70(a){if(!restBy60(a.id))restRecipes60.push(creativeTuple70(a));}
 const creativeStateBefore70=restState60;restState60=function(){let r=creativeStateBefore70(),c=creativeState70(r);for(let id of Object.keys(c.discovered)){let a=creativeBy70.get(id);if(a)creativeRegister70(a)}return r};
 const creativeKnownBefore70=restKnown60;restKnown60=function(a,r=restState60()){return a&&creativeBy70.has(a[0])?!!creativeState70(r).discovered[a[0]]:creativeKnownBefore70(a,r)};
