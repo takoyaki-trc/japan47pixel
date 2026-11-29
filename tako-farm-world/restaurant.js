@@ -59,7 +59,7 @@ function restState60(){
  return r
 }
 function restStars60(id,r=restState60()){let n=r.master[id]||0;return n>=60?5:n>=30?4:n>=15?3:n>=5?2:n>=1?1:0}
-function restQuality60(item,p,idx){let label=p.label||'',g=ranks.indexOf(label);if(g>=0)return g;if(item.cat==='animal'){if(label==='特別')return 4;let grade=barnGrade17.indexOf(label);return Math.max(item.special?1:0,grade>=0?[0,1,1,2,2,3,4,4][grade]:Math.min(4,idx))}return item.cat==='fruit'&&(item.special||label==='プレミアム')?2:0}
+function restQuality60(item,p,idx){return ({N:0,R:1,LR:4}[p.label]??0)}
 function restBaseID60(id){return /^(egg|milk|pork)_\d+$/.test(id)?id.split('_')[0]+'_0':id}
 
 function restItems60(){return invItems27().filter(a=>['crop','animal','fish','fruit','process'].includes(a.cat)&&a.sub!=='wool'&&a.sub!=='loot')}
@@ -80,7 +80,7 @@ function restDuration61(a){return a?restTimes61[a[5]-1]||15:15}
 function restDefault61(a,items=restItems60()){let cost=a[4].reduce((sum,id)=>{let item=items.find(q=>q.id===id);return sum+Math.max(1,Math.round(item?.parts[0]?.price||15))},0);return restPrice60(a,{cost})}
 function restMenuPrice61(a,r=restState60()){let n=r.prices61[a[0]];return Number.isSafeInteger(n)&&n>=1&&n<=999999?n:restDefault61(a)}
 function restSetPrice61(r,id,n){let a=restBy60(id);if(!restKnown60(a,r)||!Number.isSafeInteger(n)||n<1||n>999999)return false;r.prices61[id]=n;return true}
-function restQualityLabel61(q){return ranks[Math.max(0,Math.min(4,Math.floor(Number(q)||0)))]}
+function restQualityLabel61(q){let n=Number(q)||0;return n>=4?'LR':n>=1?'R':'N'}
 function restQuote61(a,g,normal=false,r=restState60()){return Math.round(restMenuPrice61(a,r)*(g.special&&!normal?1.25:1)*(g.id>=40?1.15:1))}
 function restChefBusy61(r){return r.guests.some(g=>g.state==='cook'&&g.pending61)}
 function restNotice61(r,d,g=null,found=false){r.notices61.push({uid:++r.seq,dish:d?.id||'',quality:d?.quality||0,stars:d?.stars||0,value:d?.value||0,score:d?.score||0,guest:g?.id??-1,found,failed:!d});if(r.notices61.length>30)r.notices61.shift()}
