@@ -1,0 +1,30 @@
+/* FARMELUNE 1.05 */
+#sheet .restRestBox105,#sheet .restCleanInfo105{padding:9px 11px;border:1px solid #537079;border-radius:8px;background:#193943;margin:7px 0}
+#sheet .restRestBox105 b,#sheet .restCleanInfo105 b{display:block;color:#f5d485;font-size:13px}
+#sheet .restRestBox105 small,#sheet .restCleanInfo105 small{display:block;color:#b8d0ce;line-height:1.55;font-size:11px;margin-top:3px}
+#sheet .restRestBox105 button{margin-top:7px;width:100%}
+#sheet .restRestBox105.danger105{border-color:#d67c62;background:#462d2e}
+#sheet .restFatigue105{margin:4px 0 2px}
+#sheet .restFatigue105 small{font-size:10px;color:#bbd7ca;display:block;line-height:1.4}
+#sheet .restFatigue105>div{height:5px;background:#09242e;border-radius:4px;overflow:hidden;margin-top:3px}
+#sheet .restFatigue105 i{display:block;height:100%;background:#84bb85}
+#sheet .restFatigue105.warn105 i{background:#dfb75b}
+#sheet .restFatigue105.danger105 i{background:#e67b68}
+#sheet .restFatigue105.warn105 small{color:#f2cb75}
+#sheet .restFatigue105.danger105 small{color:#ffb2a0}
+#sheet .restCleaner105{z-index:7;transition:left .88s linear,top .88s linear;pointer-events:none}
+#sheet .restCleaner105.walking105 .staffArt103{animation:restStep105 .5s steps(2,end) infinite}
+#sheet .restCleaner105.sweep105 .staffArt103{animation:restSweep105 .65s steps(3,end) infinite;transform-origin:center bottom}
+#sheet .restSweepLabel105{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:9px;white-space:nowrap;background:#173b32;border:1px solid #d8b568;color:#fff2cf;border-radius:4px;padding:2px 4px}
+@keyframes restStep105{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes restSweep105{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#sheet .restDirt60.restDirt105{width:18px;height:13px;min-width:0;min-height:0;background:none!important;border:0!important;border-radius:0;padding:0;box-shadow:none;overflow:visible;z-index:5}
+#sheet .restDirt105:after{content:'';position:absolute;inset:-9px}
+#sheet .restDirt105 i{position:absolute;display:block;width:6px;height:4px;background:#543821;box-shadow:2px 2px #87613c;pointer-events:none}
+#sheet .restDirt105 i:nth-child(1){left:1px;top:5px}
+#sheet .restDirt105 i:nth-child(2){left:8px;top:2px;width:5px;height:5px}
+#sheet .restDirt105 i:nth-child(3){left:11px;top:8px;width:4px;height:3px}
+#sheet .restDirt105.type1 i{background:#b97b45;box-shadow:2px 2px #6f492a}
+#sheet .restDirt105.type2 i{background:#758b42;box-shadow:2px 2px #44552f}
+#sheet .restDirt105.type3 i{background:#e7d6af;box-shadow:2px 2px #997a54}
+@media(prefers-reduced-motion:reduce){#sheet .restCleaner105{transition:none}#sheet .restCleaner105 .staffArt103{animation:none!important}}
