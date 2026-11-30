@@ -1,0 +1,17 @@
+#sheet .restPremiumShop106{border:1px solid #927fbc;border-radius:10px;padding:9px;margin:10px 0;background:#28263d}
+#sheet .restPremiumShop106>h3,#sheet .restPremiumShop106>b{color:#e2c6ff}
+#sheet .restPremiumCard106{border-color:#8b76ac;background:#242e42}
+#sheet .restPremiumSprite106{display:inline-flex;align-items:flex-end;justify-content:center;image-rendering:pixelated}
+#sheet .restPremiumSprite106 svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+#sheet .restPremiumActor106{z-index:7;pointer-events:none}
+#sheet .restPremiumActor106.p20{transition:none}
+#sheet .restPremiumActor106.p20 .restPremiumSprite106,#sheet .restPremiumActor106.p21 .restPremiumSprite106{animation:restFloat106 1.5s steps(6,end) infinite}
+#sheet .restPremiumActor106.p20.vanish106{animation:restVanish106 .6s steps(4,end) both}
+#sheet .restPremiumActor106.p20.appear106{animation:restAppear106 .45s steps(3,end) both}
+#sheet .restBeam106{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;animation:restPulse106 .65s steps(3,end) infinite alternate}
+#sheet .restFlyingDish106{z-index:8;transition:left .9s linear,top .9s linear}
+#sheet .restClone106{z-index:7;width:6%;pointer-events:none;animation:restFloat106 .65s steps(3,end) infinite}
+#sheet .restTentacle106{width:70%;height:60%;display:block;border:4px solid #6b3543;background:#f18e75;clip-path:polygon(0 75%,20% 75%,20% 30%,40% 30%,40% 0,75% 0,75% 20%,100% 20%,100% 60%,60% 60%,60% 100%,0 100%)}
+#sheet .restTimeField106{position:absolute;inset:0;pointer-events:none;z-index:8;border:3px solid #d6b66a;color:#ffe3a0;background:#534e8520;text-align:center;font-weight:bold;font-size:12px}
+@keyframes restFloat106{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes restVanish106{0%{opacity:1}100%{opacity:0}}@keyframes restAppear106{0%{opacity:0}100%{opacity:1}}@keyframes restPulse106{0%{opacity:.55}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#sheet .restPremiumActor106,#sheet .restPremiumActor106 .restPremiumSprite106,#sheet .restBeam106,#sheet .restClone106{animation:none!important;transition:none!important}}
