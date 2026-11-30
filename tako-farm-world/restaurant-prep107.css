@@ -1,0 +1,39 @@
+
+#sheet .restCook107{display:grid;gap:8px;min-width:0}
+#sheet .restCookTitle107,#sheet .restMenuPrep107,#sheet .restDetailBox107{background:#193943;border:1px solid #55717a;border-radius:9px;padding:10px;min-width:0}
+#sheet .restCookTitle107 b,#sheet .restMenuPrep107 b{color:#f4d082;display:block;font-size:16px}
+#sheet .restCookTitle107 small,#sheet .restMenuPrep107 small,#sheet .restDetailBox107 small{display:block;color:#bdd3d2;font-size:12px;line-height:1.5}
+#sheet .restFilter107,#sheet .restQty107{display:flex;gap:4px;margin:5px 0}
+#sheet .restFilter107 button,#sheet .restQty107 button,#sheet .restCat107 button{flex:1;min-width:0;font-size:11px;white-space:nowrap;padding:8px 4px;background:#214650;color:#e6efeb;border:1px solid #51717b;border-radius:6px}
+#sheet .restFilter107 .on107,#sheet .restQty107 .on107,#sheet .restCat107 .on107{background:#f3cc75;color:#36281b;border-color:#f3cc75;font-weight:bold}
+#sheet .restCat107{display:flex;gap:5px;overflow-x:auto;padding:2px 0 5px;touch-action:pan-x}
+#sheet .restCat107 button{flex:0 0 auto;padding:7px 10px}
+#sheet #restSearch107{width:100%;box-sizing:border-box;background:#102d38;color:#eef5f2;border:1px solid #51717b;border-radius:7px;padding:10px;font-size:16px}
+#sheet .restList107{display:grid;gap:6px}
+#sheet .restCount107{display:block;color:#b3cece;font-size:12px;margin-bottom:5px}
+#sheet .restRow107{display:flex;align-items:center;gap:8px;padding:8px;background:#193943;border:1px solid #45616a;border-radius:8px;min-width:0}
+#sheet .restRowArt107{flex:0 0 60px;height:60px;display:grid;place-items:center;position:relative}
+#sheet .restRowArt107 .restDishArt68,#sheet .restRowArt107 img,#sheet .restRowArt107 .creativeArt70{width:56px;height:56px;max-width:56px;margin:0;object-fit:contain;image-rendering:pixelated}
+#sheet .restRowArt107 .creativeArt70 .restDishArt68{width:100%;height:100%}
+#sheet .restRowText107{flex:1;min-width:0;overflow-wrap:anywhere}
+#sheet .restRowText107 b{display:block;font-size:13px;color:#eff1e7}
+#sheet .restRowText107 small{display:block;font-size:11px;line-height:1.4;color:#b9cdcb}
+#sheet .restRowText107 .restGold60{color:#efc86e}
+#sheet .restRow107.possible .restStatus107,#sheet .restDone107{color:#a9dc8c}
+#sheet .restRow107.missing .restStatus107{color:#efab9b}
+#sheet .restRow107.level .restRowArt107{opacity:.45}
+#sheet .restRow107.level .restStatus107,#sheet .restRow107.premium .restStatus107{color:#f1c980}
+#sheet .restRow107.unknown .restStatus107{color:#d1b9e7}
+#sheet .restRow107>button{flex:0 0 auto;width:auto;min-width:48px;padding:9px 7px;font-size:12px;white-space:nowrap;margin:0}
+#sheet .restSilhouette107{position:relative;width:56px;height:56px}
+#sheet .restSilhouette107 .restDishArt68,#sheet .restSilhouette107 img{filter:brightness(0)}
+#sheet .restSilhouette107 b{position:absolute;inset:0;display:grid;place-items:center;color:#e0cfa7;font-size:22px}
+#sheet .restDetailHead107{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#sheet .restDetailHead107>.restDishArt68,#sheet .restDetailHead107>img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}
+#sheet .restDetailHead107>div{flex:1;min-width:0}
+#sheet .restDetailHead107>button{width:34px;flex:0 0 34px;padding:5px}
+#sheet .restQty107.adjust107{align-items:center;justify-content:center}
+#sheet .restQty107.adjust107 b{flex:2;text-align:center;color:#f5d58d}
+#sheet .restIngredients107{padding:7px;background:#102e38;border-radius:6px}
+#sheet .restDetailBox107>button,#sheet .restMenuPrep107>button{width:100%;margin:6px 0 0}
+#sheet #restDetail107{scroll-margin-top:12px}
