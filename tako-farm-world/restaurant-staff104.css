@@ -1,0 +1,18 @@
+/* FARMELUNE 1.04 — staff progression */
+#sheet .restProfile104{padding:10px;margin:10px 0;border:1px solid #45616a;border-radius:10px;background:#15343e}
+#sheet .restProfile104 .restDetail60{margin:0 0 8px;background:transparent;border:0;padding:0;flex-wrap:nowrap}
+#sheet .restProfile104 .restDetail60 div{min-width:0}
+#sheet .restProfile104 .restDetail60 b{color:#f5d485}
+#sheet .restRadar104{display:block;width:100%;max-width:230px;height:auto;margin:2px auto 5px;overflow:visible}
+#sheet .restXP104{height:7px;border-radius:5px;background:#09242e;overflow:hidden;margin:5px 0}
+#sheet .restXP104 i{display:block;height:100%;background:#94c958;border-radius:5px}
+#sheet .restXPText104{display:block;text-align:right;color:#b8d0ce;font-size:11px}
+#sheet .restSkillCard104{padding:8px;border:1px solid #8b754e;background:#243638;border-radius:7px;margin:4px 0 9px;overflow-wrap:anywhere}
+#sheet .restSkillCard104 b{display:block;color:#f5d485;font-size:12px}
+#sheet .restSkillCard104 small,#sheet .restLiveStaff104 small{display:block;color:#b8d0ce;font-size:11px;line-height:1.4}
+#sheet .restLiveGrid104{display:grid;grid-template-columns:1fr;gap:5px;margin:8px 0}
+#sheet .restLiveStaff104{display:flex;align-items:center;gap:8px;background:#193943;border:1px solid #45616a;border-radius:8px;padding:5px;min-width:0}
+#sheet .restLiveStaff104>div{flex:1;min-width:0}
+#sheet .restLiveStaff104 .staffArt103{width:36px;height:50.4px}
+#sheet .restLiveStaff104 b{font-size:12px;color:#f5d485}
+#sheet .restLiveStaff104.active104,#sheet .restSkillCard104.active104{border-color:#f5cf67;background:#3b3725}
