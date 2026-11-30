@@ -1,0 +1,8 @@
+/* FARMELUNE 1.25 — supplied facility sprite images only, unchanged game actions. */
+#map .mapArt125 img{object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+#map .mapArt125.signed125>.sign{display:none}
+#map .mapArt125[data-map-art125="fishing"]{z-index:1}
+#map .mapArt125[data-map-art125="fishing"]>img{filter:none}
+#map .mapArt125 .sign{font-size:15px;padding:3px 6px}
+#map .mapArt125 .state{font-size:12px;padding:3px 5px;max-width:100%;white-space:normal;line-height:1.15}
+#map .mapArt125:focus-visible{outline:3px solid #f4cf70}
