@@ -336,7 +336,7 @@ function restOrder60(r,g,normal=false){if(!g||g.state!=='call'||r.closing67)retu
  let quote=restQuote61(a,g,normal,r,dish?.quality??m?.quality??0);g.order=a[0];g.specialDone=high;g.value=quote;g.quality=dish?.quality||0;g.stars=dish?.stars||0;g.pending61=m;g.readyDish61=dish;g.cookStart=Math.max(r.clock,r.chefUntil);g.cookEnd=g.cookStart+(dish?3:restDuration61(a));r.chefUntil=g.cookEnd;restChange60(g,'cook',r,g.cookEnd-r.clock);let tut=restTut64(r);if(!tut.done&&tut.uid==null){tut.uid=g.uid;tut.stage=3}return true
 }
 function restEmployee60(r,role){return r.staff.find(a=>a.role===role&&a.active!==false)}
-function restSkill60(a,k){let fatigue=restFatiguePenalty105(a,k);return Math.max(20,Math.min(100,restPermanent104(a,k)+restBoost104(a,k,s.restaurant60)-fatigue))}
+function restSkill60(a,k){let fatigue=restFatiguePenalty105(a,k);return Math.max(0,Math.min(100,restPermanent104(a,k)+restBoost104(a,k,s.restaurant60)-fatigue))}
 function restCheckout60(r,g,manual=false){if(!g||g.state!=='cashwait'||r.cashUntil>r.clock)return false;let staff=restEmployee60(r,'cash');if(!staff)return false;let speed=restSkill60(staff,'speed'),dur=restPremiumDuration106(staff,r,Math.max(2,Math.ceil(16-speed*.14)));r.cashUntil=r.clock+dur;g.cashStaff=staff.id;restChange60(g,'cashwork',r,dur);return true}
 
 const restFaces62={good:'😋♫',normal:'🙂',bad:'🤢'};
