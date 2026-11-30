@@ -2179,7 +2179,7 @@ const clickBefore16=$('sheet').onclick;
 $('sheet').onclick=function(ev){
  let b=ev.target.closest('[data-a]');if(!b||b.disabled)return;let a=b.dataset.a,[cmd,x,y,z]=a.split(':'),i=Number(x),j=Number(y),breed=Number(z),valid=i>=0&&i<3&&Number.isInteger(i);
  if(cmd==='v10eventDeliver60'&&panel==='events37'){let e=eventActive39('harvest');if(e&&eventDelivery39(e.id,i,j,Number(z)))update('大会に納品しました');return}
- if(/^v10rest/.test(cmd))return restCommand60(cmd,x,y);
+ if(/^v10(?:rest|book)/.test(cmd))return restCommand60(cmd,x,y);
  if(cmd==='v10seedBuy58')return seedPurchase58(i,j);
  if(cmd==='v10seedChoose56'&&panel==='seedSelect56'){if(seedChoose56(i)){close();update(crops[i][0]+'の種を選択しました')}return}
  if(/^v10orch(?:Tab|Choose|Unlock)55$/.test(cmd)||cmd==='v10orchBuy59')return orchardPickerCmd55(cmd,x,j);
