@@ -1,0 +1,66 @@
+
+/* 1.14 — menu ribbons and permanent staff ranks */
+#sheet .restRow107{position:relative;overflow:hidden}
+#sheet .restRow107.onMenu114{border-top-color:#d6af61;border-right-color:#d6af61;border-bottom-color:#d6af61}
+#sheet .restRow107.onMenu114 .restRowArt107{padding-top:11px;box-sizing:border-box}
+#sheet .restMenuRibbon114{position:absolute;z-index:2;top:12px;left:-27px;width:96px;transform:rotate(-45deg);background:#e9bb64;color:#4b321a;text-align:center;font-weight:900;font-size:10px;line-height:17px;letter-spacing:.4px;box-shadow:0 1px 2px #0c202966;pointer-events:none}
+#sheet .restRankProfile114{position:relative}
+#sheet .restRankProfile114>.restDetail60{padding-right:69px;min-height:72px;box-sizing:border-box}
+#sheet .restRankBadge114{position:absolute;top:9px;right:9px;width:61px;text-align:center;border:1px solid var(--rank114);background:#112b35;color:var(--rank114);border-radius:6px;padding:5px 2px;box-sizing:border-box}
+#sheet .restRankBadge114 small{font-size:9px;line-height:1.2;white-space:nowrap;display:block;color:var(--rank114)}
+#sheet .restRankBadge114 strong{font-size:32px;line-height:1.1;display:block;font-weight:900;letter-spacing:-1px}
+#sheet .restRankBadge114 span{display:block;font-size:9px;line-height:1.2;white-space:nowrap}
+#sheet .restRadar114{max-width:310px;width:100%;margin:8px auto 2px}
+#sheet .restLiveRank114{display:inline-block;padding:0 4px;border:1px solid currentColor;border-radius:3px;font-size:10px}
+@media(max-width:350px){#sheet .restRankProfile114>.restDetail60{padding-right:58px}#sheet .restRankBadge114{width:52px;right:6px}#sheet .restRankBadge114 strong{font-size:27px}}
+
+/* 1.15 — FARMELUNE bistro menu. Dense editorial layout, responsive on mobile. */
+#sheet .bookCover108{background:#193e35;border:1px solid #b59a61;border-radius:9px;padding:5px;margin:6px 0;box-shadow:0 3px 9px #071d2466}
+#sheet .bookPaper108{background:#fff5df;border:1px solid #c7ad76;border-radius:5px;padding:8px;box-shadow:none;color:#233e33}
+#sheet .bookTop108{min-height:23px;justify-content:flex-end;margin:0}
+#sheet .bookTop108>small{font-size:10px;color:#466556}
+#sheet .bookBrand108{color:#637a63;letter-spacing:1.5px;font-size:9px;margin:1px 0 0}
+#sheet .bookPaper108 h2{color:#234a3d;font:700 30px/1.05 Georgia,serif;letter-spacing:5px;margin:3px 0 0}
+#sheet .bookMotto108{color:#82683c;margin:3px 0 8px;letter-spacing:2px;font-size:10px}
+#sheet .bookBtn108.edit108{background:#234a3d;color:#fff5db;border-color:#234a3d;padding:4px 8px;border-radius:4px}
+#sheet .bookHero108{margin:7px 0 8px;padding:7px 9px;background:#234a3d;color:#fff5df;border:1px solid #b69a5a;border-radius:6px;box-shadow:none;text-align:left}
+#sheet .bookRibbon108{position:static;transform:none;display:inline-block;background:#d6b879;color:#2b4638;border:0;border-radius:2px;padding:3px 6px;font-size:10px;box-shadow:none;line-height:1.2}
+#sheet .bookHeroSub108{display:inline-block;color:#e7d1a2;font-size:8px;margin-left:5px;letter-spacing:1px}
+#sheet .heroDish108{padding:3px 0 0;gap:7px}
+#sheet .heroDish108 .bookArt108{width:31%;flex:0 0 31%;max-width:100px;aspect-ratio:1}
+#sheet .heroDish108 .bookText108 b{color:#fff5df;font-size:15px;line-height:1.25}
+#sheet .heroDish108 .bookText108 strong{color:#f1d18a;font-size:20px}
+#sheet .heroDish108 .bookText108 small,#sheet .heroDish108 .bookText108 .bookStars108{color:#e8d5a7;font-size:10px}
+#sheet .bookHero108 .sold108 .bookStock108{color:#ffb5a6}
+#sheet .bookHeroNote108{display:none}
+#sheet .bookEmptyHero108{color:#fff0cc;font-size:11px;padding:5px 0 0}
+#sheet .bookHero108>small:not(.bookHeroSub108):not(.bookHeroNote108){display:block;font-size:9px;color:#e0d3b1}
+#sheet .bookHero108>.bookBtn108{margin-top:4px;padding:4px 8px}
+#sheet .bookSection108{margin:6px 0;padding-top:5px;border-top:1px solid #c5b389}
+#sheet .bookSectionTitle108{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 6px;text-align:left;margin:0 0 5px}
+#sheet .bookSectionTitle108 small:first-child{grid-column:1/-1;font-size:8px;letter-spacing:1.4px;color:#8c7653}
+#sheet .bookSectionTitle108 b{color:#294b3d;font-size:14px;letter-spacing:1px}
+#sheet .bookSectionTitle108 small:last-child{color:#8c7653;font-size:10px;letter-spacing:0}
+#sheet .bookGrid108{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}
+#sheet .bookGrid108>.bookDish108,#sheet .bookGrid108>.bookEditable108{background:#fffbef;border:1px solid #d9c8a4;border-radius:5px;padding:5px;min-width:0}
+#sheet .bookGrid108 .bookDish108{gap:4px;align-items:center}
+#sheet .bookGrid108 .bookArt108{flex:0 0 37%;width:37%;max-width:72px;aspect-ratio:1}
+#sheet .bookGrid108 .bookText108 b{color:#294b3d;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+#sheet .bookGrid108 .bookText108 strong{font-size:13px;color:#825629;line-height:1.2}
+#sheet .bookGrid108 .bookText108 small{font-size:9px;line-height:1.2}
+#sheet .bookGrid108 .bookText108 .bookStars108{white-space:normal;color:#9b752f}
+#sheet .bookGrid108 .bookStock108{margin-top:2px}
+#sheet .bookCreative108{background:#efe8d6;border:1px solid #c7b58c;border-radius:5px;padding:6px;margin:7px 0}
+#sheet .bookCreative108 .bookSectionTitle108 b{color:#5b4262}
+#sheet .bookCreative108 .bookSectionTitle108 small{color:#796783}
+#sheet .bookCreative108 .bookGrid108>.bookDish108,#sheet .bookCreative108 .bookGrid108>.bookEditable108{background:#fffcf3;border-color:#c6b6ca}
+#sheet .bookCreative108 .bookGrid108 .bookText108 b{color:#5b4262}
+#sheet .bookCreative108 .bookGrid108 .bookText108 small{color:#82683c}
+#sheet .bookCreative108 .bookGrid108 .sold108 .bookStock108,#sheet .bookGrid108 .sold108 .bookStock108{color:#b34637}
+#sheet .bookCreative108 .bookSwap108{color:#796783}
+#sheet .bookEmpty108{margin:0;padding:3px 0;text-align:left;font-size:10px;color:#857758}
+#sheet .bookSwap108{font-size:8px;margin:3px 0 0}
+#sheet .bookBtn108.add108{margin-top:4px;padding:5px}
+#sheet .bookFoot108{margin:6px 0 0;font-size:9px;color:#8c7653}
+@media(max-width:370px){#sheet .bookPaper108{padding:6px}#sheet .bookGrid108{gap:4px}#sheet .bookGrid108>.bookDish108,#sheet .bookGrid108>.bookEditable108{padding:4px}#sheet .bookGrid108 .bookArt108{flex-basis:34%;width:34%}}
+@media(max-width:315px){#sheet .bookGrid108{grid-template-columns:1fr}}
