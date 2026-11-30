@@ -1,0 +1,36 @@
+/* FARMELUNE 1.16 — compact ordering and preparation UI */
+#sheet .restSpeech69.restImageOnly113{width:23px;height:23px;padding:1px;min-width:0;max-width:23px;margin-bottom:3px;box-sizing:content-box;border-radius:5px;gap:0}
+#sheet .restSpeech69.restImageOnly113 .restSpeechDish112,#sheet .restSpeech69.restImageOnly113 .restDishArt68,#sheet .restSpeech69.restImageOnly113 img{width:22px;height:22px;max-width:22px;max-height:22px;object-fit:contain}
+#sheet .restSpeech69.restImageOnly113:after{width:5px;height:5px;left:8px;transform:translateY(-3px) rotate(45deg)}
+#sheet .restSpeech69.restImageOnly113.right69:after{left:auto;right:8px}
+#sheet .restScope116{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0}
+#sheet .restScope116 button{min-width:0;padding:8px 3px;background:#214650;color:#dce9e5;border:1px solid #54707a;border-radius:5px;font-size:12px;box-shadow:none;line-height:1.25}
+#sheet .restScope116 button.on107{background:#f3cc75;color:#36281b;border-color:#f3cc75;font-weight:800}
+#sheet .restSearchBox116{display:grid;gap:4px;margin:5px 0 7px}
+#sheet .restSearchBox116 #restSearch107,#sheet .restSearchBox116 select{width:100%;min-width:0;margin:0;padding:7px 9px;box-sizing:border-box;border-radius:5px;border:1px solid #51717b;background:#102d38;color:#e6efeb;font:600 16px system-ui,sans-serif}
+#sheet .restSearchBox116 select{font-size:12px;min-height:32px;color-scheme:dark}
+#sheet .restStatusGrid116{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:5px 0 7px}
+#sheet .restStatusGrid116 button.restStatusCard116{--status:#b5c8cc;--surface:#293e46;display:flex;justify-content:space-between;align-items:center;min-width:0;gap:4px;text-align:left;padding:5px 8px;border:1px solid #53717b;border-radius:6px;background:var(--surface);color:var(--status);box-shadow:none;font-size:11px;line-height:1.2}
+#sheet .restStatusGrid116 .restStatusCard116.possible{--status:#b3e18c;--surface:#284b3a}
+#sheet .restStatusGrid116 .restStatusCard116.missing{--status:#ffb6a5;--surface:#493538}
+#sheet .restStatusGrid116 .restStatusCard116.unknown{--status:#d6c3e8;--surface:#3b344d}
+#sheet .restStatusGrid116 .restStatusCard116.selected116{border-color:var(--status);box-shadow:inset 0 0 0 1px var(--status)}
+#sheet .restStatusGrid116 .restStatusCard116.selected116 span:before{content:"✓ ";font-weight:900}
+#sheet .restStatusGrid116 .restStatusCard116 b{font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+#sheet button.restBatchToggle116{display:block;width:100%;margin:4px 0 7px;padding:8px 5px;color:#f3cc75;background:#21434e;border:1px solid #9a8254;border-radius:6px;box-shadow:none;font-size:12px}
+#sheet .restCook107 .restGroup112{margin:7px 0}
+#sheet .restResults116{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#b7ccca;padding:4px 2px;font-size:10px}
+#sheet .restResults116 b{font-size:12px}
+#sheet .restGroup112.possible .restResults116{color:#a9dc8c}
+#sheet .restGroup112.missing .restResults116{color:#ffb0a0}
+#sheet .restCook107 .restList107{gap:4px}
+#sheet .restCook107 .restRow107{gap:6px;padding:5px 6px;border-radius:6px;min-height:64px}
+#sheet .restCook107 .restRowArt107{flex:0 0 48px;height:48px}
+#sheet .restCook107 .restRow107.onMenu114 .restRowArt107{padding-top:7px}
+#sheet .restCook107 .restRowArt107 .restDishArt68,#sheet .restCook107 .restRowArt107 img,#sheet .restCook107 .restRowArt107 .creativeArt70{width:44px;height:44px;max-width:44px}
+#sheet .restCook107 .restRowArt107 .creativeArt70 .restDishArt68{width:100%;height:100%}
+#sheet .restCook107 .restMenuRibbon114{font-size:8px;line-height:12px;width:73px;left:-22px;top:9px}
+#sheet .restCook107 .restRowText107 b{font-size:13px;line-height:1.25}
+#sheet .restCook107 .restRowText107 small{font-size:10px;line-height:1.25}
+#sheet .restCook107 .restRow107>button{min-width:42px;padding:7px 6px;font-size:11px;border-radius:5px}
+#sheet .restEmpty116{text-align:center;padding:12px;color:#b9cdcb;font-size:12px}
