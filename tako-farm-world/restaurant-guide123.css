@@ -1,0 +1,4 @@
+/* Guide highlights remain visible in the actual menu controls. */
+#sheet button.restGuideFocus121{outline:2px solid #f4d87f;outline-offset:1px;box-shadow:0 0 5px #d9b965!important}
+#sheet .bookChoice108.restGuideFocus121{outline-offset:-2px}
+#sheet .bookGuide123{padding:7px 9px;margin:5px 0;background:#fff0ce;color:#55402a;border:1px solid #c4a66e;border-radius:5px;font-size:12px;font-weight:700}
