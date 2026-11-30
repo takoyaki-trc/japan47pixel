@@ -1,0 +1,7 @@
+/* FARMELUNE 1.24 — central fishing lake */
+#map .lake124{position:absolute;z-index:0;pointer-events:none;object-fit:fill;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #324e3244)}
+#map .fishingPier124{z-index:3;min-width:0;background:none;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;overflow:visible}
+#map .fishingPier124 svg{position:absolute;width:47px;height:47px;left:50%;top:18%;transform:translateX(-50%);filter:drop-shadow(1px 2px 0 #49392677);pointer-events:none}
+#map .fishingPier124 .sign{bottom:3px;background:#523a26;color:#ffe2a0;border:2px solid #a57d49;border-radius:3px;padding:4px 9px;font-size:16px;box-shadow:0 2px 0 #382b22}
+#map .fishingPier124:active .sign{background:#785434}
+#map[data-season88="winter"] .lake124{filter:saturate(.72) brightness(1.1)}
