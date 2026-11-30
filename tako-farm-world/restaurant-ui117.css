@@ -1,0 +1,54 @@
+/* FARMELUNE 1.17 */
+#sheet .restTabs60.restNav117{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:5px 0 8px}
+#sheet .restTabs60.restNav117 button{position:relative;grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:40px;padding:4px 1px;background:#1b3c47;color:#c3d8d5;border:1px solid #3c5c64;border-radius:5px;box-shadow:inset 0 -2px #102c35;font-size:10px;line-height:1.1;white-space:nowrap}
+#sheet .restTabs60.restNav117 button:nth-child(n+6){grid-column:span 5}
+#sheet .restTabs60.restNav117 button svg{width:17px;height:17px;color:#e5c584}
+#sheet .restTabs60.restNav117 button.on60{background:#c3e1cd;color:#214637;border-color:#d6ead8;box-shadow:inset 0 -2px #9bbda8}
+#sheet .restTabs60.restNav117 button.on60 svg{color:#275442}
+#sheet .restHireNew117{position:absolute;top:3px;right:3px;color:#ff796d;background:#102b35;border-radius:2px;padding:1px 2px;font-size:8px;font-weight:900}
+#sheet .restHireNew117[hidden]{display:none!important}
+#sheet .restTop60{align-items:center;font-size:11px;margin:3px 0 5px}
+#sheet .restTop60 .open117{color:#a7d99b}
+#sheet .restManage67.restManage117{margin:4px 0 5px;padding:5px 7px;border-radius:5px}
+#sheet .restManageLine117{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#sheet .restManageLine117 b{font-size:11px}
+#sheet .restManageLine117 small{font-size:9px;white-space:nowrap}
+#sheet .restManage117 .restTutProgress64{height:4px;margin:4px 0 0}
+#sheet .restServiceBar117{display:flex;align-items:center;gap:5px;margin:4px 0}
+#sheet .restServiceBar117 .restStats60{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0;font-size:9px}
+#sheet .restServiceBar117 .restStats60 span{display:block;min-width:0}
+#sheet .restServiceBar117 .restStats60 b{display:block;font-size:14px;line-height:1.2}
+#sheet .restServiceBar117 button.restOpen117{flex:0 0 auto;min-width:66px;max-width:100px;padding:7px 5px;border:1px solid #9fc8a2;background:#bce0bc;color:#224b37;font-size:11px;line-height:1.25;box-shadow:inset 0 -2px #8fb899;border-radius:5px}
+#sheet .restServiceBar117 button.restOpen117.closing117{background:#794944;color:#ffe1c6;border-color:#c78972;box-shadow:inset 0 -2px #54322e}
+#sheet .restFatigueMini117{padding:6px 7px;margin:5px 0;background:#193943;border:1px solid #45616a;border-radius:5px}
+#sheet .restFatigueMini117>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#bdd1cc}
+#sheet .restFatigueMini117 strong{color:#efcb79}
+#sheet .restFatigueMini117 small{font-size:9px;color:#acc7c5}
+#sheet .restFatigueMini117.warn117{border-color:#d68b73}
+#sheet .restFatigueTrack117{height:5px;border-radius:3px;overflow:hidden;background:#0a2732;margin:4px 0 2px}
+#sheet .restFatigueTrack117 i{display:block;height:100%;background:#dcb86a}
+#sheet .restFatigueMini117.warn117 i{background:#ed8775}
+#sheet .restHelp117{text-align:right;margin:5px 0}
+#sheet .restHelp117 button{padding:4px 8px;font-size:10px;width:auto;background:#234550;color:#d0e0da;border:1px solid #5a777c;box-shadow:none}
+#sheet .restRoster117,#sheet .restHiring117{background:#193943;border:1px solid #58717a;border-radius:7px;padding:8px;margin:7px 0}
+#sheet .restSectionHead117{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#f0d28d;margin-bottom:6px}
+#sheet .restSectionHead117 small{font-size:11px;color:#b6d0ca}
+#sheet .restRosterGrid117{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#sheet .restRosterGrid117 button.restRosterCard117{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#112f3a;color:#e1eadd;border:1px solid #4d7176;border-radius:6px;box-shadow:none;min-width:0;padding:4px 1px;font-size:10px;line-height:1.25;overflow:hidden}
+#sheet .restRosterGrid117 button.selected117{border-color:#efcf82;box-shadow:inset 0 0 0 1px #efcf82}
+#sheet .restRosterCard117 small{font-size:10px;color:#b5d2ca;white-space:nowrap}
+#sheet .restRosterCard117 .restSprite60{width:36px;height:46px;margin:2px 0;image-rendering:pixelated}
+#sheet .restRosterCard117 b{font-size:11px}
+#sheet .restRosterCard117>span:last-child{font-size:9px;color:#bdd0ca}
+#sheet .restRosterRank117{position:absolute;right:3px;top:15px;font-size:13px;font-weight:900}
+#sheet .restRosterCard117.vacant117{border-style:dashed;min-height:98px}
+#sheet .restRosterCard117.vacant117 strong{font-size:24px;color:#b5d2ca}
+#sheet .restRosterFoot117,#sheet .restHireInfo117{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:6px}
+#sheet .restRosterFoot117 small,#sheet .restHireInfo117{font-size:10px;color:#b9cecb}
+#sheet .restRosterFoot117 button{background:#254752;border:1px solid #66807b;padding:5px 6px;color:#ebd28c;border-radius:4px;box-shadow:none;font-size:10px;white-space:nowrap}
+#sheet .restStaffHelp117,#sheet .restHiring117>small,#sheet .restHiring117 p{font-size:11px;color:#b7d0cb;line-height:1.5}
+#sheet .restHiring117 p{margin:6px 0 0;color:#edcc8c}
+#restHintDialog113 .restHintImportant117{color:#1c713e;font-weight:900}
+#sheet .restHintCard110 em{color:#24713e;font-weight:900;font-style:normal}
+#sheet .restTalk60 em{color:#83ce91;font-weight:900;font-style:normal}
+@media(max-width:350px){#sheet .restTabs60.restNav117 button{font-size:9px}#sheet .restRosterCard117 small{font-size:9px}}
