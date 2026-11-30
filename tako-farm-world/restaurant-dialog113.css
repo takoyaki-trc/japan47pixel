@@ -1,0 +1,25 @@
+
+#sheet .restSpeech69.restImageOnly113,#sheet .restSpeech69.restHintBubble113{display:grid;place-items:center;min-width:0;max-width:none;width:36px;height:36px;padding:3px;margin-bottom:5px;text-align:center;box-sizing:content-box}
+#sheet .restSpeech69.restImageOnly113 .restSpeechDish112{width:35px;height:35px}
+#sheet .restSpeech69.restHintBubble113{font-size:25px;width:32px;height:32px;background:#fff3bb;border-color:#b48937}
+#sheet .restSpeech69.restHintBubble113:after{background:#fff3bb;border-color:#b48937}
+#restHintDialog113[hidden],#restHintActions113[hidden],#restHintSkip113[hidden]{display:none!important}
+#restHintDialog113{position:fixed;inset:0;z-index:100001;background:#0a1825ed;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px;color:#f7e9c6;isolation:isolate}
+#restHintDialog113 .restHintScene113{width:min(100%,440px);max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#193640;border:2px solid #c3a16b;border-radius:10px;padding:12px;box-shadow:0 4px 0 #795a38}
+#restHintDialog113 .restHintTop113{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:.7px;color:#eaca7b}
+#restHintDialog113 .restHintTop113 small{font-size:10px;color:#c4d3cc;background:#102832;border-radius:4px;padding:4px 6px;white-space:nowrap}
+#restHintDialog113 .restHintPortrait113{height:clamp(100px,24dvh,210px);display:flex;align-items:end;justify-content:center;margin:8px 0 0;background:#25444b;border:1px solid #49606a;border-radius:7px}
+#restHintDialog113 .restHintPortrait113 .restSprite60{display:block;width:auto;height:95%;max-width:90%;object-fit:contain;image-rendering:pixelated}
+#restHintDialog113 .restHintName113{display:flex;align-items:center;justify-content:space-between;font-weight:bold;color:#f9d88c;padding:7px 8px;background:#795638;border-radius:4px 4px 0 0;margin-top:8px}
+#restHintDialog113 .restHintName113 small{color:#fff0d3;font-size:11px}
+#restHintDialog113 .restHintDialogue113{background:#fff0ce;color:#503621;border:2px solid #bc985e;border-radius:0 0 6px 6px;padding:10px;min-height:100px;box-sizing:border-box}
+#restHintDialog113 .restHintDialogue113 p{font-size:15px;line-height:1.8;min-height:65px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#restHintDialog113 #restHintSkip113{display:block;margin:3px 0 0 auto;font-size:10px;color:#805b30;border:0;background:none;padding:3px 6px}
+#restHintDialog113 #restHintActions113{display:grid;gap:7px;margin-top:10px}
+#restHintDialog113 #restHintActions113>small{font-size:12px;color:#d1deda;text-align:center}
+#restHintDialog113 #restHintActions113 button{display:flex;align-items:center;gap:8px;text-align:left;color:#f8e9cb;border:1px solid #64818b;background:#294b54;padding:10px 8px;border-radius:6px;font-size:13px;line-height:1.45;width:100%;box-sizing:border-box}
+#restHintDialog113 #restHintActions113 button span{color:#f0c87a;font-size:11px;flex-shrink:0}
+#restHintDialog113 #restHintActions113 button[data-hint113=end]{justify-content:center;background:#eed18a;color:#43301e;border-color:#b08d4d;font-weight:bold}
+#restHintDialog113 .restHintResult113{padding:8px;border:1px solid #b89c63;border-radius:5px;text-align:center;background:#203e47;font-size:13px}
+#restHintDialog113 .restHintResult113 b,#restHintDialog113 .restHintResult113 span{display:block;margin:3px 0}
+#restHintDialog113 .up113{color:#a9dc8c}#restHintDialog113 .down113{color:#ffb4a7}
