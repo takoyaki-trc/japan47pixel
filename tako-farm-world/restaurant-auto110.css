@@ -1,0 +1,39 @@
+
+#sheet .restClock109{position:absolute;left:2%;top:2%;z-index:12;background:#172b35ed;border:1px solid #dfb66e;border-radius:5px;padding:4px 6px;color:#f6db94;min-width:96px;pointer-events:none}
+#sheet .restClockFace109{display:flex;gap:5px;align-items:center}
+#sheet .restClockFace109 svg{width:29px;height:29px;flex:none}
+#sheet .restClockFace109 b{display:block;font-size:16px;line-height:1;font-variant-numeric:tabular-nums}
+#sheet .restClockFace109 small{display:block;font-size:9px;color:#e7d9b5;margin-top:3px;white-space:nowrap}
+#sheet .restDayBar109{height:3px;background:#43545a;margin-top:4px;overflow:hidden}
+#sheet .restDayBar109 i{display:block;height:100%;background:#e8ba60}
+#sheet .restStage60 #restEvent67{left:37%;right:2%;top:2%}
+#sheet .restStage60.dusk109 .restScene60{filter:brightness(.85) sepia(.16)}
+#sheet .restStage60.night109 .restScene60{filter:brightness(.66) saturate(.78) sepia(.09)}
+#sheet .restStage60.night109 .restActor60{filter:brightness(.94)}
+#sheet .restOrderLabel109{position:absolute;bottom:100%;white-space:nowrap;background:#fff1ce;color:#583b25;border:1px solid #936737;padding:2px 4px;font-size:9px;border-radius:3px}
+#sheet .restReportExtra109 small,#restSceneOverlay67 .restReportExtra109 small{display:block;font-size:11px;line-height:1.5}
+#sheet .restReportExtra109 h3,#restSceneOverlay67 .restReportExtra109 h3{font-size:14px;margin-top:10px}
+#restSceneOverlay67 .restCloseReport67{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+
+#sheet .restCarry109{z-index:8;pointer-events:none;width:5%;transition:left .9s linear,top .9s linear}
+
+/* 1.10: four-person staff and exact tabletop anchors */
+#sheet .restStaff103Slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#sheet .restStaff103Slot{min-width:0}
+#sheet .restStaff103Slot small{overflow-wrap:anywhere}
+#sheet .restTabs60{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sheet .restTableDish62.restPlaced110{width:4.2%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4}
+#sheet .restTableDish62.restPlaced110 .restDishArt68{width:100%;height:100%;aspect-ratio:1}
+#sheet .restCarry109{width:5.75%;height:auto;aspect-ratio:1}
+#sheet .restFlyingDish106{width:8.05%;height:auto;aspect-ratio:1}
+#sheet .restMemo110,#restSceneOverlay67 .restMemo110{background:#f6e8c7;color:#5a3c26;border:2px solid #ae8954;border-radius:6px;padding:10px;margin:8px 0}
+#sheet .restMemo110 header{text-align:center;border-bottom:1px solid #bca478;padding-bottom:5px}
+#sheet .restMemo110 h2{color:#604323;font-size:18px;margin:5px}
+#sheet .restMemo110 header small{color:#987749;font-size:10px;letter-spacing:2px}
+#sheet .restHintCard110,#restSceneOverlay67 .restHintCard110{background:#fff4d8;border:1px solid #c4aa75;border-radius:4px;padding:9px;margin:7px 0;color:#5a3c26;text-align:left}
+#sheet .restHintCard110 b,#restSceneOverlay67 .restHintCard110 b{color:#8c5c28;font-size:13px}
+#sheet .restHintCard110 small,#restSceneOverlay67 .restHintCard110 small{color:#568044;font-size:11px}
+#sheet .restHintCard110 p,#restSceneOverlay67 .restHintCard110 p{color:#5a3c26;font-size:12px;line-height:1.65;margin:5px 0 0}
+#sheet .restHintCard110 em,#restSceneOverlay67 .restHintCard110 em{color:#934c2c;font-style:normal;font-weight:bold}
+#restSceneOverlay67 .restReportHints110 h3{color:#684b2d;font-size:14px}
+#restSceneOverlay67.closing67{z-index:10000}
