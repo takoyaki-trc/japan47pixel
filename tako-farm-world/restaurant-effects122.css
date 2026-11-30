@@ -1,0 +1,4 @@
+/* The live emitter marker and target are read in the same client pixel coordinate system. */
+#sheet .restBeam106.ufo:not(.aligned122){visibility:hidden}
+#sheet .restBeam106.ufo{display:block;overflow:visible}
+#sheet .restBeam106.ufo path:nth-child(2),#sheet .restBeam106.ufo ellipse{vector-effect:non-scaling-stroke;stroke-width:1.5px}
