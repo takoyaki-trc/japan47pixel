@@ -49,7 +49,7 @@ window.FarmMusic128=(()=>{
  if(ctx.state==='running')start();else Promise.resolve(ctx.resume()).then(start).catch(()=>{if(mine===token){pending=false;label()}});
  }catch(e){pending=false;label()}}
  function init(panelReader){getPanel=panelReader;button=document.getElementById('farmBgm128');if(!button)return;label();
- button.addEventListener('click',()=>{unlocked=true;enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}if(enabled)sync();else stop();label()});
+ button.addEventListener('click',()=>{const first=!unlocked;unlocked=true;enabled=first&&enabled?true:!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch(e){}if(enabled)sync();else stop();label()});
  const gesture=e=>{if(e.target?.closest?.('#farmBgm128'))return;unlocked=true;sync()};
  document.addEventListener('pointerdown',gesture,{passive:true});document.addEventListener('keydown',gesture);
  document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',sync)}
