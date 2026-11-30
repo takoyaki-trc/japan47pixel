@@ -14,3 +14,5 @@
 #sheet .restReportExtra109 small,#restSceneOverlay67 .restReportExtra109 small{display:block;font-size:11px;line-height:1.5}
 #sheet .restReportExtra109 h3,#restSceneOverlay67 .restReportExtra109 h3{font-size:14px;margin-top:10px}
 #restSceneOverlay67 .restCloseReport67{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+
+#sheet .restCarry109{z-index:8;pointer-events:none;width:5%;transition:left .9s linear,top .9s linear}
