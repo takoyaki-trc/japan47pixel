@@ -48,7 +48,7 @@ function restAutoOrders109(r,rng=Math.random){
 function restOrderPos109(g,r){let j=g.orderTask109,home=[50,28],seat=restSeat60(g.seat),target=[seat[0]+(seat[0]<50?12:-12),seat[1]+2];if(j.phase==='ask')return target;let p=Math.max(0,Math.min(1,(r.clock-j.start)/Math.max(1,j.until-j.start)));if(j.phase==='back')p=1-p;let route=[home,[seat[0]<50?38:62,33],[seat[0]<50?38:62,target[1]],target],v=p*3,i=Math.min(2,Math.floor(v)),t=v-i;return [route[i][0]+(route[i+1][0]-route[i][0])*t,route[i][1]+(route[i+1][1]-route[i][1])*t]}
 function restServerActors109(r,a){
  let deliveries=r.guests.filter(g=>g.state==='serving'&&g.server62===a.id),orders=r.guests.filter(g=>g.state==='call'&&g.orderTask109?.staff===a.id);
- if(!orders.length)return restIsPremium106(a.id)?restPremiumActor106(a,r,deliveries):restServingHTML62(r,a,deliveries[0]);
+ if(!orders.length){let h=restIsPremium106(a.id)?restPremiumActor106(a,r,deliveries):restServingHTML62(r,a,deliveries[0]);for(let g of deliveries){if([21,23,25].includes(a.id))continue;let pos=a.id===20?(g.at===r.clock?[50,28]:restSeat60(g.seat)):restServePosition62(g,r),dish=restBy60(g.order);if(dish)h+='<div class="restTableDish62 restCarry109" data-rest-key="carry'+g.uid+'" style="left:'+(pos[0]+2)+'%;top:'+(pos[1]-3)+'%">'+restDishArt68(dish)+'</div>'}return h}
  if(restIsPremium106(a.id)){
   let work=orders.map(g=>({...g,at:g.orderTask109.start,until:g.orderTask109.until}));
   // Existing special effects target each table; no floating food until serving.
