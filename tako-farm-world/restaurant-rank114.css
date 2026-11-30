@@ -1,0 +1,20 @@
+
+/* 1.14 — menu ribbons and permanent staff ranks */
+#sheet .restRow107{position:relative;overflow:hidden}
+#sheet .restRow107.onMenu114{border-top-color:#d6af61;border-right-color:#d6af61;border-bottom-color:#d6af61}
+#sheet .restRow107.onMenu114 .restRowArt107{padding-top:11px;box-sizing:border-box}
+#sheet .restMenuRibbon114{position:absolute;z-index:2;top:12px;left:-27px;width:96px;transform:rotate(-45deg);background:#e9bb64;color:#4b321a;text-align:center;font-weight:900;font-size:10px;line-height:17px;letter-spacing:.4px;box-shadow:0 1px 2px #0c202966;pointer-events:none}
+#sheet .restRankProfile114{position:relative}
+#sheet .restRankProfile114>.restDetail60{padding-right:69px;min-height:72px;box-sizing:border-box}
+#sheet .restRankBadge114{position:absolute;top:9px;right:9px;width:61px;text-align:center;border:1px solid var(--rank114);background:#112b35;color:var(--rank114);border-radius:6px;padding:5px 2px;box-sizing:border-box}
+#sheet .restRankBadge114 small{font-size:9px;line-height:1.2;white-space:nowrap;display:block;color:var(--rank114)}
+#sheet .restRankBadge114 strong{font-size:32px;line-height:1.1;display:block;font-weight:900;letter-spacing:-1px}
+#sheet .restRankBadge114 span{display:block;font-size:9px;line-height:1.2;white-space:nowrap}
+#sheet .restRadar114{max-width:310px;width:100%;margin:8px auto 2px}
+#sheet .restRankScale114{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;max-width:310px;margin:3px auto}
+#sheet .restRankScale114 span{background:#102c36;border:1px solid #45616a;border-radius:3px;text-align:center;padding:3px 0;color:var(--rank114)}
+#sheet .restRankScale114 b{font-size:13px;color:var(--rank114);display:block}
+#sheet .restRankScale114 small{font-size:9px;display:block;color:#c4d1cc}
+#sheet .restRankHelp114{font-size:10px;display:block;color:#b8d0ce;text-align:center;margin:5px 0 9px;line-height:1.4}
+#sheet .restLiveRank114{display:inline-block;padding:0 4px;border:1px solid currentColor;border-radius:3px;font-size:10px}
+@media(max-width:350px){#sheet .restRankProfile114>.restDetail60{padding-right:58px}#sheet .restRankBadge114{width:52px;right:6px}#sheet .restRankBadge114 strong{font-size:27px}}
