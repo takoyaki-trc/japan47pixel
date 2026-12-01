@@ -64,7 +64,7 @@ function restAutoOrders109(r,rng=Math.random){
   if(job.phase==='out'){job.phase='ask';job.start=r.clock;job.until=r.clock+2;lane.pos=restOrderTarget111(g);delete g.speech69;delete g.shareReply69;g.orderArt112={id:g.order,until:r.clock+7};changed=true;continue}
   // Send the order to the kitchen immediately at the table. No return trip.
   lane.pos=restOrderTarget111(g);g.orderTask109=null;changed=true;let dish=restBy60(g.order);
-  if(g.id>=40&&g.special){g.vipStaff112=a.id;g.vipUntil112=r.clock+60;restChange60(g,'vipwait112',r,60);delete g.speech69;delete g.shareReply69;g.orderArt112={id:g.order,until:r.clock+7};continue}
+  if(restIsVIP153(g.id)&&g.special){g.vipStaff112=a.id;g.vipUntil112=r.clock+60;restChange60(g,'vipwait112',r,60);delete g.speech69;delete g.shareReply69;g.orderArt112={id:g.order,until:r.clock+7};continue}
   if(!dish||!restStock69(dish,r)){if(!g.alternative109&&rng()<Math.min(.55,.08+restSkill60(a,'service')*.004)){let alt=restMenu60(r).filter(q=>q[0]!==g.order);if(alt.length){g.order=restWeighted109(alt,rng,q=>restDishWeight109(q,restGuestDef60(g.id),r))[0];g.alternative109=true;g.special=false;delete g.priceRoll84;g.orderArt112={id:g.order,until:r.clock+6};delete g.speech69;delete g.shareReply69;dish=restBy60(g.order)}}if(!dish||!restStock69(dish,r)){restLost109(r,g,'sold',rng);continue}}
   if(g.special&&!restEstimateOrder69(dish,r,g,false)){g.special=false;delete g.priceRoll84}
   if(restOrder60(r,g)){g.orderArt112={id:g.order,until:r.clock+5};restGain104(r,a,2);g.satisfaction=restClamp60(g.satisfaction+Math.floor(restSkill60(a,'service')/20))}else if(!g.priceRejected84&&g.state==='call'){restLost109(r,g,'sold',rng)}
