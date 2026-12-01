@@ -107,3 +107,21 @@
 .marketCompare165 strong{font-size:clamp(16px,5vw,24px);line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #app .marketPanel165 button:disabled{opacity:.4;box-shadow:none}
 @media(max-width:340px){#app .marketPanel165{padding:7px;gap:5px}.marketControls165{grid-template-columns:minmax(0,1fr) minmax(78px,.45fr);gap:4px}.marketStepper165{grid-template-columns:22px minmax(0,1fr) 22px auto;gap:2px}.marketStepper165 output{font-size:10px}.marketCompare165 small{font-size:9px}}
+
+/* 1.66 — quantity slider on the heading row; align the comparison and sale button. */
+.marketControls165{grid-template-columns:minmax(0,1fr) minmax(78px,.41fr);gap:6px;align-items:stretch}
+.marketQuantity165{grid-template-columns:minmax(0,1fr);gap:4px}
+.marketQtyTop166{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;min-width:0}
+.marketQtyTop166>small{font-size:10px;font-weight:700;white-space:nowrap}
+.marketStepper165{grid-template-columns:23px minmax(24px,1fr) 23px auto;gap:2px}
+#app .marketStepper165 button{min-height:30px;padding:2px 0}
+.marketStepper165 input{width:100%;min-width:0;max-width:100%;touch-action:none}
+.marketStepper165 output{min-width:0;font-size:10px;white-space:nowrap}
+.marketCompare165{grid-template-columns:minmax(0,1fr) 12px minmax(0,1.42fr);gap:3px;padding-top:4px;align-items:end}
+.marketCompare165>div{display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+.marketCompare165 small{font-size:9px;line-height:1.15;white-space:nowrap}
+.marketCompare165 b{font-size:11px;line-height:1.15;white-space:normal}
+.marketCompare165 strong{font-size:clamp(13px,3.7vw,20px);line-height:1.15}
+.marketCompare165>span{align-self:end;line-height:1.15}
+#app .marketSell165{align-self:stretch;height:auto;min-height:0;margin:0;box-sizing:border-box}
+@media(max-width:350px){.marketControls165{grid-template-columns:minmax(0,1fr) minmax(72px,.39fr);gap:4px}.marketQtyTop166{gap:3px}.marketQtyTop166>small{font-size:9px}.marketStepper165{grid-template-columns:20px minmax(20px,1fr) 20px auto;gap:2px}.marketStepper165 output{font-size:9px}.marketCompare165{grid-template-columns:minmax(0,1fr) 10px minmax(0,1.6fr);gap:2px}.marketCompare165 small{font-size:8px}.marketCompare165 strong{font-size:13px}}
