@@ -1,0 +1,70 @@
+
+#sheet[data-panel="restaurant52"] .restStickyHead157{position:sticky;top:0;z-index:12;background:#102f3b;padding:2px 0 5px;box-shadow:0 4px 5px #102f3b}
+#sheet .restStickyTitle157{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px}
+#sheet .restStickyTitle157 h2{margin:0;font-size:clamp(21px,6vw,29px)}
+#sheet .restStickyTitle157 .close{position:static;float:none;flex:none;width:36px;height:36px}
+#sheet .restWallet157 .fishWallet142{margin:0 0 3px}
+#sheet[data-panel="restaurant52"] .restTop60>span{display:none}
+#sheet .restKitchen157{gap:7px}
+#sheet .restKitchenTitle157{display:flex;align-items:center;justify-content:space-between;color:#f7d78c;font-size:16px}
+#sheet .restKitchenTitle157 small,#sheet .restStockSummary157{font-size:11px;color:#b5cdd0}
+#sheet .restKitchenTabs157{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#sheet .restKitchen157 button,#restModal61 .restKitchenPopup157 button{touch-action:manipulation}
+#sheet .restKitchenTabs157 button,#sheet .restKitchenFilters157 button,#restModal61 .restKitchenFilters157 button,#restModal61 .restResearchItem157 button,#restModal61 .restKitchenPopupBar157 button{background:#1e414d;border:1px solid #52747c;color:#dceae3;padding:5px 4px;border-radius:6px;font-size:11px;min-width:0;min-height:32px;line-height:1.3}
+#sheet .restKitchenTabs157 button{font-size:13px;min-height:38px;font-weight:700}
+#sheet .restKitchen157 button.active157,#restModal61 .restKitchenPopup157 button.active157{background:#f7ce69;color:#392b17;border-color:#ffe5a0;font-weight:800}
+#sheet .restKitchenFilters157,#restModal61 .restKitchenFilters157{display:flex;flex-wrap:wrap;gap:4px}
+#sheet .restKitchenFilters157 button{flex:1 1 auto}
+#sheet #kitchenSearch157,#restModal61 #kitchenResearchSearch157{width:100%;min-width:0;box-sizing:border-box;background:#0d2833;border:1px solid #52747c;color:#ecf1e7;border-radius:7px;padding:8px;font-size:16px;min-height:36px}
+#sheet #kitchenSearch157::placeholder,#restModal61 #kitchenResearchSearch157::placeholder{color:#a8bec2;font-size:12px}
+#sheet .restKitchenBrowser157{display:grid;grid-template-columns:68px minmax(0,1fr);gap:5px;align-items:start;min-width:0}
+#sheet .restKitchenCats157{display:flex;flex-direction:column;gap:4px;max-height:clamp(190px,43dvh,440px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+#sheet .restKitchenCat157{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:none;gap:2px;background:#1a3b46;color:#cfe1df;border:1px solid #4f6f78;border-radius:6px;min-height:40px;padding:4px 1px;font-size:10px;line-height:1.2;text-align:center}
+#sheet .restKitchenCat157 small{font-size:9px;opacity:.8}
+#sheet .restKitchenMain157{min-width:0;display:flex;flex-direction:column;gap:5px}
+#sheet .restKitchenCount157{display:flex;justify-content:space-between;align-items:center;gap:3px;color:#f2d28a;font-size:12px;padding:2px}
+#sheet .restKitchenCount157 small{font-size:10px;color:#b5cdd0;white-space:nowrap}
+#sheet .restKitchenScroll157{max-height:clamp(165px,39dvh,415px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+#sheet .restKitchenGrid157{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:stretch}
+#sheet button.restKitchenTile157{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:94px;padding:4px 2px 5px;background:#1a3d48;color:#e5eee7;border:1px solid #4c6e77;border-radius:6px;box-shadow:none;text-align:center}
+#sheet .restKitchenTileTop157{display:flex;justify-content:space-between;width:100%;align-items:center;min-height:11px}
+#sheet .restFavMini157{font-size:10px;line-height:1;color:#587680}
+#sheet .restFavMini157.yes157{color:#f7ce69}
+#sheet .restMenuMini157{font-size:8px;color:#bbdfaf;line-height:1}
+#sheet .restKitchenArt157{width:40px;height:40px;display:grid;place-items:center;flex:none}
+#sheet .restKitchenArt157 .restDishArt68,#sheet .restKitchenArt157 img,#sheet .restKitchenArt157 .creativeArt70{width:40px;height:40px;max-width:100%;object-fit:contain;image-rendering:pixelated;margin:0}
+#sheet .restKitchenTile157 b{font-size:10px;line-height:1.2;overflow-wrap:anywhere;font-weight:700;min-height:24px;display:flex;align-items:center;justify-content:center;flex:1}
+#sheet .restKitchenStock157{font-size:10px;color:#d4e5b4;font-variant-numeric:tabular-nums}
+#sheet .restKitchenTile157.empty157 .restKitchenStock157{color:#e7a78e}
+#sheet .restCan157,#sheet .restCannot157{font-size:9px;line-height:1.15;color:#b7d5ad}
+#sheet .restCannot157{color:#b7bdb9}
+#sheet .restHintWrap157{margin:8px 0}
+#sheet .restHintSolved157{display:block;color:#bfe0b0;font-size:12px;margin:4px 0}
+#restModal61 .restKitchenPopup157{background:#14343e;color:#e9f1e6;border:1px solid #7c9290;border-radius:12px;width:min(100%,390px);max-height:85dvh;padding:14px;gap:8px;text-align:left}
+#restModal61 .restKitchenPopup157 .restPopClose61{background:#244552;color:#e2eddf;z-index:2}
+#restModal61 .restKitchenPopupBar157{display:flex;justify-content:space-between;align-items:center;gap:5px;padding-right:37px;color:#f7d58c}
+#restModal61 .restKitchenPopup157 .restDetailBox107,#restModal61 .restStockDetail157{display:grid;gap:6px;min-width:0}
+#restModal61 .restKitchenPopup157 .restDetailHead107{display:flex;align-items:center;gap:10px}
+#restModal61 .restKitchenPopup157 .restDetailHead107>.restDishArt68,#restModal61 .restKitchenPopup157 .restDetailHead107>img,#restModal61 .restKitchenPopup157 .restDetailHead107>.creativeArt70{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:none}
+#restModal61 .restKitchenPopup157 .restDetailHead107>div{min-width:0;flex:1}
+#restModal61 .restKitchenPopup157 small{display:block;font-size:12px;color:#bcd2d0;line-height:1.4}
+#restModal61 .restKitchenPopup157 .restFilter107,#restModal61 .restKitchenPopup157 .restQty107{display:flex;gap:4px;align-items:center}
+#restModal61 .restKitchenPopup157 .restQty107>button,#restModal61 .restKitchenPopup157 .restFilter107>button{flex:1;min-width:0;margin:0;padding:8px 2px;background:#1d414b;color:#e4eee6;border:1px solid #55747b;border-radius:6px;font-size:12px}
+#restModal61 .restKitchenPopup157 .restQty107.adjust107 b{flex:2;text-align:center;color:#f7ce69}
+#restModal61 .restKitchenPopup157 .restFilter107 .on107{background:#f7ce69;color:#392b17}
+#restModal61 .restKitchenPopup157 .restIngredients107{background:#102d37;padding:8px;border-radius:6px}
+#restModal61 .restKitchenPopup157 .primary{min-height:36px;margin:2px 0;padding:8px 4px;background:#f7ce69;color:#392b17;border:1px solid #e4b64d;border-radius:6px;font-size:12px}
+#restModal61 .restKitchenPopup157 button:disabled{opacity:.42}
+#restModal61 .restStockGroup157{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;padding:7px;background:#1d414b;border:1px solid #52747c;border-radius:6px}
+#restModal61 .restStockGroup157 strong{color:#f7ce69}
+#restModal61 .restStockGroup157 button{grid-column:1/-1}
+#restModal61 .restResearchHint157{background:#1d414b;padding:8px;border-radius:7px;font-size:12px;line-height:1.5}
+#restModal61 .restResearchHint157 em{color:#b5e4a5;font-weight:700;font-style:normal}
+#restModal61 #kitchenResearchList157{max-height:32dvh;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:5px}
+#restModal61 .restResearchItem157{display:flex;align-items:center;gap:6px;background:#1d414b;padding:5px;border-radius:6px}
+#restModal61 .restResearchItem157>img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated}
+#restModal61 .restResearchItem157>div{flex:1;min-width:0;font-size:12px}
+#restModal61 .restResearchItem157>div>div{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+@media(min-width:480px){#sheet .restKitchenBrowser157{grid-template-columns:86px minmax(0,1fr)}#sheet .restKitchenTile157 b{font-size:12px}#sheet .restKitchenArt157,#sheet .restKitchenArt157 .restDishArt68,#sheet .restKitchenArt157 img,#sheet .restKitchenArt157 .creativeArt70{width:48px;height:48px}}
+
+.lunaCoin37{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAASFBMVEX88LQ5GGHRnPj46vurd92CUbxUKqbCe/Z3Rcizg+N8ULlBH2lxP8oAAACHUsY3F1zOmPr87aiDTcLlxvp4R7dtPKrWpfry5PyBnLGZAAAAGHRSTlP/////////////////AP/////////////6KlLNAAAB/klEQVR42n2ViZKjMAxEfWASZnc5jAT//6erlmVjqGS6Khd+6ZYwCPfvpqXTfcXdKN8o/2R7EIvnee5B5b+BxQhg0cPT9bmnam9CAQ+whEKvYFI0NtMK+ihQmEVU9QIb7qDFKmiipCDiL7BwQ9GF0kvJ4qmg5g5DjHEYps51HgpawWWJ56RcLOvRObc5+ZLTSz0rKH7TMAHM4jI4cCISslkK6P+cJ9aL4VYoYiZCoXOooJ7BOUsbYjebGzOCK4hwAWXbQs6l3U3BxHQ1ZFU63RMBpwn1qZ9Tv3aWgoG4DurCsBUwX1w2S6clWtK7VMhzB86ZKngchx17bwb2yj/rulbw6XgTdeD7Dub8DUxl6W85iS71ybmBq0RnJaVGbJ1Ty4xj8koAvTkelHBwTltR7kS7OXrthjTl7Ywko1ImgLIr2EIBmbKSrpGJKG24I1hB3WspcqdC0rh1SiNRLMl69XiA8ETW6Bo3wg+gV1AuXMned1ZQijdqBEd7QM/1CkeVx87WAdFolNYHw3ZzSZXHuv8wIzzVG5vVbg2+v12FDDEyc0pABWaO8m804vsBwAdcFTXFCGzlfgCgcyHXwyaOTp0DuQfXOdWGlHjAQFgpAs2pHfNjSAnKhl7CkeXDIPVeFqZKBfnhPw1StK5ok/cfJ26ZpoDxoe/Lt6fCr4+P/5ZgWD+j7Rf5AAAAAElFTkSuQmCC) center/contain no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;image-rendering:pixelated}#sheet .gearMiniMoon145{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAASFBMVEX88LQ5GGHRnPj46vurd92CUbxUKqbCe/Z3Rcizg+N8ULlBH2lxP8oAAACHUsY3F1zOmPr87aiDTcLlxvp4R7dtPKrWpfry5PyBnLGZAAAAGHRSTlP/////////////////AP/////////////6KlLNAAAB/klEQVR42n2ViZKjMAxEfWASZnc5jAT//6erlmVjqGS6Khd+6ZYwCPfvpqXTfcXdKN8o/2R7EIvnee5B5b+BxQhg0cPT9bmnam9CAQ+whEKvYFI0NtMK+ihQmEVU9QIb7qDFKmiipCDiL7BwQ9GF0kvJ4qmg5g5DjHEYps51HgpawWWJ56RcLOvRObc5+ZLTSz0rKH7TMAHM4jI4cCISslkK6P+cJ9aL4VYoYiZCoXOooJ7BOUsbYjebGzOCK4hwAWXbQs6l3U3BxHQ1ZFU63RMBpwn1qZ9Tv3aWgoG4DurCsBUwX1w2S6clWtK7VMhzB86ZKngchx17bwb2yj/rulbw6XgTdeD7Dub8DUxl6W85iS71ybmBq0RnJaVGbJ1Ty4xj8koAvTkelHBwTltR7kS7OXrthjTl7Ywko1ImgLIr2EIBmbKSrpGJKG24I1hB3WspcqdC0rh1SiNRLMl69XiA8ETW6Bo3wg+gV1AuXMned1ZQijdqBEd7QM/1CkeVx87WAdFolNYHw3ZzSZXHuv8wIzzVG5vVbg2+v12FDDEyc0pABWaO8m804vsBwAdcFTXFCGzlfgCgcyHXwyaOTp0DuQfXOdWGlHjAQFgpAs2pHfNjSAnKhl7CkeXDIPVeFqZKBfnhPw1StK5ok/cfJ26ZpoDxoe/Lt6fCr4+P/5ZgWD+j7Rf5AAAAAElFTkSuQmCC) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;image-rendering:pixelated}
