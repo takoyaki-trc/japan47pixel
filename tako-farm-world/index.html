@@ -880,7 +880,38 @@ header{padding:7px 9px;background:#0d2530}.menu button{font-size:12px;min-height
 @keyframes restSkillBounce138{0%,100%{transform:translateY(3px);opacity:.5}50%{transform:translateY(-5px);opacity:.9}}
 .motionoff12 #sheet .restSkillVisual138 *{animation:none!important}
 @media(prefers-reduced-motion:reduce){#sheet .restSkillVisual138 *,#sheet .restSkillGauge138>div>i{animation:none!important;transition:none!important}}
-</style></head><body><main id="app"><header><div class="title"><strong>☾ FARMELUNE</strong><small>TEST 1.40　<a href="classic-08.html" style="color:#e4ce91">旧版</a></small></div><div class="stats"><div class="stat"><span class="coin"><img id="coin011" alt=""></span><div><small>ファームコイン</small><b id="money"></b></div></div><button class="stat lunaStat37" data-menu="luna37" aria-label="ルナコインショップ"><span class="lunaCoin37" aria-hidden="true">☾</span><div><small>ルナコイン</small><b id="testLuna49">— LC</b></div></button><button class="stat seedStat56" data-menu="seedSelect56" aria-label="植える種を変更"><img id="seedimg" alt=""><div><small>選択中の種</small><b id="seed"></b></div><span class="seedChevron56" aria-hidden="true">⌄</span></button><button class="stat" data-menu="profile"><div><small>農園ランク</small><b id="rank"></b></div></button></div><div class="menu" id="menu"></div><div class="xp"><strong id="level"></strong><div class="bar"><i id="xpbar"></i></div><span id="xp"></span><span id="save">保存済み</span></div></header><div class="mapToolbar127" aria-label="天気とマップ操作"><div class="hud weatherHud91" id="weatherHud91"><span class="weatherCurrent92">☀ 晴れ</span><button type="button" class="weatherSearch92" id="weatherSearch92" aria-label="天気の効果一覧">🔍</button></div><div class="tools" role="group" aria-label="マップ操作"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="施設エリアに戻る">⌂</button><button id="farmBgm128" type="button" aria-label="農園BGM" aria-pressed="true">♪</button><button id="fields" aria-label="畑へ移動">畑へ</button></div></div><section class="world" id="world"><div id="map"></div><div class="weatherFx91" id="weatherFx91" aria-hidden="true"></div></section><div class="toast" id="toast" role="status" aria-live="polite">畑をタップして種まき・収穫</div><div class="foot"><button id="plantall">一括種まき</button><button id="harvestall">一括収穫</button><button data-menu="inventory">倉庫</button><button data-menu="stock">出荷</button></div><div class="shade" id="shade" hidden></div><section class="sheet" id="sheet" hidden></section></main><script>window.FARMELUNE_ART={};</script><script src="assets09/map125-1.js?v=125"></script><script src="assets09/map125-2.js?v=125"></script><script src="assets09/map125-3.js?v=125"></script><script src="season-art-warm88.js?v=088"></script><script src="season-art-cold88.js?v=088"></script><script src="assets09/sprites-01.js"></script><script src="assets09/sprites-02.js"></script><script src="assets09/sprites-03.js"></script><script src="assets09/sprites-04.js"></script><script src="assets09/sprites-05.js"></script><script src="assets09/sprites-06.js"></script><script src="assets09/sprites-07.js"></script><script src="assets09/sprites-08.js"></script><script src="assets09/sprites-09.js"></script><script src="assets09/sprites-10.js"></script><script src="assets09/sprites-11.js"></script>
+
+/* 1.41: fishing shop only, compact distinct actions, LC corner ribbon. */
+#sheet[data-panel="gear31"] .gearTabs141{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+#sheet[data-panel="gear31"] .gearTabs141 button{min-height:37px;border:1px solid #4b6873;background:#142f3b;color:#b6d2d5;border-radius:5px;font-weight:700;font-size:12px;box-shadow:none;padding:4px}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#244b56;color:#ffe1a0;border-color:#d6b568;box-shadow:inset 0 -3px #d6b568}
+#sheet[data-panel="gear31"] .gearGrid31{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sheet[data-panel="gear31"] .gearCard31{position:relative;overflow:hidden;padding:24px 7px 8px;gap:5px;border-radius:7px;background:#183742}
+#sheet[data-panel="gear31"] .gearCard31.premium{background:#243347;border-color:#8d79ae}
+#sheet[data-panel="gear31"] .gearCard31.on{border-color:#91cfaa;box-shadow:inset 0 0 0 1px #91cfaa}
+#sheet[data-panel="gear31"] .gearCard31>img{height:70px}
+#sheet[data-panel="gear31"] .gearCard31>b{min-height:0;font-size:12px}
+#sheet[data-panel="gear31"] .gearRibbon141{position:absolute;top:11px;left:-25px;width:88px;height:17px;line-height:17px;transform:rotate(-45deg);background:#a48bce;color:#172238;font-size:10px;font-weight:900;letter-spacing:.8px;box-shadow:0 1px 2px #0005;pointer-events:none}
+#sheet[data-panel="gear31"] .gearEquipped141{position:absolute;right:4px;top:4px;border:1px solid #82bf9c;border-radius:3px;background:#244c43;color:#c8efd7;font-size:9px;font-weight:800;padding:2px 4px;line-height:1.2;pointer-events:none}
+#sheet[data-panel="gear31"] .gearPrice141{font-weight:700;color:#edddba}
+#sheet[data-panel="gear31"] .gearCard31.premium .gearPrice141{color:#dac7ff}
+#sheet[data-panel="gear31"] .gearActions141{display:grid;gap:5px;width:100%;margin-top:auto}
+#sheet[data-panel="gear31"] .gearActions141:empty{display:none}
+#sheet[data-panel="gear31"] .gearBtn141{width:100%;min-height:34px;margin:0;padding:5px 3px;font-size:11px;line-height:1.25;font-weight:750;border:1px solid #d4b76e;border-radius:5px;box-shadow:none;background:#d4b76e;color:#28313a}
+#sheet[data-panel="gear31"] .gearBtn141.equip141{background:#254a55;border-color:#648a94;color:#cde9e9}
+#sheet[data-panel="gear31"] .gearBtn141.lcBuy141{background:#9a85c2;border-color:#c1afe6;color:#182535}
+#sheet[data-panel="gear31"] .gearBtn141:disabled{background:#263942;border-color:#4d6068;color:#8fa6ad;opacity:1;box-shadow:none}
+#sheet[data-panel="gear31"] .gearBaitBuy141{display:grid;gap:5px;border-top:1px solid #41616a;padding-top:6px}
+#sheet[data-panel="gear31"] .gearBaitBuy141>span{font-size:10px;color:#b6d2d5;text-align:left}
+#sheet[data-panel="gear31"] .gearQty141{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#sheet[data-panel="gear31"] .gearQty141 button{margin:0;min-height:33px;padding:3px 0;font-size:11px;border:1px solid #4d6974;border-radius:4px;background:#102c37;color:#b6d2d5;box-shadow:none;font-weight:700}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141{background:#315665;border-color:#e2c47f;color:#ffe1a0}
+#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43{background:#203e48;border:1px solid #547681;border-radius:4px;color:#d0e3e4;box-shadow:none}
+#sheet[data-panel="gear31"] .gearNotes141{margin:12px 0;color:#b8d2d0;font-size:11px;line-height:1.5}
+#sheet[data-panel="gear31"] .gearNotes141 summary{cursor:pointer;padding:8px 4px}
+#sheet[data-panel="gear31"] .gearBtn141.back141{background:#244650;border-color:#577681;color:#c7e0df}
+@media(min-width:650px){#sheet[data-panel="gear31"] .gearGrid31{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body><main id="app"><header><div class="title"><strong>☾ FARMELUNE</strong><small>TEST 1.41　<a href="classic-08.html" style="color:#e4ce91">旧版</a></small></div><div class="stats"><div class="stat"><span class="coin"><img id="coin011" alt=""></span><div><small>ファームコイン</small><b id="money"></b></div></div><button class="stat lunaStat37" data-menu="luna37" aria-label="ルナコインショップ"><span class="lunaCoin37" aria-hidden="true">☾</span><div><small>ルナコイン</small><b id="testLuna49">— LC</b></div></button><button class="stat seedStat56" data-menu="seedSelect56" aria-label="植える種を変更"><img id="seedimg" alt=""><div><small>選択中の種</small><b id="seed"></b></div><span class="seedChevron56" aria-hidden="true">⌄</span></button><button class="stat" data-menu="profile"><div><small>農園ランク</small><b id="rank"></b></div></button></div><div class="menu" id="menu"></div><div class="xp"><strong id="level"></strong><div class="bar"><i id="xpbar"></i></div><span id="xp"></span><span id="save">保存済み</span></div></header><div class="mapToolbar127" aria-label="天気とマップ操作"><div class="hud weatherHud91" id="weatherHud91"><span class="weatherCurrent92">☀ 晴れ</span><button type="button" class="weatherSearch92" id="weatherSearch92" aria-label="天気の効果一覧">🔍</button></div><div class="tools" role="group" aria-label="マップ操作"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="施設エリアに戻る">⌂</button><button id="farmBgm128" type="button" aria-label="農園BGM" aria-pressed="true">♪</button><button id="fields" aria-label="畑へ移動">畑へ</button></div></div><section class="world" id="world"><div id="map"></div><div class="weatherFx91" id="weatherFx91" aria-hidden="true"></div></section><div class="toast" id="toast" role="status" aria-live="polite">畑をタップして種まき・収穫</div><div class="foot"><button id="plantall">一括種まき</button><button id="harvestall">一括収穫</button><button data-menu="inventory">倉庫</button><button data-menu="stock">出荷</button></div><div class="shade" id="shade" hidden></div><section class="sheet" id="sheet" hidden></section></main><script>window.FARMELUNE_ART={};</script><script src="assets09/map125-1.js?v=125"></script><script src="assets09/map125-2.js?v=125"></script><script src="assets09/map125-3.js?v=125"></script><script src="season-art-warm88.js?v=088"></script><script src="season-art-cold88.js?v=088"></script><script src="assets09/sprites-01.js"></script><script src="assets09/sprites-02.js"></script><script src="assets09/sprites-03.js"></script><script src="assets09/sprites-04.js"></script><script src="assets09/sprites-05.js"></script><script src="assets09/sprites-06.js"></script><script src="assets09/sprites-07.js"></script><script src="assets09/sprites-08.js"></script><script src="assets09/sprites-09.js"></script><script src="assets09/sprites-10.js"></script><script src="assets09/sprites-11.js"></script>
 <script src="assets09/pixel-art-011.js"></script><script src="assets09/fishing-scene-015.js"></script><script src="assets09/fishing-scene-017.js"></script><script src="assets09/fishing-art-020.js"></script><script src="assets09/chicken-art-021.js?v=021"></script><script src="assets09/chicken-premium-026.js?v=026"></script><script src="assets09/cow-art-028.js?v=028"></script><script src="assets09/pig-art-029.js?v=029"></script><script src="assets09/fishing-art-045.js?v=045"></script><script src="assets09/loot-art-048.js?v=048"></script>
 <script src="assets09/orchard-art-055.js?v=058"></script><script src="restaurant-recipes100.js?v=100"></script><script src="restaurant-dish-art.js?v=068"></script><script src="restaurant-effects122.js?v=122"></script><script src="restaurant122.js?v=139"></script><script src="restaurant-expansion122.js?v=122"></script><script src="restaurant-service113.js?v=113"></script><script src="creative-recipes100.js?v=100"></script><script src="creative-cooking102.js?v=102"></script><script src="creative-ui.js?v=073"></script><script src="creative-stage.js?v=075"></script><script src="creative-buttons.js?v=098"></script><script src="restaurant-prep121.js?v=121"></script><script src="restaurant-menu123.js?v=123"></script><script src="restaurant-auto122.js?v=122"></script><script src="restaurant-dialog122.js?v=122"></script><script src="restaurant-guide123.js?v=123"></script><script src="restaurant-events122.js?v=122"></script><script src="crop-art89.js?v=089"></script><script src="sprout-art92.js?v=092"></script><script src="seed-art94.js?v=094"></script><script src="market97.js?v=097"></script><script src="farm-music128.js?v=128"></script><script>
 const A=window.FARMELUNE_ART;
@@ -1394,25 +1425,32 @@ function fishGearUrl41(kind,i){return 'assets09/gear-041-'+kind+'-'+String(i).pa
 for(let i=0;i<fishRods31.length;i++)A['rod31_'+i]=fishGearUrl41('rod',i);
 for(let i=0;i<fishBaits31.length;i++)A['bait31_'+i]=fishGearUrl41('bait',i);
 let gearTab31='rod';
+const gearQty141={1:10,2:10};
+function gearButton141(label,action,kind,disabled=false){return '<button type="button" class="gearBtn141 '+kind+'" data-a="v10'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
 function fishEquipHtml31(){let g=fishGear31(),bait=fishBaits31[g.bait],rod=fishRods31[g.rod];return '<div class="fishEquip31"><div>'+icon('rod31_'+g.rod)+'<b>'+rod[0]+'<small>装備中</small></b></div><div>'+icon('bait31_'+g.bait)+'<b>'+bait[0]+'<small>'+lureStatus49(g.bait)+'</small></b></div>'+b10('釣り道具・餌を変更','gearOpen31',!!s.fishEnd)+'</div>'}
 function gearRender31(){
  let g=fishGear31(),rod=gearTab31==='rod',defs=rod?fishRods31:fishBaits31,active=rod?g.rod:g.bait,lv=fishLevel32();
- let h='<div class="gearHead31">所持金 '+fmt(s.coins)+' G ｜ テスト用 '+fmt(testLC49())+' LC<br>釣り Lv.'+lv+' ｜ 竿・ルアーは買い切り、修理はG。LCはテスト用です。</div>'+invTabs27([['rod','釣り竿'],['bait','餌・ルアー']],gearTab31,'gearTab31','inv27switch')+'<div class="gearGrid31">';
+ let h='<div class="gearHead31">所持金 '+fmt(s.coins)+' G ｜ '+fmt(testLC49())+' LC (TEST)<br>釣り Lv.'+lv+' ｜ 竿・ルアーは買い切り、修理はG。</div>'+invTabs27([['rod','釣り竿'],['bait','餌'],['lure','ルアー']],gearTab31,'gearTab31','gearTabs141')+'<div class="gearGrid31">';
  for(let i=0;i<defs.length;i++){
+  if(!rod&&(gearTab31==='bait'?i>=3:i<3))continue;
   let a=defs[i],o=gearOffer140(rod,i),premium=!!o.lc,selected=active===i,owned=rod?g.owned.includes(i):i<3||lureOwned49(i,g),locked=lv<o.lv,consumable=!rod&&i<3;
-  h+='<div class="gearCard31 '+(selected?'on ':'')+(premium?'premium':'')+'">'+icon((rod?'rod31_':'bait31_')+i)+'<b>'+a[0]+'</b><small>'+(consumable?'所持 '+fmt(fishBaitCount31(i))+'個'+(i?' ｜ '+gearPrice140(o)+'/個':''):owned?'所持済み・永久所持':gearPrice140(o)+(premium?'（テスト）':''))+'</small>';
-  if(o.lv>1)h+='<small>釣り Lv.'+o.lv+' で購入解放'+(locked&&owned&&!consumable?'・所持済みは利用可':'')+'</small>';
+  h+='<div class="gearCard31 '+(selected?'on ':'')+(premium?'premium':'')+'">'+(premium?'<span class="gearRibbon141" aria-label="ルナコイン装備">LC</span>':'')+(selected?'<span class="gearEquipped141">装備中</span>':'')+icon((rod?'rod31_':'bait31_')+i)+'<b>'+a[0]+'</b><small class="gearPrice141">'+(consumable?'所持 '+fmt(fishBaitCount31(i))+'個'+(i?' ｜ '+gearPrice140(o)+'/個':''):owned?'所持済み':gearPrice140(o))+'</small>';
+  if(o.lv>1&&(consumable||!owned))h+='<small>釣り Lv.'+o.lv+' で購入解放</small>';
   h+=gearStats40(rod,i,fishProgress32().place);
   if(rod)h+=rodCard43(i,owned);else if(i>=3)h+=lureCard49(i,owned);else h+='<small>'+(i===0?'小麦1個を消費':'待ち時間 −'+a[2]/1000+'秒')+'</small>';
-  if(!owned){let label=locked?'Lv.'+o.lv+'で解放':gearPrice140(o)+(rod?'で購入':'で解放');h+=b10(label,(rod?'gearEquip31:':'lureUnlock49:')+i,locked||!gearFunds140(o))}
-  else h+=b10(selected?'装備中':'装備する','gearEquip31:'+i,selected||(consumable&&locked&&!fishBaitCount31(i)));
-  if(!rod&&(i===1||i===2))h+=[10,100,1000].map(n=>b10(n+'個 '+fmt(a[1]*n)+' G','gearBuyBait31:'+i+':'+n,locked||s.coins<a[1]*n)).join('');
-  h+='</div>'
+  h+='<div class="gearActions141">';
+  if(!owned){let label=locked?'Lv.'+o.lv+'で解放':gearPrice140(o)+(rod?'で購入':'で解放');h+=gearButton141(label,(rod?'gearEquip31:':'lureUnlock49:')+i,premium?'lcBuy141':'buy141',locked||!gearFunds140(o))}
+  else if(!selected)h+=gearButton141('装備する','gearEquip31:'+i,'equip141',consumable&&locked&&!fishBaitCount31(i));
+  if(!rod&&(i===1||i===2)){
+   let n=gearQty141[i];
+   h+='<div class="gearBaitBuy141"><span>購入数</span><div class="gearQty141" role="group" aria-label="購入数">'+[10,50,100].map(q=>'<button type="button" class="'+(n===q?'chosen141':'')+'" aria-pressed="'+(n===q)+'" data-a="v10gearQty141:'+i+':'+q+'">'+q+'</button>').join('')+'</div>'+gearButton141(fmt(a[1]*n)+' G で購入','gearBuyBait31:'+i+':'+n,'buy141',locked||s.coins<a[1]*n)+'</div>'
+  }
+  h+='</div></div>'
  }
- h+='</div><p>竿ごとにLv.1〜20。成功で経験値5（拾い物3）、PERFECTで追加2、失敗で1。成功で耐久1、失敗で2を消費し、0で故障します。修理はGで行い、レベルは維持。竿の大物抽選は体長を決める内部抽選です。重量には個体差があり、上限は全装備共通。餌の確率は現在の釣り場で魚が釣れた場合（通常成功時）。PERFECTではレア率が上がります。存在しないランクは0%。拾い物の抽選は装備で変化しません。ルアーは小麦不要。通常成功で耐久−1、PERFECTで消費なし、失敗で−2。耐久0で故障しGで修理できます。購入済み装備は新しい購入解放レベルに関係なく利用できます。</p>'+b10('釣り場へ戻る','nav:fishing');screen10('釣り道具',h)
+ h+='</div><details class="gearNotes141"><summary>釣り道具の使い方・確率</summary><p>竿ごとにLv.1〜20。成功で経験値5（拾い物3）、PERFECTで追加2、失敗で1。成功で耐久1、失敗で2を消費し、0で故障します。修理はGで行い、レベルは維持。大物抽選は体長の上位30%の抽選率、最大級は上位1%の抽選率です。重量には個体差があり、上限は全装備共通。餌の確率は現在の釣り場で魚が釣れた場合（通常成功時）。PERFECTではレア率が上がります。拾い物の抽選は装備で変化しません。ルアーは小麦不要。通常成功で耐久−1、PERFECTで消費なし、失敗で−2。耐久0で故障しGで修理できます。購入済み装備は新しい購入解放レベルに関係なく利用できます。</p></details>'+gearButton141('釣り場へ戻る','nav:fishing','back141');screen10('釣り道具',h)
 }
 function gearEquip31(i,ask=confirm){if(s.fishEnd||!Number.isInteger(i))return false;let g=fishGear31();if(gearTab31==='rod'){let a=fishRods31[i],o=gearOffer140(true,i);if(!a||!o)return false;if(!g.owned.includes(i)){if(!gearAllowed140(o)||!gearFunds140(o)||!ask(a[0]+'を '+gearPrice140(o)+' で購入しますか？'+(o.lc?'（テスト用・実際の決済なし）':''))||!gearDebit140(o))return false;g.owned.push(i)}g.rod=i}else{let o=gearOffer140(false,i);if(!o||(i>=3&&!lureOwned49(i,g))||(i<3&&!gearAllowed140(o)&&!fishBaitCount31(i)))return false;g.bait=i}update('装備を変更しました');return true}
-function gearBuyBait31(i,n=10){if(s.fishEnd||![1,2].includes(i)||![10,100,1000].includes(n))return false;let o=gearOffer140(false,i),cost=o.price*n;if(!gearAllowed140(o)||s.coins<cost)return false;s.coins-=cost;fishGear31().stock[i]=(fishGear31().stock[i]||0)+n;update('餌を'+n+'個購入しました');return true}
+function gearBuyBait31(i,n=10){if(s.fishEnd||![1,2].includes(i)||![10,50,100].includes(n))return false;let o=gearOffer140(false,i),cost=o.price*n;if(!gearAllowed140(o)||s.coins<cost)return false;s.coins-=cost;fishGear31().stock[i]=(fishGear31().stock[i]||0)+n;update('餌を'+n+'個購入しました');return true}
 function fishingPhase12(t=now()){let q=state12().attempt;if(!s.fishEnd)return 'idle';if(!q)return t>=s.fishEnd?'bite':'wait';if(q.strike){return t-q.strike>=8000?'expired':'strike'}if(q.castEnd34&&t<q.castEnd34)return 'cast';return t>=s.fishEnd?'bite':'wait'}
 function gauge12(t=now()){let q=state12().attempt;if(!q||!q.strike)return 0;let n=((t-q.strike)%1600+1600)%1600;return n<=800?n/8:(1600-n)/8}
 function fishValue12(){let v=state12(),sum=sum10(v.fishStock);return Math.max(0,s.fish-sum)*40+v.fishStock.reduce((n,a,i)=>n+a*marketFishPrice97(i),0)}
@@ -1500,8 +1538,7 @@ function fishFail12(){let v=state12();if(!s.fishEnd)return false;let wear=rodFin
 
 /* Size draw percentile buckets: all rods share the same support and maximum.
    Displayed rarity rates are conditional on catching a fish, not loot. */
-const rodStrength40=[0,.2,.4,.55,.65,.75,.85,.925,1];
-const sizeBase40=[30,40,24,5,1],sizeTop40=[25,35,31,7.5,1.5],sizeCuts40=[0,.30,.70,.94,.99,1];
+const rodBig141=[5,7,10,14,18,22,26,31,36],rodMax141=[.15,.25,.4,.6,.85,1,1.2,1.5,1.8],sizeCuts40=[0,.30,.70,.94,.99,1];
 const baitRates40=[
  [65,25,8,1.8,.2],
  [62,28,8,1.8,.2],
@@ -1512,7 +1549,7 @@ const baitRates40=[
  [55,30,11.5,3.2,.3]
 ];
 const perfectDelta40=[-17,5,7,4.2,.8];
-function rodRates40(rod){let b=rodStrength40[rod]??0;return sizeBase40.map((n,i)=>n+(sizeTop40[i]-n)*b)}
+function rodRates40(rod){let big=rodBig141[rod]??5,max=rodMax141[rod]??.15,near=Math.round(big*18)/100,low=Math.round((100-big)*40)/100;return [low,100-big-low,big-near-max,near,max]}
 function fishSizeDraw40(rod,u=Math.random()){let weights=rodRates40(rod),x=Math.max(0,Math.min(1-Number.EPSILON,u))*100;for(let i=0;i<weights.length;i++){if(x<weights[i]||i===weights.length-1){let f=Math.min(1-Number.EPSILON,Math.max(0,x/weights[i]));return {tier:i,percentile:sizeCuts40[i]+f*(sizeCuts40[i+1]-sizeCuts40[i])}}x-=weights[i]}return {tier:0,percentile:0}}
 function fishLength40(i,rod,u=Math.random()){let a=fishDefs12[i],d=fishSizeDraw40(rod,u);return Math.min(a[4],a[3]+Math.floor(d.percentile*(a[4]-a[3]+1)))}
 function fishRankWeights40(bait,perfect){let n=Math.max(0,Math.min(6,Number(bait)||0)),rare=14+n*1.5+(perfect?5:0),legend=1+n*.15+(perfect?.8:0);return weatherFish91(rare,legend,weatherAt91())}
@@ -2499,8 +2536,9 @@ $('sheet').onclick=function(ev){
  if(cmd==='v10bookDetail46'&&panel==='fishbook12'){let d=fishBookData46();if(Number.isInteger(i)&&d.ids.includes(i)&&d.book[i]>0){bookScroll46=$('sheet').scrollTop;fishDetail46=i;render();$('sheet').scrollTop=0}return}
  if(cmd==='v10bookBack46'&&panel==='fishbook12'){fishDetail46=-1;render();$('sheet').scrollTop=bookScroll46;return}
  if(cmd==='v10fishFilter32'&&Number.isInteger(i)&&i>=-1&&i<fishPlaces32.length){fishFilter32=i;render();return}
- if(cmd==='v10gearOpen31'&&!s.fishEnd){gearTab31=x==='bait'?'bait':'rod';return open('gear31')}
- if(cmd==='v10gearTab31'&&['rod','bait'].includes(x)){gearTab31=x;render();return}
+ if(cmd==='v10gearOpen31'&&!s.fishEnd){gearTab31=x==='bait'?(fishGear31().bait>=3?'lure':'bait'):'rod';return open('gear31')}
+ if(cmd==='v10gearTab31'&&['rod','bait','lure'].includes(x)){gearTab31=x;render();$('sheet').scrollTop=0;return}
+ if(cmd==='v10gearQty141'&&[1,2].includes(i)&&[10,50,100].includes(j)){gearQty141[i]=j;render();return}
  if(cmd==='v10rodRepair43')return rodRepair43(i);
  if(cmd==='v10lureUnlock49')return lureUnlock49(i);
  if(cmd==='v10lureFix49')return lureFix49(i);
