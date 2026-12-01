@@ -168,3 +168,16 @@
 #sheet .restPickerRow69 small{color:#b7d1bd;font-size:10px}
 #sheet .restPickerRow69 button{flex:none;font-size:11px;min-width:44px}
 @media(max-width:390px){#sheet .restSpeech69{max-width:90px;min-width:55px;font-size:9px;padding:4px 5px}}
+
+/* 1.53 guest discovery album */
+#sheet .restBookHead153{background:#173943;border:1px solid #527279;border-radius:8px;padding:10px;margin:8px 0;color:#e4e9d8}
+#sheet .restBookHead153>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#sheet .restBookHead153 strong{color:#f7ce69;font-variant-numeric:tabular-nums}
+#sheet .restBookMeter153{height:7px;background:#102b36;border-radius:4px;overflow:hidden;margin:7px 0}
+#sheet .restBookMeter153 i{display:block;height:100%;background:#f7ce69}
+#sheet .restBookHead153 small{font-size:10px;color:#b5cfd0;line-height:1.4}
+#sheet .restGuestCard60 .restGuestNo153{align-self:flex-start;font-size:9px;color:#91b0b7;line-height:1.1}
+#sheet .restGuestCard60.restUnknown153{background:#17343e;border-color:#405b66;min-height:116px;justify-content:center;color:#9db5bb}
+#sheet .restUnknown153 .restSprite60{filter:brightness(0);opacity:.85}
+#sheet .restUnknown153 b{color:#b8c9c7}
+#sheet .restUnknown153 small{color:#8eaab0;text-align:center}
