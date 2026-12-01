@@ -13,7 +13,7 @@ const restChangeBefore69=restChange60;restChange60=function(g,state,r,duration=0
 function restChooseSeat69(r,rng=Math.random){let used=new Set(r.guests.map(g=>g.seat)),free=Array.from({length:12},(_,i)=>i).filter(i=>!used.has(i));if(!free.length)return null;let shared=free.filter(i=>used.has((i+6)%12)),empty=free.filter(i=>i<6&&!used.has(i+6));return restRandom69(shared.length&&(!empty.length||rng()<.24)?shared:empty.length?empty:free,rng)}
 const restSeatPrior69=restSeat60;restSeat60=function(seat){if(seat<6)return restSeatPrior69(seat);let p=restSeatPrior69(seat-6);return [p[0]<50?35:65,p[1]+1]};
 function restStock69(a,r){return a?r.dishes.filter(d=>d.id===a[0]).length:0}
-function restFresh69(g,normal=false){return g.id>=40&&!!g.special&&!normal}
+function restFresh69(g,normal=false){return restIsVIP153(g.id)&&!!g.special&&!normal}
 restMenu60=function(r){return restRegistered67(r).filter(a=>restStock69(a,r)>0)};
 restAvailable67=function(a,r){return restStock69(a,r)};
 function restEstimateOrder69(a,r,g,normal=false,items=restItems60()){if(!a)return null;let high=g.special&&!normal;if(!restFresh69(g,normal))return r.dishes.find(d=>d.id===a[0]&&(!high||d.quality>=1))||null;let plan=restPlanOne107(a,restInventory107(items),high);if(!plan)return null;return {...plan.material,picks:plan.used.map(v=>({id:v.id,part:v.i}))}}
