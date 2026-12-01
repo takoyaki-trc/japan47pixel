@@ -144,3 +144,30 @@
 #app .marketPanel165 button.marketSell165:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff2b5,0 1px 0 #97672b}
 #app .marketPanel165 button.marketSell165:focus-visible{outline:2px solid #77502a;outline-offset:2px}
 @media(max-width:350px){#app .marketPanel165 button.marketSell165{font-size:13px}#app .marketPanel165 button.marketSell165 strong{font-size:13px}}
+
+/* 1.69 — restrained game-native polish; retain compact centered dialog. */
+#app .marketPanel165{gap:7px;padding:10px;box-shadow:0 5px 0 #9a703b,0 10px 30px #0005}
+#app .marketPanelHead165{padding-bottom:5px;border-bottom:1px solid #e0cda4}
+#app .marketPanel165 .marketParts165 button{min-height:32px}
+#app .marketPanel165 .marketParts165 button.chosen165,#app .marketPanel165 .marketPresets165 button.chosen165{border-color:#a5782f;box-shadow:inset 0 1px 0 #fff1b9,0 1px 0 #b88a38}
+#app .marketPanel165 .marketStepper165 input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;border:0;box-shadow:none;padding:0;height:30px;min-height:30px;cursor:pointer}
+#app .marketStepper165 input[type=range]::-webkit-slider-runnable-track{height:7px;border:1px solid #9f855d;border-radius:3px;background:linear-gradient(to right,#b58136 0%,#b58136 var(--market-fill169,0%),#dcc9a2 var(--market-fill169,0%),#dcc9a2 100%);box-shadow:inset 0 1px 2px #78532c40}
+#app .marketStepper165 input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:19px;margin-top:-7px;border:1px solid #9a6928;border-radius:3px;background:#f7ce69;box-shadow:inset 0 2px 0 #fff0ac,0 2px 0 #af7e35}
+#app .marketStepper165 input[type=range]::-moz-range-track{height:5px;border:1px solid #9f855d;border-radius:3px;background:#dcc9a2}
+#app .marketStepper165 input[type=range]::-moz-range-progress{height:5px;background:#b58136}
+#app .marketStepper165 input[type=range]::-moz-range-thumb{width:15px;height:17px;border:1px solid #9a6928;border-radius:3px;background:#f7ce69;box-shadow:inset 0 2px 0 #fff0ac,0 2px 0 #af7e35}
+#app .marketStepper165 input[type=range]:focus-visible{outline:2px solid #946629;outline-offset:1px;border-radius:3px}
+#app .marketStepper165 input[type=range]:disabled{opacity:.45;cursor:default}
+#app .marketStepper165 output{font-variant-numeric:tabular-nums}
+#app .marketCompare165{grid-template-columns:minmax(0,max-content) 14px minmax(0,max-content);grid-template-rows:auto auto auto;justify-content:center;align-items:baseline;column-gap:5px;row-gap:2px;padding-top:5px}
+#app .marketCompare165 .marketBaseLabel169{grid-column:1;grid-row:1;color:#80633e;font-size:10px;font-weight:600}
+#app .marketCompare165 .marketActualLabel169{grid-column:3;grid-row:1;color:#a82e24;font-size:10px;font-weight:700;white-space:normal}
+#app .marketCompare165 [data-market-base165]{grid-column:1;grid-row:2;color:#80633e;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+#app .marketCompare165 .marketArrow169{grid-column:2;grid-row:2;align-self:baseline;font-weight:700;color:#a47b44}
+#app .marketCompare165 [data-market-actual165]{grid-column:3;grid-row:2;color:#b52d20;font-size:clamp(15px,4.5vw,23px);line-height:1.15;overflow-wrap:anywhere}
+#app .marketCompare165 .marketDifference169{grid-column:1/-1;grid-row:3;text-align:right;font-size:10px;font-weight:700;line-height:1.2;color:#80633e}
+#app .marketCompare165 .marketDifference169[data-tone=gain]{color:#39743b}
+#app .marketCompare165 .marketDifference169[data-tone=loss]{color:#a82e24}
+#app .marketPanel165 button.marketSell165{gap:8px;justify-content:center;align-items:center;padding:7px 4px;font-size:clamp(13px,4.1vw,18px);line-height:1.2}
+#app .marketSellMark169{display:block;width:13px;height:7px;border-left:3px solid #624019;border-bottom:3px solid #624019;transform:rotate(-45deg);margin:0 0 3px}
+@media(max-width:350px){#app .marketPanel165{padding:7px;gap:5px}#app .marketCompare165{column-gap:3px;grid-template-columns:minmax(0,max-content) 10px minmax(0,max-content)}#app .marketCompare165 .marketBaseLabel169,#app .marketCompare165 .marketActualLabel169,#app .marketCompare165 .marketDifference169{font-size:9px}#app .marketCompare165 [data-market-base165]{font-size:11px}#app .marketCompare165 [data-market-actual165]{font-size:15px}}
