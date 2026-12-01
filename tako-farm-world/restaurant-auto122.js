@@ -13,7 +13,7 @@ function restTime109(r){return 10+restElapsed109(r)*12/300}
 function restBand109(r){let h=restTime109(r);return restBands109.find(b=>h>=b.from&&h<b.to)||restBands109.at(-1)}
 function restWeighted109(list,rng,weight){let weights=list.map(v=>Math.max(0,weight(v)||0)),total=weights.reduce((n,v)=>n+v,0),n=rng()*total;for(let i=0;i<list.length;i++){n-=weights[i];if(n<0)return list[i]}return list.at(-1)}
 function restGuestWeight109(id,r){return restBand109(r).guests.includes(id)?5:1}
-function restDishWeight109(a,def,r){return (a[2]===def.pref?4:1)*(restBand109(r).food.includes(restCategoryOf107(a))?3:1)}
+function restDishWeight109(a,def,r){return (restPrefMatch155(a,def)?4:1)*(restBand109(r).food.includes(restCategoryOf107(a))?3:1)}
 function restVIPChance109(r){let band=restBand109(r).key,m=band==='last'?2.2:band==='dinner'?1.4:.65;return Math.min(.4,(.035+r.rep*.001+restLevel67(r)*.001)*m)}
 const restStateBefore109=restState60;
 restState60=function(){let r=restStateBefore109();if(r.session67){if(!Number.isFinite(r.session67.startClock109))r.session67.startClock109=r.clock;if(!Array.isArray(r.session67.staff109))r.session67.staff109=r.staff.map(a=>({id:a.id,xp:a.xp||0,lv:restStaffLevel104(a)}));r.session67.lost109??={sold:0,wait:0};r.session67.lostBy109??={};r.session67.periods109??={}}return r};
