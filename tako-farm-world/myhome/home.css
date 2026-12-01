@@ -60,3 +60,20 @@
 #sheet .mhMaterials151 span{background:#102e38;padding:5px 2px;text-align:center;border-radius:3px;font-size:10px}
 #sheet .mhMaterials151 strong{color:#f7ce69}
 #sheet .mhMaterials151 small{font-size:9px}
+
+/* 1.52 player movement and price signs. */
+#sheet .mhTest152{font-size:11px;font-weight:750;text-align:center;color:#c8e7af;background:#294638;border:1px solid #78965d;border-radius:5px;padding:5px;margin:4px 0}
+#sheet .mhTabs150{grid-template-columns:1.4fr 1fr 1fr}
+#sheet .mhTabs150 button.mhBtn150{font-size:11px}
+#sheet button.mhTile150.ready152{filter:none;box-shadow:inset 0 0 0 1px #d5bb76}
+#sheet .mhPrice152{display:block;max-width:100%;background:#59492edb;border:1px solid #d8c18a;border-radius:3px;color:#fff1b3;font-size:clamp(8px,calc(var(--tile150)*.19),13px);font-weight:850;line-height:1.15;padding:2px 1px;white-space:nowrap;align-self:end;margin-bottom:3px;pointer-events:none}
+#sheet .mhPrice152 small{font-size:.78em}
+#sheet .mhActor152{position:absolute;z-index:10;width:calc(var(--tile150)*.73);height:calc(var(--tile150)*.94);transform:translate(-50%,-90%);pointer-events:none;transition-property:left,top;transition-timing-function:linear;transition-duration:0ms}
+#sheet .mhActor152 img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;transform:scaleX(var(--face152,1));z-index:2}
+#sheet .mhShadow152{position:absolute;bottom:0;left:15%;width:70%;height:16%;background:#403a2b55;border-radius:50%}
+#sheet .mhActor152.walking152 img{animation:mhWalk152 .24s steps(2,end) infinite}
+#sheet .mhActor152.working152 img{animation:mhWork152 .25s steps(2,end) infinite}
+#sheet .mhActor152.working152 .mhDust152{position:absolute;left:10%;bottom:0;width:80%;height:38%;z-index:3;background:#d0b489;clip-path:polygon(0 75%,0 50%,16% 50%,16% 25%,32% 25%,32% 50%,50% 50%,50% 0,66% 0,66% 25%,83% 25%,83% 50%,100% 50%,100% 75%,83% 75%,83% 100%,16% 100%,16% 75%);animation:mhDust152 .38s steps(3,end) infinite}
+@keyframes mhWalk152{0%,100%{transform:translateY(0) scaleX(var(--face152,1))}50%{transform:translateY(-3px) scaleX(var(--face152,1))}}
+@keyframes mhWork152{0%,100%{transform:translateY(0) scaleX(var(--face152,1))}50%{transform:translateY(-2px) scaleX(var(--face152,1)) rotate(8deg)}}
+@keyframes mhDust152{0%{opacity:0;transform:translateY(0) scale(.5)}45%{opacity:1}100%{opacity:0;transform:translateY(-8px) scale(1.2)}}
