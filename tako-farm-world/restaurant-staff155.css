@@ -1,0 +1,42 @@
+/* 1.55: compact recruitment, staff swap, pixel art. */
+#app #sheet[data-panel="restaurant52"]{z-index:120;isolation:isolate;contain:paint;backface-visibility:hidden}
+#sheet .restSprite60.restGuestScale155,#restModal61 .restSprite60.restGuestScale155{transform:scale(1.08);transform-origin:center bottom}
+#sheet .restPremiumArt155,#restModal61 .restPremiumArt155{display:inline-block;position:relative;background-size:400% 100%!important;background-repeat:no-repeat!important;image-rendering:pixelated}
+#sheet .restPremiumArt155 .restBeamEmitter122{position:absolute;left:49%;top:79%;width:2%;height:2%;pointer-events:none}
+#sheet .restRecruit155{padding:8px 0}
+#sheet .restHireTabs155{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#sheet .restHireTabs155 button{min-height:36px;background:#193b47;color:#d2e5dc;border:1px solid #5e7e84;border-radius:6px;font-size:12px}
+#sheet .restHireTabs155 button.on155{background:#f7ce69;border-color:#ffe5a0;color:#392b17;font-weight:800}
+#sheet .restHireMeta155{display:flex;justify-content:space-between;color:#b4d1d0;font-size:11px;margin:6px 0}
+#sheet .restHireGrid155{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#sheet button.restHireTile155{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;min-height:0;padding:8px 4px;background:#193943;border:1px solid #5c7a80;border-radius:8px;color:#e6e9d8;box-shadow:none;text-align:center;font-size:12px}
+#sheet .restHireTile155.premium155{background:#272d43;border-color:#9684bc}
+#sheet .restHireTile155 .restSprite60{width:58px;height:73px}
+#sheet .restHireTile155 b{font-size:12px;overflow-wrap:anywhere}
+#sheet .restHireTile155 small{font-size:10px;color:#b8cecb}
+#sheet .restHireRank155{position:absolute;right:6px;top:5px;font-size:18px;font-weight:900}
+#sheet .restHireTag155{font-size:10px;color:#f7d889}
+#sheet .restHireDetailLabel155{width:100%;margin-top:3px;padding:5px 1px;border-top:1px solid #527279;color:#f7d889;font-size:10px}
+#sheet .restHirePager155{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0}
+#sheet .restHirePager155 .primary{width:auto;flex:1;min-height:34px;margin:0}
+#sheet .restHireHint155{display:block;font-size:11px;color:#b5cfd0;margin-top:8px}
+#sheet .restRoleBox155{margin:8px 0;background:#122f39;border:1px solid #597980;border-radius:7px;padding:8px;display:grid;gap:5px}
+#sheet .restRoleBox155>small{font-size:10px;color:#b4cecd}
+#sheet .restRoleGrid155{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#sheet .restRoleGrid155 button{min-width:0;padding:6px 3px;display:grid;gap:3px;min-height:42px;background:#f7ce69;border:1px solid #ffe5a0;border-radius:6px;color:#392b17}
+#sheet .restRoleGrid155 button small{font-size:9px;color:inherit;overflow-wrap:anywhere}
+#sheet .restRoleGrid155 button.current155{background:#355747;color:#cce6bf;border-color:#75986a;opacity:1}
+#restModal61 .restHirePopup155{background:#14343e;color:#e9f1e6;border:1px solid #7c9290;border-radius:12px;text-align:left;gap:8px;padding:14px;width:min(100%,380px)}
+#restModal61 .restHirePopup155 .restPopClose61{background:#234a56;color:#e2eddf;z-index:2}
+#restModal61 .restHirePopHead155{display:flex;align-items:center;gap:8px;padding-right:25px;margin-top:5px}
+#restModal61 .restHirePopHead155 .restSprite60{width:64px;height:80px;flex:none}
+#restModal61 .restHirePopHead155>div:not(.restRankBadge114){flex:1;min-width:0;display:grid;gap:4px}
+#restModal61 .restHirePopHead155 small{font-size:10px}
+#restModal61 .restHirePopHead155 .restRankBadge114{position:static;display:grid;justify-items:center;color:var(--rank114);font-size:10px;flex:none}
+#restModal61 .restHirePopHead155 .restRankBadge114 strong{font-size:26px}
+#restModal61 .restHireSpeech135{background:#254751;color:#e7eedf;border-radius:6px;padding:8px;font-size:12px}
+#restModal61 .restHirePopup155 .restRadar104{max-height:175px}
+#restModal61 .restHirePopup155 .restSkillCard104{background:#1d414b;padding:8px;border-radius:6px;display:grid;gap:4px}
+#restModal61 .restHireRole155{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#restModal61 .restHirePopup155 .primary{min-height:36px;padding:7px 3px;margin:0;background:#f7ce69;color:#392b17;border-radius:6px;font-size:12px}
+#restModal61 .restHirePopup155 .primary:disabled{opacity:.4}
