@@ -136,3 +136,11 @@
 #app .marketCompare165 b,#app .marketCompare165 strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #app .marketCompare165>span{align-self:end;text-align:center}
 @media(max-width:350px){#app .marketCompare165{grid-template-columns:minmax(0,max-content) 10px minmax(0,max-content);column-gap:3px}}
+
+/* 1.68: visibly identify premium livestock, and give the primary action real priority. */
+#sheet .marketLC168{display:inline-block;vertical-align:middle;margin-left:2px;padding:1px 4px;border:1px solid #a28abb;border-radius:4px;background:#eee0fa;color:#69478b;font-size:9px;font-weight:800;line-height:1.25;white-space:nowrap}
+#app .marketPanel165 button.marketSell165{background:#f7ce69;color:#493217;border:2px solid #a87529;border-radius:8px;box-shadow:inset 0 2px 0 #fff2b5,inset 0 -3px 0 #dfac4c,0 3px 0 #97672b;font-weight:900;font-size:15px;letter-spacing:0;gap:5px;min-height:0}
+#app .marketPanel165 button.marketSell165 strong{color:#b52d20;font-size:clamp(13px,4vw,20px);font-weight:900;line-height:1.15}
+#app .marketPanel165 button.marketSell165:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff2b5,0 1px 0 #97672b}
+#app .marketPanel165 button.marketSell165:focus-visible{outline:2px solid #77502a;outline-offset:2px}
+@media(max-width:350px){#app .marketPanel165 button.marketSell165{font-size:13px}#app .marketPanel165 button.marketSell165 strong{font-size:13px}}
