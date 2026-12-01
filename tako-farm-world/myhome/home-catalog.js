@@ -1,6 +1,6 @@
 /* FARMELUNE My Home – replaceable catalogue and tile rules. */
 (function(ns){
- ns.SIZE=12;ns.START=65;
+ ns.SIZE=12;ns.START=65;ns.TEST_FREE=true;
  ns.floors=Object.freeze([
  {id:'wood',name:'木の床',price:5000,style:'wood'},
  {id:'stone',name:'石畳',price:20000,style:'stone'},
