@@ -125,3 +125,14 @@
 .marketCompare165>span{align-self:end;line-height:1.15}
 #app .marketSell165{align-self:stretch;height:auto;min-height:0;margin:0;box-sizing:border-box}
 @media(max-width:350px){.marketControls165{grid-template-columns:minmax(0,1fr) minmax(72px,.39fr);gap:4px}.marketQtyTop166{gap:3px}.marketQtyTop166>small{font-size:9px}.marketStepper165{grid-template-columns:20px minmax(20px,1fr) 20px auto;gap:2px}.marketStepper165 output{font-size:9px}.marketCompare165{grid-template-columns:minmax(0,1fr) 10px minmax(0,1.6fr);gap:2px}.marketCompare165 small{font-size:8px}.marketCompare165 strong{font-size:13px}}
+
+/* 1.67 — center the market dialog and keep the price comparison together. */
+#app .marketOverlay165{align-items:center;padding:10px 4% max(10px,env(safe-area-inset-bottom))}
+#app .marketPanel165{max-height:94%}
+#app .marketCompare165{grid-template-columns:minmax(0,max-content) 12px minmax(0,max-content);justify-content:center;align-items:end;column-gap:5px;padding-top:4px}
+#app .marketCompare165>div{min-width:0;gap:1px;text-align:left}
+#app .marketCompare165>div:last-child{text-align:left}
+#app .marketCompare165 small{white-space:normal}
+#app .marketCompare165 b,#app .marketCompare165 strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#app .marketCompare165>span{align-self:end;text-align:center}
+@media(max-width:350px){#app .marketCompare165{grid-template-columns:minmax(0,max-content) 10px minmax(0,max-content);column-gap:3px}}
