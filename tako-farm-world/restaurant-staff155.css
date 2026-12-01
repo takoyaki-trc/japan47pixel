@@ -40,3 +40,15 @@
 #restModal61 .restHireRole155{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #restModal61 .restHirePopup155 .primary{min-height:36px;padding:7px 3px;margin:0;background:#f7ce69;color:#392b17;border-radius:6px;font-size:12px}
 #restModal61 .restHirePopup155 .primary:disabled{opacity:.4}
+
+/* 1.56: keep applicant dialogue visible, preserve sprite proportions. */
+#sheet .restHireTile155 .restSprite60.staffArt103{width:55px;height:77px;aspect-ratio:5/7}
+#sheet .restHireTile155 .restPremiumArt155{width:62px;height:77.5px;aspect-ratio:4/5}
+#sheet .restHireTile155 .restHireQuote156{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;padding:5px 4px;margin:3px 0 0;border:1px solid #46636b;border-radius:5px;background:#102e39;color:#e2e7d9;font-size:10px;font-weight:500;line-height:1.35;white-space:normal;overflow-wrap:anywhere;text-align:center;flex:1}
+#sheet .restHireTile155.premium155 .restHireQuote156{background:#20273b;border-color:#635b83;color:#e3d9ed}
+#sheet .restHireTile155 .restHireDetailLabel155{margin-top:2px}
+#restModal61 .restHirePopHead155 .restSprite60.staffArt103{display:block;width:58px;height:81.2px;aspect-ratio:5/7;background-size:400% 2000%;background-repeat:no-repeat;image-rendering:pixelated}
+#restModal61 .restHirePopHead155 .restPremiumArt155{width:65px;height:81.25px;aspect-ratio:4/5}
+#restModal61 .restHirePopHead155{padding-top:8px;margin-top:8px}
+#restModal61 .restHirePopHead155 .restRankBadge114{min-width:48px}
+#restModal61 .restHirePopup155 .restRadar104{display:block;width:100%;max-width:230px;height:auto;margin:0 auto;overflow:visible}
