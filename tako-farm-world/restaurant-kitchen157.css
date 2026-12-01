@@ -32,3 +32,14 @@
 .restFoodReport159 h4 small{font-weight:400;font-size:10px;color:#9eb6b9;margin-left:4px}
 #sheet .restFoodReport159 p,#restSceneOverlay67 .restFoodReport159 p,#restModal61 .restFoodReport159 p{font-size:11px;line-height:1.5;margin:6px 0 0;color:#a9c2c6}
 @media(max-width:350px){#sheet[data-panel="restaurant52"] .restStickyTitle157 h2{font-size:17px}#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60{gap:2px}#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60 b{font-size:9px}}
+
+/* 1.60: align apparent coin sizes without increasing wallet or room height. */
+#app header .stats #coin011{transform:scale(1.18);transform-origin:center;image-rendering:pixelated}
+#sheet .fishWallet142 .fishCoin142 img{transform:scale(1.18);transform-origin:center}
+#sheet .fishLevelBadge142 .fishLevelIcon160{display:block;flex:none;width:32px;height:32px;object-fit:contain;image-rendering:pixelated}
+#sheet .compact142 .fishLevelBadge142 .fishLevelIcon160{width:24px;height:24px}
+@media(max-width:350px){#sheet .fishLevelBadge142 .fishLevelIcon160{width:24px;height:24px}}
+/* Transfer four pixels of existing gaps to the wallet/menu separator. */
+#sheet[data-panel="restaurant52"] .restStickyHead157{padding-bottom:6px;border-bottom:1px solid rgba(162,191,194,.22)}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restNav117{margin-bottom:2px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restStage60{margin-top:2px}
