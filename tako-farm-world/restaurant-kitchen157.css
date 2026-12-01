@@ -5,3 +5,30 @@
 #sheet .restWallet157 .fishWallet142{margin:0 0 3px}
 #sheet[data-panel="restaurant52"] .restTop60>span{display:none}
 .lunaCoin37{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAASFBMVEX88LQ5GGHRnPj46vurd92CUbxUKqbCe/Z3Rcizg+N8ULlBH2lxP8oAAACHUsY3F1zOmPr87aiDTcLlxvp4R7dtPKrWpfry5PyBnLGZAAAAGHRSTlP/////////////////AP/////////////6KlLNAAAB/klEQVR42n2ViZKjMAxEfWASZnc5jAT//6erlmVjqGS6Khd+6ZYwCPfvpqXTfcXdKN8o/2R7EIvnee5B5b+BxQhg0cPT9bmnam9CAQ+whEKvYFI0NtMK+ihQmEVU9QIb7qDFKmiipCDiL7BwQ9GF0kvJ4qmg5g5DjHEYps51HgpawWWJ56RcLOvRObc5+ZLTSz0rKH7TMAHM4jI4cCISslkK6P+cJ9aL4VYoYiZCoXOooJ7BOUsbYjebGzOCK4hwAWXbQs6l3U3BxHQ1ZFU63RMBpwn1qZ9Tv3aWgoG4DurCsBUwX1w2S6clWtK7VMhzB86ZKngchx17bwb2yj/rulbw6XgTdeD7Dub8DUxl6W85iS71ybmBq0RnJaVGbJ1Ty4xj8koAvTkelHBwTltR7kS7OXrthjTl7Ywko1ImgLIr2EIBmbKSrpGJKG24I1hB3WspcqdC0rh1SiNRLMl69XiA8ETW6Bo3wg+gV1AuXMned1ZQijdqBEd7QM/1CkeVx87WAdFolNYHw3ZzSZXHuv8wIzzVG5vVbg2+v12FDDEyc0pABWaO8m804vsBwAdcFTXFCGzlfgCgcyHXwyaOTp0DuQfXOdWGlHjAQFgpAs2pHfNjSAnKhl7CkeXDIPVeFqZKBfnhPw1StK5ok/cfJ26ZpoDxoe/Lt6fCr4+P/5ZgWD+j7Rf5AAAAAElFTkSuQmCC) center/contain no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;image-rendering:pixelated}#sheet .gearMiniMoon145{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAASFBMVEX88LQ5GGHRnPj46vurd92CUbxUKqbCe/Z3Rcizg+N8ULlBH2lxP8oAAACHUsY3F1zOmPr87aiDTcLlxvp4R7dtPKrWpfry5PyBnLGZAAAAGHRSTlP/////////////////AP/////////////6KlLNAAAB/klEQVR42n2ViZKjMAxEfWASZnc5jAT//6erlmVjqGS6Khd+6ZYwCPfvpqXTfcXdKN8o/2R7EIvnee5B5b+BxQhg0cPT9bmnam9CAQ+whEKvYFI0NtMK+ihQmEVU9QIb7qDFKmiipCDiL7BwQ9GF0kvJ4qmg5g5DjHEYps51HgpawWWJ56RcLOvRObc5+ZLTSz0rKH7TMAHM4jI4cCISslkK6P+cJ9aL4VYoYiZCoXOooJ7BOUsbYjebGzOCK4hwAWXbQs6l3U3BxHQ1ZFU63RMBpwn1qZ9Tv3aWgoG4DurCsBUwX1w2S6clWtK7VMhzB86ZKngchx17bwb2yj/rulbw6XgTdeD7Dub8DUxl6W85iS71ybmBq0RnJaVGbJ1Ty4xj8koAvTkelHBwTltR7kS7OXrthjTl7Ywko1ImgLIr2EIBmbKSrpGJKG24I1hB3WspcqdC0rh1SiNRLMl69XiA8ETW6Bo3wg+gV1AuXMned1ZQijdqBEd7QM/1CkeVx87WAdFolNYHw3ZzSZXHuv8wIzzVG5vVbg2+v12FDDEyc0pABWaO8m804vsBwAdcFTXFCGzlfgCgcyHXwyaOTp0DuQfXOdWGlHjAQFgpAs2pHfNjSAnKhl7CkeXDIPVeFqZKBfnhPw1StK5ok/cfJ26ZpoDxoe/Lt6fCr4+P/5ZgWD+j7Rf5AAAAAElFTkSuQmCC) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;image-rendering:pixelated}
+
+/* FARMELUNE 1.59: one title row, smaller wallet, responsive whole-room fit. */
+#sheet[data-panel="restaurant52"].restServiceFit159{height:94%;max-height:94%;padding:10px 12px 10px}
+#sheet[data-panel="restaurant52"] .restStickyHead157{padding:0 0 3px}
+#sheet[data-panel="restaurant52"] .restStickyTitle157{gap:5px;margin:0 0 4px;min-height:32px}
+#sheet[data-panel="restaurant52"] .restStickyTitle157 h2{margin:0;flex:1;min-width:0;white-space:nowrap;font-size:clamp(17px,5.3vw,25px)}
+#sheet[data-panel="restaurant52"] .restStickyTitle157 .close{min-height:30px;width:30px;height:30px;flex:none;border-radius:7px;font-size:21px}
+#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60{display:flex;align-items:center;gap:4px;flex:none;margin:0;font-size:10px;white-space:nowrap}
+#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60 b{font-size:10px}
+#sheet[data-panel="restaurant52"] .restStickyTitle157 .restBgm120{min-height:30px;height:30px;padding:3px 5px;font-size:10px}
+#sheet[data-panel="restaurant52"] .restWallet157 .fishWallet142{margin:0;gap:5px}
+#sheet[data-panel="restaurant52"] .restWallet157 .fishMoney142{padding:3px 3px;gap:4px;border-radius:6px}
+#sheet[data-panel="restaurant52"] .restWallet157 .fishMoney142 small{font-size:9px;line-height:1.15}
+#sheet[data-panel="restaurant52"] .restWallet157 .fishMoney142 strong{font-size:clamp(11px,3.4vw,17px);line-height:1.2}
+#sheet[data-panel="restaurant52"] .restWallet157 .fishCoin142,#sheet[data-panel="restaurant52"] .restWallet157 .lunaCoin37{width:25px;height:25px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restNav117{margin:4px 0;gap:3px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restNav117 button{min-height:34px;padding:3px 1px;gap:1px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restNav117 button svg{width:15px;height:15px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restManage117{margin:2px 0;padding:4px 6px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restServiceBar117{margin:3px 0}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restServiceBar117 button.restOpen117{min-height:31px;padding:4px}
+#sheet[data-panel="restaurant52"].restServiceFit159 .restStage60{width:100%;height:auto;aspect-ratio:3/4;margin:4px auto 7px;flex:none}
+#sheet .restFoodReport159,#restSceneOverlay67 .restFoodReport159,#restModal61 .restFoodReport159{margin:8px 0;padding:8px;border:1px solid #46646b;border-radius:7px;background:#193943;text-align:left;color:#bcd1d1}
+.restFoodReport159 h4{margin:0 0 4px;color:#e0cf9b;font-size:13px}
+.restFoodReport159 h4 small{font-weight:400;font-size:10px;color:#9eb6b9;margin-left:4px}
+#sheet .restFoodReport159 p,#restSceneOverlay67 .restFoodReport159 p,#restModal61 .restFoodReport159 p{font-size:11px;line-height:1.5;margin:6px 0 0;color:#a9c2c6}
+@media(max-width:350px){#sheet[data-panel="restaurant52"] .restStickyTitle157 h2{font-size:17px}#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60{gap:2px}#sheet[data-panel="restaurant52"] .restStickyTitle157 .restTop60 b{font-size:9px}}
