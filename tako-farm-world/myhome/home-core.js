@@ -1,0 +1,32 @@
+/* Pure build state; stored inside existing game save, independent of old decoration data. */
+(function(ns){
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<ns.SIZE*ns.SIZE;
+ ns.valid=valid;
+ ns.state=function(s){
+  if(!s.homeBuild150||typeof s.homeBuild150!=='object'||Array.isArray(s.homeBuild150))s.homeBuild150={version:1,land:[ns.START],floor:{},stock:{}};
+  let a=s.homeBuild150;
+  a.land=Array.from(new Set((Array.isArray(a.land)?a.land:[]).filter(valid).concat(ns.START)));
+  if(!a.floor||typeof a.floor!=='object'||Array.isArray(a.floor))a.floor={};
+  if(!a.stock||typeof a.stock!=='object'||Array.isArray(a.stock))a.stock={};
+  for(const k of Object.keys(a.floor))if(!a.land.includes(Number(k))||!ns.floors.some(f=>f.id===a.floor[k]))delete a.floor[k];
+  for(const f of ns.floors)a.stock[f.id]=Math.max(0,Math.floor(Number(a.stock[f.id])||0));
+  return a
+ };
+ ns.neighbors=i=>valid(i)?[i%ns.SIZE?i-1:-1,i%ns.SIZE<ns.SIZE-1?i+1:-1,i-ns.SIZE,i+ns.SIZE].filter(valid):[];
+ ns.canLand=(a,i)=>valid(i)&&!a.land.includes(i)&&ns.neighbors(i).some(n=>a.land.includes(n));
+ ns.quote=function(s,mode,i,id){
+  let a=ns.state(s),f=ns.floors.find(f=>f.id===id);
+  if(!valid(i))return {ok:false,msg:'マスを選択してください'};
+  if(mode==='land'){if(!ns.canLand(a,i))return {ok:false,msg:a.land.includes(i)?'購入済みの土地':'隣接する土地を選択'};let cost=ns.landPrice(a.land.length+1);return {ok:cost!==null&&s.coins>=cost,cost,msg:'土地を購入'} }
+  if(!a.land.includes(i))return {ok:false,msg:'先に土地を購入してください'};
+  if(mode==='remove')return {ok:!!a.floor[i],cost:0,msg:a.floor[i]?'床を保管する':'床はありません'};
+  if(mode==='floor'&&f){if(a.floor[i]===id)return {ok:false,msg:'同じ床を設置済み'};let cost=a.stock[id]>0?0:f.price;return {ok:s.coins>=cost,cost,msg:cost?'床を購入・設置':'保管中の床を設置'}}
+  return {ok:false,msg:'建材を選択してください'}
+ };
+ ns.apply=function(s,mode,i,id){let a=ns.state(s),q=ns.quote(s,mode,i,id);if(!q.ok)return false;
+  if(mode==='land'){s.coins-=q.cost;a.land.push(i);return true}
+  if(mode==='remove'){a.stock[a.floor[i]]++;delete a.floor[i];return true}
+  if(mode==='floor'){if(a.floor[i])a.stock[a.floor[i]]++;if(a.stock[id]>0)a.stock[id]--;else s.coins-=q.cost;a.floor[i]=id;return true}
+  return false
+ };
+})(window.FarmHome150);
