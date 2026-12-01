@@ -289,18 +289,19 @@ function restSeat60(seat){return seat<3?[20,41+seat*12]:[81,47+(seat-3)*11.5]}
 
 /* 1.37: checkout queue follows the actual room's clear floor. */
 const restCashHome137=[80,29],restCashDesk137=[73,30.5];
-const restCashSlots137=[[73,38.8],[62,38.8],[61.5,44.5],[61.5,50.5],[61.5,56.5],[61.5,62.5],[61.5,68.5],[61.5,73.7],[53,73.7],[44,73.7],[38.5,70],[38.5,64]];
+// 1.39: full-sized guests need roughly 9.5% vertical or 10% horizontal spacing.
+const restCashSlots137=[[73,39],[62,39],[62,48.5],[62,58],[62,67.5],[62,77],[50,77],[38,77],[38,67.5],[38,58],[38,48.5],[38,39]];
 function restCashLine137(r){const priority={cashwork:0,cashwait:1,walkcash:2};return r.guests.filter(g=>Object.prototype.hasOwnProperty.call(priority,g.state)).sort((a,b)=>priority[a.state]-priority[b.state]||(a.at||0)-(b.at||0)||a.uid-b.uid)}
 function restCashSlot137(g,r){let i=restCashLine137(r).indexOf(g);return restCashSlots137[Math.max(0,Math.min(restCashSlots137.length-1,i))].slice()}
 function restCashRoutePos137(route,p){let lens=route.slice(1).map((q,i)=>Math.hypot(q[0]-route[i][0],(q[1]-route[i][1])*4/3)),left=lens.reduce((a,b)=>a+b,0)*Math.max(0,Math.min(1,p));for(let i=0;i<lens.length;i++){let l=lens[i],a=route[i],b=route[i+1];if(l>0&&left<=l)return [a[0]+(b[0]-a[0])*left/l,a[1]+(b[1]-a[1])*left/l];left-=l}return route.at(-1).slice()}
-function restCashApproach137(seat,slot){let left=seat[0]<50,x=left?38.5:61.5,other=slot[0]<45?38.5:61.5;
- let gap=left?(seat[1]<48?45.5:seat[1]<60?57.4:69.5):(seat[1]<54?51.5:seat[1]<65?63.1:73.7);
+function restCashApproach137(seat,slot){let left=seat[0]<50,x=left?38:62,other=slot[0]<45?38:62;
+ let gap=left?(seat[1]<48?45.5:seat[1]<60?57.4:69.5):(seat[1]<54?51.5:seat[1]<65?63.1:74);
  let route=[seat,[seat[0],gap],[x,gap]];
- if(slot[1]>=73.7){route.push([x,73.7],slot);return route}
- if(x!==other){let cross=slot[1]>=62?73.7:38.8;route.push([x,cross],[other,cross])}
+ if(slot[1]>=77){route.push([x,77],slot);return route}
+ if(x!==other){let cross=slot[1]>=62?77:39;route.push([x,cross],[other,cross])}
  route.push([other,slot[1]],slot);return route
 }
-function restCashExitRoute137(start){let x=start[0]<45?38.5:61.5;if(start[1]<42&&start[0]>65)return [start,[61.5,38.8],[38.5,38.8],[38.5,73.7],[50,73.7],[50,91]];return [start,[x,start[1]],[x,73.7],[50,73.7],[50,91]]}
+function restCashExitRoute137(start){let x=start[0]<45?38:62;if(start[1]>=77)return [start,[50,start[1]],[50,91]];if(start[1]<42&&start[0]>65)return [start,[62,39],[38,39],[38,77],[50,77],[50,91]];return [start,[x,start[1]],[x,77],[50,77],[50,91]]}
 function restCashActor137(a,r){let g=r.guests.find(g=>g.state==='cashwork'&&g.cashStaff===a.id),p=g?restCashDesk137:restCashHome137;return '<div class="restActor60 restCashier137'+(g?' typing137':'')+'" data-rest-key="staff'+a.id+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+restSprite60(a.id,'staff',g?'cash':false)+'</div>'}
 function restPosition60(g,r){let seat=restSeat60(g.seat),p=restClamp60((r.clock-g.at)/Math.max(1,g.until-g.at),0,1);let lerp=(a,b,n)=>[a[0]+(b[0]-a[0])*n,a[1]+(b[1]-a[1])*n];let aisle=seat[0]<50?38:62;if(g.state==='arrive'){if(p<.2)return lerp([50,88],[aisle,75],p/.2);if(p<.7)return lerp([aisle,75],[aisle,seat[1]],(p-.2)/.5);return lerp([aisle,seat[1]],seat,(p-.7)/.3)}if(g.state==='walkcash')return restCashRoutePos137(restCashApproach137(seat,restCashSlot137(g,r)),p);if(g.state==='cashwait'||g.state==='cashwork')return restCashSlot137(g,r);if(g.state==='leave'){let start=g.exitFrom||seat;if(g.cashExit137)return restCashRoutePos137(restCashExitRoute137(start),p);if(p<.25)return lerp(start,[aisle,start[1]],p/.25);if(p<.8)return lerp([aisle,start[1]],[aisle,76],(p-.25)/.55);return lerp([aisle,76],[50,91],(p-.8)/.2)}return seat}
 function restChange60(g,state,r,duration=0){g.state=state;g.at=r.clock;g.until=r.clock+duration}
