@@ -171,3 +171,21 @@
 #app .marketPanel165 button.marketSell165{gap:8px;justify-content:center;align-items:center;padding:7px 4px;font-size:clamp(13px,4.1vw,18px);line-height:1.2}
 #app .marketSellMark169{display:block;width:13px;height:7px;border-left:3px solid #624019;border-bottom:3px solid #624019;transform:rotate(-45deg);margin:0 0 3px}
 @media(max-width:350px){#app .marketPanel165{padding:7px;gap:5px}#app .marketCompare165{column-gap:3px;grid-template-columns:minmax(0,max-content) 10px minmax(0,max-content)}#app .marketCompare165 .marketBaseLabel169,#app .marketCompare165 .marketActualLabel169,#app .marketCompare165 .marketDifference169{font-size:9px}#app .marketCompare165 [data-market-base165]{font-size:11px}#app .marketCompare165 [data-market-actual165]{font-size:15px}}
+
+/* 1.70: use cropped pixel-art headings only; all controls stay live HTML. */
+#sheet[data-panel="market"] .marketRanking97{padding:4px 7px 3px;border:2px solid #987044;border-radius:6px}
+#sheet[data-panel="market"] .marketRankHeading170,#sheet[data-panel="market"] .marketSaleHeading170{margin:0;text-align:center;padding:0;line-height:0}
+#sheet[data-panel="market"] .marketRankHeading170 img,#sheet[data-panel="market"] .marketSaleHeading170 img{display:block;width:100%;max-width:320px;height:auto;margin:0 auto;object-fit:contain;image-rendering:pixelated}
+#sheet[data-panel="market"] .marketSales170{display:flex;flex-direction:column;gap:6px;min-width:0}
+#sheet[data-panel="market"] .marketSaleHeading170{margin:0 0 1px}
+.marketSaleDivider170{display:flex;align-items:center;gap:5px;margin:2px 2px 0;height:8px}
+.marketSaleDivider170 span{flex:1;border-top:1px solid #a77a42;border-bottom:1px solid #f9edca;height:3px}
+.marketSaleDivider170 i{width:6px;height:6px;background:#b5894c;border:1px solid #93612e;transform:rotate(45deg)}
+.marketAnimalTabs170{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid #bc9c67;min-width:0;padding:0 2px}
+#sheet[data-panel="market"] .marketAnimalTabs170 button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;min-width:0;min-height:37px;padding:3px 1px 5px;margin:0;color:#72502c;font-size:13px;font-weight:800;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;white-space:nowrap;touch-action:manipulation}
+#sheet[data-panel="market"] .marketAnimalTabs170 button+button::before{content:"";position:absolute;left:0;top:25%;height:50%;width:1px;background:#c9ab78}
+#sheet[data-panel="market"] .marketAnimalTabs170 button.chosen170{color:#376430;border-bottom-color:#376430}
+#sheet[data-panel="market"] .marketAnimalTabs170 button img{display:block;width:23px;height:23px;flex:none;object-fit:contain;image-rendering:pixelated}
+#sheet[data-panel="market"] .marketAnimalTabs170 button:focus-visible{outline:2px solid #93612e;outline-offset:-2px}
+#sheet[data-panel="market"] .marketSales170 .marketHint96{padding:2px 2px 0}
+@media(max-width:350px){#sheet[data-panel="market"] .marketAnimalTabs170 button{font-size:12px;gap:3px}#sheet[data-panel="market"] .marketAnimalTabs170 button img{width:20px;height:20px}}
