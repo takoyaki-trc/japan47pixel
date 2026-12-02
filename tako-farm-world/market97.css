@@ -189,3 +189,6 @@
 #sheet[data-panel="market"] .marketAnimalTabs170 button:focus-visible{outline:2px solid #93612e;outline-offset:-2px}
 #sheet[data-panel="market"] .marketSales170 .marketHint96{padding:2px 2px 0}
 @media(max-width:350px){#sheet[data-panel="market"] .marketAnimalTabs170 button{font-size:12px;gap:3px}#sheet[data-panel="market"] .marketAnimalTabs170 button img{width:20px;height:20px}}
+
+/* 1.71: high-density market signs, no forced low-resolution nearest-neighbour enlargement. */
+#sheet[data-panel="market"] .marketRankHeading170 img,#sheet[data-panel="market"] .marketSaleHeading170 img{image-rendering:auto;max-width:320px;width:100%;height:auto;}
