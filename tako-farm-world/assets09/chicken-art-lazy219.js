@@ -1,0 +1,2 @@
+/* 2.19: original PNG pixels are kept in individually loaded image files. */
+(function(){const base='assets09/lazy219/',names=["white","brown","black","red","silver","blue","gold","moon","sakura","witch","crystal","royal","berry","snow","steam","rainbow","sunflower","galaxy","mint","pirate","angel","devil","custard","aurora"];const frames={},eggs={};for(const k of names){frames[k]=[base+'chicken-'+k+'.svg'];eggs[k]=base+'egg-'+k+'.svg'}window.FARMELUNE_CHICKEN21={frames,eggs};})();
