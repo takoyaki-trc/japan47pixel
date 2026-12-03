@@ -1,0 +1,62 @@
+
+/* Seasonal pixel terrain: visual-only, no farm-state changes. */
+.weatherFx91{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.world .weatherHud91{pointer-events:none;z-index:8;display:flex;align-items:center;gap:5px;max-width:calc(100% - 52px);white-space:normal;text-align:left;line-height:1.35;min-height:32px;color:#fff3d7;font-size:11px;padding:3px 5px 3px 8px}.weatherSearch92{pointer-events:auto;touch-action:manipulation;background:#2d4a3c;border:1px solid #a8a06d;border-radius:4px;color:white;width:29px;height:29px;min-width:29px;padding:0;box-shadow:none;font-size:15px}
+.weatherFx91[data-weather="cloud"]{background:#536b8320}
+.cloud91{position:absolute;top:16px;right:59px;width:69px;height:26px;background:#dce5eb;clip-path:polygon(0 48%,12% 48%,12% 28%,25% 28%,25% 8%,49% 8%,49% 0,67% 0,67% 20%,83% 20%,83% 40%,100% 40%,100% 84%,88% 84%,88% 100%,12% 100%,12% 84%,0 84%);opacity:.7;box-shadow:inset 0 -6px #aebdc9}
+.weatherFx91[data-weather="rain"]{background:#47758c10}
+.weatherFx91[data-weather="snow"]{background:#f0f8ff0a}
+.weatherFx91[data-weather="moon"]{background:#323e6e13}
+.weatherFx91 i{position:absolute;display:block;pointer-events:none}
+.weatherFx91[data-weather="rain"] i{width:2px;height:14px;background:#bcecffb3;animation:rain91 linear infinite}
+.weatherFx91[data-weather="snow"] i{width:4px;height:4px;background:#fff;box-shadow:2px 2px #cbe6ff;animation:snow91 linear infinite}
+@keyframes rain91{from{transform:translate(8px,-70vh)}to{transform:translate(-18px,65vh)}}
+@keyframes snow91{from{transform:translate(-8px,-60vh)}to{transform:translate(15px,65vh)}}
+.rainbow91{position:absolute;left:48%;top:18px;width:108px;height:54px;border:4px solid #ed9d7c;border-bottom:0;border-radius:108px 108px 0 0;box-shadow:inset 0 4px #ffe597,inset 0 8px #92d5a2,inset 0 12px #a6c4f3;opacity:.65}
+.moon91{position:absolute;right:55px;top:15px;font-size:30px;color:#fff2ba;text-shadow:0 0 8px #e0d9ff}
+.motionoff12 .weatherFx91 i{animation:none!important}
+@media(prefers-reduced-motion:reduce){.weatherFx91 i{animation:none!important}}
+
+#map[data-season88] .ground{background-size:64px 64px;opacity:.32;filter:saturate(.48) contrast(.85)}
+#map[data-season88] .road{background-size:48px 48px;border-radius:3px;border:2px solid var(--season-road88,#b7a58a);box-shadow:none;filter:saturate(.48) contrast(.88);background-blend-mode:soft-light;background-color:#c9bda5}
+#map[data-season88="winter"] .ground{opacity:.43;filter:saturate(.5) contrast(.9)}
+#map[data-season88="winter"] .road{filter:saturate(.5) contrast(.9);background-color:#c8cfd7}
+#map[data-season88] .obj img{filter:drop-shadow(0 2px 0 #3d443e99) drop-shadow(0 3px 2px #313b3b45)}
+#map[data-season88] img[data-season-deco88]{filter:saturate(.75)}
+#map[data-season88="autumn"] img[data-season-deco88]{filter:saturate(.58)}
+#map[data-season88] .obj.lock img{filter:drop-shadow(0 2px 0 #3d443e55)}
+#map[data-season88]:not([data-season88="spring"]) .fx12.petal{display:none}
+#map[data-season88] img[data-season-deco88]{object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+
+#map{height:1750px}
+#map .plot.cell14.landOwned86{background:var(--land-soil86) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;image-rendering:pixelated;outline-offset:-2px}
+#map .plot.cell14.landOwned86.ready{outline:0}
+#map .plot.cell14 .sign[hidden]{display:none!important}
+#map .plot.cell14.ready .cropFrame14{animation:harvestWiggle89 3s steps(1,end) infinite;animation-delay:var(--crop-delay89,0ms);filter:drop-shadow(0 0 1px #fff0b8);overflow:visible}
+#map .plot.cell14.ready .cropimg{animation:none}
+@keyframes harvestWiggle89{0%,8.34%,100%{transform:translateX(0);filter:drop-shadow(0 0 1px #fff0b8)}1.67%{transform:translateX(-2px);filter:drop-shadow(0 0 2px #ffe7a0)}3.34%{transform:translateX(2px);filter:drop-shadow(0 0 2px #ffe7a0)}5%{transform:translateX(-1px);filter:drop-shadow(0 0 2px #ffe7a0)}6.67%{transform:translateX(1px);filter:drop-shadow(0 0 2px #ffe7a0)}}
+.motionoff12 #map .plot.cell14.ready .cropFrame14{animation:none!important}
+@media(prefers-reduced-motion:reduce){#map .plot.cell14.ready .cropFrame14{animation:none!important}}
+#map .landLock89{position:absolute;z-index:4;pointer-events:none;display:grid;place-items:center;background:#13231e35;border-radius:2px}
+#map .landLock89[hidden]{display:none!important}
+#map .landLockIcon89{display:grid;place-items:center;width:48px;height:48px;background:#1d3025c9;border:1px solid #d2ba82;border-radius:7px;box-shadow:0 2px 0 #18301d80}
+#map .landLockIcon89 svg{display:block;width:32px;height:32px}
+#map .plot.cell14.lock{background:#79a34c99;border:1px dashed #acc479;box-shadow:none;border-radius:3px}
+#map .plot.cell14 .cropFrame14{inset:1px 1px 3px}
+#map .plot.cell14 .cropimg.trimCrop87{width:48px;height:48px;left:50%;top:auto;bottom:0;transform:translateX(-50%);object-fit:contain;object-position:center bottom;padding:0;max-width:none;image-rendering:pixelated}
+#map .plot.cell14 .cropimg.trimCrop87[data-stage87="0"]{width:28px;height:28px;bottom:5px}
+#map .plot.cell14 .cropimg.trimCrop87[data-stage87="1"]{width:36px;height:36px;bottom:3px}
+#map .plot.cell14 .sign{z-index:3}
+#map .landFence87{position:absolute;z-index:3;pointer-events:none;image-rendering:pixelated}
+#map .landFence87 svg{width:100%;height:100%;display:block;overflow:visible}
+#map .landFence87.locked87{opacity:.42}
+#map .plot.cell14 .sign{font-size:12px;padding:1px 3px}
+#map .landSign86{position:absolute;z-index:3;display:block;border:0;box-shadow:none;border-radius:0;padding:0;background:var(--land-sign86) center/100% 100% no-repeat;image-rendering:pixelated;cursor:pointer;color:#442b1a;touch-action:manipulation}
+#map .landSign86:focus-visible{outline:3px solid #ffe49a}
+#map .landSign86 .landText86{position:absolute;left:17%;right:17%;top:39%;height:36%;display:flex;flex-direction:column;justify-content:center;gap:0;align-items:center;line-height:1.05;font-size:13px;font-weight:900;white-space:nowrap;color:#40291a;text-shadow:none;pointer-events:none}
+#map .landSign86 .landText86 small{font-size:12px;font-weight:900;color:#57371d;line-height:1.1}
+#map .landSign86.locked86 .landText86{font-size:12px}
+#map .landSign86.locked86 .landText86 small{font-size:11px}
+#map .landSign86.locked86{filter:saturate(.72)}#map .landSign86.next86{filter:none}
+#map .landSign86:active{transform:translateY(1px)}
+.landInfo86{padding:12px;border:1px solid #617b65;background:#18383b;border-radius:8px;margin:8px 0;line-height:1.7}.landInfo86 strong{color:#ffde8d}.landInfo86 p{margin:5px 0}
