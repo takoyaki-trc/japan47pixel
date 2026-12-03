@@ -1,0 +1,1 @@
+window.FarmBookRecord={sum:a=>(a||[]).reduce((n,v)=>n+(Number(v)||0),0),progress:a=>[a.filter(v=>v.count>0).length,a.length]};
