@@ -1,0 +1,4 @@
+# DEV 0.09
+- User-approved tree sheet, 18 sprites in 6×3 atlas. Converted to 32×32 crisp transparent WebP cells; actual blob SHA 8217f411e0ad47fc55b6257fa189a55e0457a06a. Sprite art displayed via CSS in seed store, orchard and discovery book.
+- 12 G trees and 6 LC trees. Seedling purchases distinct from planting. Owned seedlings saved; no duplicate fee when planted. First tree retained. Old seed IDs 0–11 preserved, appended six slots; old names changed to new names and old tree art replaced. Prior gold tree now steam, prior ice tree ice crystal, prior mystery tree dead wood (same seed/stock IDs; no compensation or price rebalance). Current seed icons derived from palettes and provisional body mapping uses existing assets. New special recipes deferred.
+- No reset; old orchard timers, stock, bookings, TCG, and other data preserved. Prices, levels, yield and timings provisional. No actual shared online currency yet.
