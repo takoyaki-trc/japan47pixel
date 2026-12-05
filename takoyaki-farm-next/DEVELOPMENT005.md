@@ -1,0 +1,4 @@
+# DEV 0.05
+- Existing chicken collection produces eggs which can be cracked (single/batch) for 49 existing topping assets including sauces. Cow collection produces six dough types; optional selected dough consumes one per well and rolls a quality bonus, without blocking seed-only baking. Pig collection digs up 40 existing plate assets; permanent unlock, duplicates recorded. First wooden boat free.
+- Existing livestock timing, purchase, affection, batch collection kept. Old stock kept, new production goes to separate materials record; old restaurant/orders remain legacy and not yet linked. Special effects/fishing combinations and actual lab inventory restriction deferred. Animal sprites unchanged, mud and dough icons provisional. Plate/top rarity groups and quality probabilities temporary.
+- Save key unchanged. No changes outside takoyaki-farm-next.
