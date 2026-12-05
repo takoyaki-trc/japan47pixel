@@ -1,0 +1,435 @@
+#map .animalmap10{animation:none!important}#map .mapActor126{animation:none!important;z-index:5}#map .npcSprite52{animation:none!important}#map .playerWalk39,#map .takopiMap47{z-index:5}
+/* 1.27: all map controls are in document flow, never above facility artwork. */
+#app .mapToolbar127{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:none;padding:4px 8px;background:#102634;border-bottom:1px solid #a78342;min-width:0;touch-action:manipulation}
+#app .mapToolbar127 .weatherHud91{position:static;display:flex;align-items:center;gap:4px;min-width:0;max-width:none;flex:1 1 auto;min-height:32px;padding:0 4px 0 7px;background:#203a32;border:1px solid #8a9064;box-shadow:none;font-size:11px;line-height:1.15;white-space:normal;color:#fff3d7;pointer-events:auto}
+#app .mapToolbar127 .weatherCurrent92{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+#app .mapToolbar127 .weatherSearch92{flex:none;width:28px;height:28px;min-width:28px;font-size:14px}
+#app .mapToolbar127 .tools{position:static;display:flex;flex:none;gap:3px}
+#app .mapToolbar127 .tools button{width:32px;height:32px;min-width:32px;padding:0;border:1px solid #587684;background:#1d3a48;border-radius:6px;box-shadow:none;font-size:18px;line-height:1}
+#app .mapToolbar127 .tools button:last-child{width:39px;font-size:11px}
+#app #toast{position:static;transform:none;flex:none;max-width:none;width:100%;border:0;border-radius:0;background:#102634;padding:3px 8px;text-align:center;color:#c4d3d0;font-size:10px;line-height:1.2;min-height:18px}
+#app header{padding:5px 8px 4px}
+#app header .menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:4px}
+#app header .menu button{font-size:11px;min-height:27px;padding:3px 0;letter-spacing:0}
+#app header .menu button[data-menu=more]{grid-column:span 2}
+#app header .stats .stat{min-height:36px;padding:3px 3px}
+#app header .title{margin-bottom:4px}
+#map .mapArt125[data-map-art125="fishing"]>.sign{bottom:-7px;font-size:13px}
+@media(max-width:350px){#app .mapToolbar127{padding:4px 5px;gap:3px}#app .mapToolbar127 .tools button{width:30px;min-width:30px}#app .mapToolbar127 .tools button:last-child{width:34px}#app .mapToolbar127 .weatherHud91{font-size:10px;padding-left:4px}#app header .menu button{font-size:10px}}
+@media(max-width:275px){#app .mapToolbar127{flex-wrap:wrap}#app .mapToolbar127 .weatherHud91{flex-basis:100%}#app .mapToolbar127 .tools{margin-left:auto}}
+
+/* 1.28: label above the pet house, leaving the doorway visible. */
+#map .petHouse128>.sign{top:3px;bottom:auto;left:50%;transform:translateX(-50%);font-size:12px;padding:2px 5px;line-height:1.15;border-width:1px;box-shadow:0 1px #624229}
+#app .mapToolbar127 .tools #farmBgm128{font-size:16px;color:#a8b7b5}
+#app .mapToolbar127 .tools #farmBgm128[aria-pressed="true"]{color:#f4dfa4}
+#app .mapToolbar127 .tools #farmBgm128.musicOn128{background:#31533f;border-color:#8bad80;color:#e0f2c8}
+@media(max-width:320px){#app .mapToolbar127 .tools{gap:2px}#app .mapToolbar127 .tools button{width:27px;min-width:27px}#app .mapToolbar127 .tools button:last-child{width:34px}#app .mapToolbar127 .weatherSearch92{width:25px;min-width:25px}}
+
+/* 1.30: compact shared NPC speech, and readable fishing-condition strip. */
+#map .playerSpeech39,#map .playerSpeech39.npcSpeech52{max-width:220px;min-width:72px;padding:7px 9px;font-size:18px;line-height:1.3;border-width:2px;border-radius:7px;box-shadow:0 2px #4b3c3055}
+#map .playerSpeech39:after{width:10px;height:10px;bottom:-7px;border-width:0 2px 2px 0}
+#map .fisher130 img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;pointer-events:none}
+#sheet .fishCondition130{display:block;text-align:center;padding:4px 6px;margin:4px 0 5px;font-size:11px;line-height:1.25;border:1px solid #587784;border-radius:6px;background:#203e50;color:#d9eff7;font-weight:750;font-variant-numeric:tabular-nums}
+#sheet .fishCondition130.good{background:#274b3b;color:#d4f4b3;border-color:#73975d}
+#sheet .fishCondition130.poor{background:#303c49;color:#c3cbd2;border-color:#687483}
+#sheet .fishCondition130.rush{background:#5c4421;color:#ffea9f;border-color:#d4b465}
+#sheet .fishPlaceBody32 .fishCondition130{margin:4px 0;text-align:left}
+#sheet .fishscene12.idle .pondShadows19,#sheet .fishscene12.cast .pondShadows19,#sheet .fishscene12.wait .pondShadows19{display:block;z-index:1}
+#sheet .fishscene12 .pondShadows19 i{background:#174c63b8;pointer-events:none}
+@media(max-height:550px){#sheet .fishCondition130{font-size:10px;margin:2px 0;padding:2px 5px}}
+/* 1.32: hide shadows until the matching scene loads. Movement remains inside water rectangles. */
+#sheet .fishscene12:not(.ready33) .pondShadows19{display:none!important}
+#sheet .fishscene12.ready33 .pondShadows19 i{animation:fishWaterSwim132 4s steps(6,end) infinite alternate}
+@keyframes fishWaterSwim132{from{transform:translate(-10%,-8%)}to{transform:translate(10%,8%)}}
+.motionoff12 #sheet .fishscene12.ready33 .pondShadows19 i{animation:none!important}
+@media(prefers-reduced-motion:reduce){#sheet .fishscene12.ready33 .pondShadows19 i{animation:none!important}}
+
+/* 1.33: stable size and centered sprites; one-shot, non-blocking pixel celebrations. */
+#sheet[data-panel="fishing"] .fishscene12{isolation:isolate}
+#sheet[data-panel="fishing"] .fishscene12 .fishjump12.catchFish133{width:calc(53% * var(--catch-size,1));height:calc(60% * var(--catch-size,1));left:calc(61.5% - 26.5% * var(--catch-size,1));top:calc(54% - 30% * var(--catch-size,1));z-index:4;object-fit:contain;image-rendering:pixelated}
+#sheet[data-panel="fishing"] .fishscene12 .fishjump12.catchFish133.catchPop46{animation:catchLift133 .54s cubic-bezier(.18,.67,.28,1) both}
+@keyframes catchLift133{0%{opacity:0;transform:translateY(28%) scale(.78)}40%{opacity:1;transform:translateY(-10%) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#sheet .fishCelebration133{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;animation:fishCelebrateFade133 var(--fx-time) ease-out both}
+#sheet .fishCelebration133.rankFx133_LR{background:#06152e4a}
+#sheet .fishHalo133{position:absolute;left:61.5%;top:54%;width:51%;height:76%;transform:translate(-50%,-50%);border:2px solid var(--fx-color);border-radius:50%;opacity:.65;animation:fishHaloExpand133 var(--fx-time) ease-out both}
+#sheet .rankFx133_R .fishHalo133{width:34%;height:54%;opacity:.45}
+#sheet .rankFx133_LR .fishHalo133{border:3px solid #ffe6a0;box-shadow:0 0 0 7px #a5d9ff35,inset 0 0 20px #ffdd7760}
+#sheet .fishBits133{position:absolute;inset:0}
+#sheet .fishBits133 i{position:absolute;left:61.5%;top:54%;width:var(--size);height:var(--size);background:var(--bit);box-shadow:0 0 0 1px #ffffff66;animation:fishBitBurst133 calc(var(--fx-time) - 140ms) steps(10,end) var(--delay) both}
+#sheet .fishRareLabel133{position:absolute;left:50%;top:9%;transform:translateX(-50%);white-space:nowrap;color:var(--fx-color);background:#102a3ce0;border:1px solid var(--fx-color);padding:4px 9px;border-radius:4px;letter-spacing:.05em;text-shadow:1px 2px #10202d;font-weight:900;font-size:clamp(12px,3.9vw,22px)}
+#sheet .rankFx133_LR .fishRareLabel133{font-size:clamp(15px,5.3vw,28px);background:#302745f2;border:2px solid #ffe18a}
+#sheet .fishscene12:has(.fishCelebration133) .hint12{visibility:hidden;animation:fishHintReturn133 2s steps(1,end) both}
+@keyframes fishHintReturn133{0%,99%{visibility:hidden}100%{visibility:visible}}
+@keyframes fishCelebrateFade133{0%{opacity:0}12%,66%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes fishHaloExpand133{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}25%{opacity:.85}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+@keyframes fishBitBurst133{0%{left:61.5%;top:54%;opacity:0}15%{opacity:1}75%{opacity:1}100%{left:calc(61.5% + var(--dx));top:calc(54% + var(--dy));opacity:0}}
+@media(prefers-reduced-motion:reduce){#sheet .fishCelebration133,#sheet .fishscene12 .catchFish133.catchPop46{animation:none!important}#sheet .fishCelebration133{display:none!important}#sheet .fishscene12 .hint12{visibility:visible!important}}
+.motionoff12 #sheet .fishCelebration133{display:none!important}
+
+/* 1.34: readable crop forecasts, day/night lights and seasonal pixel effects. */
+#map .cropFlags53 i{width:43.2px;height:37.2px}
+#map .cropFlags53 .mut53{width:39.6px;height:37.2px}
+#map .cropFlags53.dual54 i{width:31.2px;height:31.2px}
+#map .cropFlags53{top:-20px}
+#map[data-dayphase="morning"] .ground,#map[data-dayphase="morning"] .road{filter:brightness(1.04) saturate(.94)}
+#map[data-dayphase="night"] .ground,#map[data-dayphase="night"] .road{filter:brightness(.62) saturate(.72) hue-rotate(9deg)}
+#map[data-dayphase="night"] .obj>img,#map[data-dayphase="night"] .decor,#map[data-dayphase="night"] .npcSprite52,#map[data-dayphase="night"] .fisher130 img,#map[data-dayphase="night"] .cropFrame14,#map[data-dayphase="night"] .landFence87{filter:brightness(.76) saturate(.78)}
+#map[data-dayphase="night"] .plot.cell14{background-color:#71513b;border-color:#4d3a31}
+#map .farmLights134{position:absolute;z-index:5;pointer-events:none}
+#map .farmLamp134{position:absolute;width:var(--pool134);height:calc(var(--pool134)*.43);transform:translate(-50%,-20%);background:#ffcf6b28;clip-path:polygon(0 35%,13% 35%,13% 15%,33% 15%,33% 0,67% 0,67% 15%,87% 15%,87% 35%,100% 35%,100% 70%,87% 70%,87% 88%,67% 88%,67% 100%,33% 100%,33% 88%,13% 88%,13% 70%,0 70%)}
+#map .farmLamp134:before{content:"";position:absolute;inset:15% 18%;background:#ffd87930;clip-path:polygon(12% 15%,88% 15%,88% 32%,100% 32%,100% 68%,88% 68%,88% 85%,12% 85%,12% 68%,0 68%,0 32%,12% 32%)}
+#map .farmLamp134 i{position:absolute;width:7px;height:8px;left:calc(50% - 3.5px);top:10%;background:#fff0ac;border:1px solid #a87841;box-shadow:0 0 0 2px #efb95b55,0 0 8px 2px #ffce6d80}
+.weatherFx91[data-weather="cloud"],.weatherFx91[data-weather="moon"]{background:transparent}
+.weatherFx91 .cloudShade134{position:absolute;left:-75%;width:72%;height:28%;background:#273a521b;clip-path:polygon(0 35%,12% 35%,12% 18%,28% 18%,28% 4%,48% 4%,48% 0,68% 0,68% 15%,85% 15%,85% 32%,100% 32%,100% 75%,85% 75%,85% 90%,67% 90%,67% 100%,30% 100%,30% 90%,12% 90%,12% 75%,0 75%);animation:cloudDrift134 42s linear infinite;animation-delay:var(--cloudDelay134,0s)}
+@keyframes cloudDrift134{from{transform:translateX(0)}to{transform:translateX(270%)}}
+.weatherFx91 .weatherArc134{position:absolute;left:5%;top:5%;width:90%;height:31%;opacity:.40;pointer-events:none;animation:rainbowBreathe134 18s ease-in-out infinite alternate}
+.weatherArc134 svg{width:100%;height:100%;display:block}
+@keyframes rainbowBreathe134{from{opacity:.22;transform:translate(-3%,-3px)}to{opacity:.48;transform:translate(3%,5px)}}
+.weatherFx91 .seasonPetal134,.weatherFx91 .seasonLeaf134,.weatherFx91 .seasonGreen134,.weatherFx91 .seasonSnow134,.weatherFx91 .moonMote134{position:absolute;display:block;pointer-events:none;animation:seasonDrift134 var(--duration134) linear infinite;animation-delay:var(--delay134);image-rendering:pixelated}
+.weatherFx91 .seasonPetal134{width:7px;height:6px;background:#ffc4d8;box-shadow:2px 2px #e58da9;clip-path:polygon(0 25%,35% 25%,35% 0,75% 0,75% 25%,100% 25%,100% 65%,70% 65%,70% 100%,25% 100%,25% 75%,0 75%)}
+.weatherFx91 .seasonLeaf134,.weatherFx91 .seasonGreen134{width:8px;height:7px;background:#d79854;clip-path:polygon(0 25%,25% 25%,25% 0,75% 0,75% 25%,100% 25%,100% 60%,75% 60%,75% 85%,50% 85%,50% 100%,25% 100%,25% 75%,0 75%);box-shadow:2px 1px #a75d36}
+.weatherFx91 .seasonLeaf134:nth-child(3n){background:#b96846}.weatherFx91 .seasonLeaf134:nth-child(3n+1){background:#e9bd64}
+.weatherFx91 .seasonGreen134{background:#8fb75e;width:6px;height:5px}
+.weatherFx91 .seasonSnow134{width:4px;height:4px;background:#fff;box-shadow:1px 1px #c6e0f0}
+.weatherFx91 .moonMote134{width:3px;height:3px;background:#c8d8ff;box-shadow:0 0 4px #d0deff88;animation:moonDrift134 var(--duration134) ease-in-out infinite alternate;animation-delay:var(--delay134)}
+@keyframes seasonDrift134{0%{opacity:0;transform:translate(0,-28px)}18%{opacity:.66}80%{opacity:.66}100%{opacity:0;transform:translate(var(--drift134),100px)}}
+@keyframes moonDrift134{0%{opacity:.16;transform:translate(0,0)}45%{opacity:.65}100%{opacity:.25;transform:translate(var(--drift134),-32px)}}
+.motionoff12 .weatherFx91 span,.motionoff12 .weatherFx91 .weatherArc134{animation:none!important;opacity:.35}
+.motionoff12 .weatherFx91 .cloudShade134{left:15%;opacity:.6}
+@media(prefers-reduced-motion:reduce){.weatherFx91 span,.weatherFx91 .weatherArc134{animation:none!important;opacity:.35}.weatherFx91 .cloudShade134{left:15%;opacity:.6}}
+
+/* 1.36: recruitment header: portrait spans both rows; dialogue beside portrait, identity and rank below. */
+#sheet .restQuoteProfile135>.restHireHead136{
+ display:grid;grid-template-columns:70px minmax(0,1fr) 61px;
+ grid-template-areas:"portrait speech speech" "portrait info rank";
+ grid-template-rows:minmax(32px,auto) minmax(62px,auto);
+ gap:4px 8px;align-items:start;min-height:98px;
+ padding:0;margin:0 0 8px;box-sizing:border-box
+}
+#sheet .restQuoteProfile135>.restHireHead136>.restSprite60{
+ grid-area:portrait;align-self:center;justify-self:center;
+ width:70px;height:98px;max-width:100%;margin:0;flex:none
+}
+#sheet .restQuoteProfile135>.restHireHead136>.restHireSpeech135{
+ grid-area:speech;position:relative;align-self:start;
+ margin:0 0 0 2px;min-width:0;box-sizing:border-box;
+ padding:4px 6px;border:1px solid #e8d5a0;border-radius:7px;
+ background:#18343c;color:#fff0c7;font-size:11px;font-weight:700;
+ line-height:1.35;overflow-wrap:anywhere;white-space:normal
+}
+#sheet .restQuoteProfile135>.restHireHead136>.restHireSpeech135:after{
+ content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;
+ background:inherit;border-left:1px solid #e8d5a0;border-bottom:1px solid #e8d5a0;
+ transform:rotate(45deg)
+}
+#sheet .restQuoteProfile135>.restHireHead136>.premium135{
+ border-color:#c9b2eb;background:#293348;color:#f1e5ff
+}
+#sheet .restQuoteProfile135>.restHireHead136>.premium135:after{border-color:#c9b2eb}
+#sheet .restQuoteProfile135>.restHireHead136>.restHireInfo136{
+ grid-area:info;align-self:end;min-width:0;overflow-wrap:anywhere;line-height:1.25;padding:0 0 2px
+}
+#sheet .restQuoteProfile135>.restHireHead136>.restHireInfo136>b{font-size:13px;display:block;line-height:1.25}
+#sheet .restQuoteProfile135>.restHireHead136>.restHireInfo136>small{font-size:10px;line-height:1.3}
+#sheet .restQuoteProfile135>.restHireHead136>.restRankBadge114{
+ grid-area:rank;position:static;align-self:end;justify-self:stretch;box-sizing:border-box;
+ width:100%;min-width:0;margin:0;padding:3px 1px;flex:none
+}
+#sheet .restQuoteProfile135>.restHireHead136>.restRankBadge114 strong{font-size:29px;line-height:1}
+#sheet .restQuoteProfile135>.restHireHead136>.restRankBadge114 small,
+#sheet .restQuoteProfile135>.restHireHead136>.restRankBadge114 span{font-size:8px;line-height:1.2}
+@media(max-width:350px){
+ #sheet .restQuoteProfile135>.restHireHead136{grid-template-columns:58px minmax(0,1fr) 50px;grid-template-rows:minmax(30px,auto) minmax(56px,auto);gap:4px 6px;min-height:90px}
+ #sheet .restQuoteProfile135>.restHireHead136>.restSprite60{width:58px;height:81.2px}
+ #sheet .restQuoteProfile135>.restHireHead136>.restHireSpeech135{font-size:10px;padding:4px 5px}
+ #sheet .restQuoteProfile135>.restHireHead136>.restRankBadge114 strong{font-size:25px}
+ #sheet .restQuoteProfile135>.restHireHead136>.restHireInfo136>b{font-size:12px}
+}
+
+/* 1.37/1.39: register typing motions; guests retain their original size throughout the visit. */
+#sheet .restActor60.restCashier137{transition:left .65s linear,top .65s linear;z-index:7}
+#sheet .restActor60.restCashier137.typing137>.restSprite60{animation:restCashTap137 .65s steps(1,end) infinite}
+@keyframes restCashTap137{0%,100%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,0)}75%{transform:translate(0,1px)}}
+#sheet .restActor60.restCashGuest137{transition:left .8s linear,top .8s linear}
+#sheet .restActor60.restCashGuest137 .restBubble60{font-size:10px}
+.motionoff12 #sheet .restActor60.restCashier137,.motionoff12 #sheet .restActor60.restCashGuest137{transition:none!important}
+.motionoff12 #sheet .restActor60.restCashier137>.restSprite60{animation:none!important}
+@media(prefers-reduced-motion:reduce){#sheet .restActor60.restCashier137,#sheet .restActor60.restCashGuest137{transition:none!important}#sheet .restActor60.restCashier137>.restSprite60{animation:none!important}}
+
+/* 1.38: restrained skill particles and live charge bars; no external notification. */
+#sheet .restSkillGauge138{display:grid;gap:3px;margin:4px 0;color:#c1d5dd;font-size:10px;line-height:1.25}
+#sheet .restSkillGauge138>div{height:5px;background:#0d242f;border:1px solid #52717c;border-radius:3px;overflow:hidden}
+#sheet .restSkillGauge138>div>i{display:block;height:100%;background:#80bed4;transition:width .3s linear}
+#sheet .restSkillGauge138.active138{color:#ffe0a0;font-weight:800}
+#sheet .restSkillGauge138.active138>div>i{background:#f3c861}
+#sheet .restSkillCard104 .restSkillGauge138{font-size:12px;margin:6px 0 2px}
+#sheet .restSkillCard104 .restSkillGauge138>div{height:7px}
+#sheet .restActor60.restSkillActor138{z-index:7}
+#sheet .restSkillVisual138{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:4;color:var(--skill-color138);display:block}
+#sheet .restSkillRing138{position:absolute;left:50%;bottom:-6%;width:116%;height:20%;transform:translateX(-50%);border:2px solid var(--skill-color138);background:color-mix(in srgb,var(--skill-color138) 18%,transparent);box-shadow:0 0 5px var(--skill-color138);border-radius:50%;opacity:.78;animation:restSkillRingPulse138 1.8s ease-in-out infinite alternate}
+#sheet .restSkillBits138{position:absolute;inset:-8% -12% 8%;pointer-events:none}
+#sheet .restSkillBits138 i{position:absolute;left:var(--bit-x);top:var(--bit-y);font-style:normal;font-size:9px;line-height:1;color:var(--skill-color138);text-shadow:0 0 3px var(--skill-color138);animation:restSkillBit138 1.6s steps(5,end) infinite;animation-delay:var(--bit-delay)}
+#sheet .restSkillCall138{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);width:max-content;max-width:112px;box-sizing:border-box;background:#102933f2;border:1px solid var(--skill-color138);border-radius:4px;padding:3px 5px;text-align:center;line-height:1.22;box-shadow:0 1px 2px #0007;color:#fff1cd;display:grid;gap:2px}
+#sheet .restSkillCall138 b{font-size:10px;line-height:1.2;color:var(--skill-color138);overflow-wrap:anywhere}
+#sheet .restSkillCall138 small{font-size:9px;line-height:1.25;color:#f1f3ec;overflow-wrap:anywhere}
+#sheet .restSkillVisual138.right138 .restSkillCall138{left:auto;right:0;transform:none}
+#sheet .restSkillVisual138.left138 .restSkillCall138{left:0;transform:none}
+#sheet .fx_ghost138 .restSkillRing138{border-style:dashed;opacity:.65}
+#sheet .fx_ghost138 .restSkillBits138 i{font-size:12px;animation-duration:2.3s}
+#sheet .fx_ufo138 .restSkillRing138{border-radius:35%;height:25%;border-style:double;border-width:3px}
+#sheet .fx_ufo138 .restSkillBits138 i{font-size:11px}
+#sheet .fx_slime138 .restSkillRing138{height:26%;border:3px dotted var(--skill-color138)}
+#sheet .fx_slime138 .restSkillBits138 i{font-size:7px;animation:restSkillBounce138 1.3s steps(5,end) infinite;animation-delay:var(--bit-delay)}
+#sheet .fx_magic138 .restSkillRing138{outline:1px dashed var(--skill-color138);outline-offset:3px;border-radius:20%;height:28%}
+#sheet .fx_magic138 .restSkillBits138 i{font-size:12px}
+#sheet .fx_octo138 .restSkillRing138{border:3px dotted var(--skill-color138);height:30%}
+#sheet .fx_octo138 .restSkillBits138 i{font-size:6px}
+#sheet .fx_time138 .restSkillRing138{height:30%;border:3px double var(--skill-color138);outline:1px dotted var(--skill-color138);outline-offset:3px}
+#sheet .fx_time138 .restSkillBits138 i{font-size:12px;animation-duration:2.8s}
+@keyframes restSkillRingPulse138{from{opacity:.55;transform:translateX(-50%) scale(.94)}to{opacity:.88;transform:translateX(-50%) scale(1.07)}}
+@keyframes restSkillBit138{0%{opacity:.12;transform:translateY(6px)}40%,70%{opacity:.9}100%{opacity:.12;transform:translateY(-9px)}}
+@keyframes restSkillBounce138{0%,100%{transform:translateY(3px);opacity:.5}50%{transform:translateY(-5px);opacity:.9}}
+.motionoff12 #sheet .restSkillVisual138 *{animation:none!important}
+@media(prefers-reduced-motion:reduce){#sheet .restSkillVisual138 *,#sheet .restSkillGauge138>div>i{animation:none!important;transition:none!important}}
+
+/* 1.41: fishing shop only, compact distinct actions, LC corner ribbon. */
+#sheet[data-panel="gear31"] .gearTabs141{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 10px}
+#sheet[data-panel="gear31"] .gearTabs141 button{min-height:37px;border:1px solid #4b6873;background:#142f3b;color:#b6d2d5;border-radius:5px;font-weight:700;font-size:12px;box-shadow:none;padding:4px}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#244b56;color:#ffe1a0;border-color:#d6b568;box-shadow:inset 0 -3px #d6b568}
+#sheet[data-panel="gear31"] .gearGrid31{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sheet[data-panel="gear31"] .gearCard31{position:relative;overflow:hidden;padding:24px 7px 8px;gap:5px;border-radius:7px;background:#183742}
+#sheet[data-panel="gear31"] .gearCard31.premium{background:#243347;border-color:#8d79ae}
+#sheet[data-panel="gear31"] .gearCard31.on{border-color:#91cfaa;box-shadow:inset 0 0 0 1px #91cfaa}
+#sheet[data-panel="gear31"] .gearCard31>img{height:70px}
+#sheet[data-panel="gear31"] .gearCard31>b{min-height:0;font-size:12px}
+#sheet[data-panel="gear31"] .gearRibbon141{position:absolute;top:11px;left:-25px;width:88px;height:17px;line-height:17px;transform:rotate(-45deg);background:#a48bce;color:#172238;font-size:10px;font-weight:900;letter-spacing:.8px;box-shadow:0 1px 2px #0005;pointer-events:none}
+#sheet[data-panel="gear31"] .gearEquipped141{position:absolute;right:4px;top:4px;border:1px solid #82bf9c;border-radius:3px;background:#244c43;color:#c8efd7;font-size:9px;font-weight:800;padding:2px 4px;line-height:1.2;pointer-events:none}
+#sheet[data-panel="gear31"] .gearPrice141{font-weight:700;color:#edddba}
+#sheet[data-panel="gear31"] .gearCard31.premium .gearPrice141{color:#dac7ff}
+#sheet[data-panel="gear31"] .gearActions141{display:grid;gap:5px;width:100%;margin-top:auto}
+#sheet[data-panel="gear31"] .gearActions141:empty{display:none}
+#sheet[data-panel="gear31"] .gearBtn141{width:100%;min-height:34px;margin:0;padding:5px 3px;font-size:11px;line-height:1.25;font-weight:750;border:1px solid #d4b76e;border-radius:5px;box-shadow:none;background:#d4b76e;color:#28313a}
+#sheet[data-panel="gear31"] .gearBtn141.equip141{background:#254a55;border-color:#648a94;color:#cde9e9}
+#sheet[data-panel="gear31"] .gearBtn141.lcBuy141{background:#9a85c2;border-color:#c1afe6;color:#182535}
+#sheet[data-panel="gear31"] .gearBtn141:disabled{background:#263942;border-color:#4d6068;color:#8fa6ad;opacity:1;box-shadow:none}
+#sheet[data-panel="gear31"] .gearBaitBuy141{display:grid;gap:5px;border-top:1px solid #41616a;padding-top:6px}
+#sheet[data-panel="gear31"] .gearBaitBuy141>span{font-size:10px;color:#b6d2d5;text-align:left}
+#sheet[data-panel="gear31"] .gearQty141{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#sheet[data-panel="gear31"] .gearQty141 button{margin:0;min-height:33px;padding:3px 0;font-size:11px;border:1px solid #4d6974;border-radius:4px;background:#102c37;color:#b6d2d5;box-shadow:none;font-weight:700}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141{background:#315665;border-color:#e2c47f;color:#ffe1a0}
+#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43{background:#203e48;border:1px solid #547681;border-radius:4px;color:#d0e3e4;box-shadow:none}
+#sheet[data-panel="gear31"] .gearNotes141{margin:12px 0;color:#b8d2d0;font-size:11px;line-height:1.5}
+#sheet[data-panel="gear31"] .gearNotes141 summary{cursor:pointer;padding:8px 4px}
+#sheet[data-panel="gear31"] .gearBtn141.back141{background:#244650;border-color:#577681;color:#c7e0df}
+@media(min-width:650px){#sheet[data-panel="gear31"] .gearGrid31{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 1.42: brighter pixel-game actions, top-screen currency marks and fishing EXP. */
+#sheet .fishWallet142{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:5px 0 8px}
+#sheet .fishMoney142{display:flex;align-items:center;gap:6px;justify-content:center;min-width:0;background:#193440;border:1px solid #48636f;border-radius:8px;padding:6px 4px;color:#ffe18a}
+#sheet .fishMoney142.luna142{background:#33314c;border-color:#75668e;color:#e1d1ff}
+#sheet .fishMoney142>div{min-width:0;text-align:center}
+#sheet .fishMoney142 small{display:block;font-size:10px;font-weight:700;color:#b6cdd2;line-height:1.3}
+#sheet .fishMoney142 small span{font-size:8px;color:#c8b9e6}
+#sheet .fishMoney142 strong{display:block;font-size:clamp(12px,3.4vw,18px);line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sheet .fishCoin142{flex:none;width:29px;height:29px}
+#sheet .fishCoin142 img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#sheet .fishMoney142 .lunaCoin37{width:29px;height:29px;font-size:21px}
+#sheet .fishLevelPanel142{display:flex;align-items:center;gap:8px;background:#193b47;border:1px solid #56717a;border-radius:8px;padding:7px;margin:0 0 8px;min-width:0}
+#sheet .fishLevelBadge142{display:flex;align-items:center;gap:4px;flex:none;color:#ffe18c}
+#sheet .fishLevelBadge142 svg{width:32px;height:32px;flex:none}
+#sheet .fishLevelBadge142 small{display:block;font-size:9px;line-height:1.3;color:#d5dfcd;font-weight:700}
+#sheet .fishLevelBadge142 strong{display:block;font-size:19px;font-weight:900;line-height:1.1;white-space:nowrap}
+#sheet .fishLevelMeter142{flex:1;min-width:0;display:grid;gap:4px}
+#sheet .fishLevelTop142{display:flex;justify-content:space-between;gap:3px;color:#dcebe1;font-size:10px;line-height:1.2;font-variant-numeric:tabular-nums}
+#sheet .fishLevelTop142 span{font-weight:850;color:#b4d4a1}
+#sheet .fishLevelTrack142{height:9px;border:1px solid #57716b;border-radius:3px;background:#102a35;overflow:hidden}
+#sheet .fishLevelTrack142 i{display:block;height:100%;background:#b4e679;box-shadow:inset 0 -2px #77b656}
+#sheet .fishLevelMeter142>small{font-size:9px;color:#c1d9d2;line-height:1.25}
+#sheet .fishLevelPanel142.compact142{padding:4px 7px;margin-bottom:3px}
+#sheet .compact142 .fishLevelBadge142 svg{width:24px;height:24px}
+#sheet .compact142 .fishLevelBadge142 strong{font-size:16px}
+#sheet .compact142 .fishLevelTrack142{height:7px}
+#sheet .fishLevelPanel142.levelUp142{border-color:#ffd66b;box-shadow:0 0 7px #e9bc5955}
+#sheet .fishLevelNotice142{background:#29483f;border:2px solid #ffdc80;border-radius:7px;text-align:center;padding:6px;margin:4px 0 8px;display:grid;gap:2px;color:#ffe39a;animation:fishLevelPop142 .32s ease-out both}
+#sheet .fishLevelNotice142>b{font-size:17px;letter-spacing:2px;color:#fff0b3}
+#sheet .fishLevelNotice142>strong{font-size:22px;line-height:1.1}
+#sheet .fishLevelNotice142>strong span{color:#b7e69e}
+#sheet .fishLevelNotice142>small{font-size:11px;color:#e3f1d2;overflow-wrap:anywhere}
+#sheet .fishLevelStars142{font-size:12px}
+@keyframes fishLevelPop142{from{opacity:.5;transform:translateY(5px) scale(.97)}to{opacity:1;transform:none}}
+#sheet[data-panel="gear31"] .gearTabs141 button{background:#d6d4c8;border-color:#e6e2d6;color:#303c40;box-shadow:inset 0 -2px #b3b3a7}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#e4d0a4;border-color:#f4e6c6;color:#493b29;box-shadow:inset 0 -3px #bda779}
+#sheet[data-panel="gear31"] .gearBtn141{background:#e4d0a4;color:#40362a;border-color:#f1e4c6;box-shadow:inset 0 -3px #bda779;min-height:36px}
+#sheet[data-panel="gear31"] .gearBtn141.equip141{background:#dedbd0;border-color:#f0ede2;color:#303b3c;box-shadow:inset 0 -3px #b9b8ac}
+#sheet[data-panel="gear31"] .gearBtn141.lcBuy141{background:#d4c9e2;border-color:#ebe2f0;color:#40364c;box-shadow:inset 0 -3px #b3a5c4}
+#sheet[data-panel="gear31"] .gearBtn141.back141{background:#dedbd0;border-color:#f0ede2;color:#303b3c;box-shadow:inset 0 -3px #b9b8ac}
+#sheet[data-panel="gear31"] .gearBtn141:disabled{background:#3b5058;border-color:#647980;color:#c1cfd2;box-shadow:none}
+#sheet[data-panel="gear31"] .gearQty141 button{background:#d6d4c8;color:#303b3c;border-color:#eae7dc;box-shadow:inset 0 -2px #b3b3a7}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141{background:#e4d0a4;color:#493b29;border-color:#f4e6c6;box-shadow:inset 0 -2px #bda779}
+#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43{background:#dedbd0;color:#303b3c;border-color:#f0ede2;box-shadow:inset 0 -2px #b9b8ac}
+#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43:disabled{background:#3b5058;color:#c1cfd2;border-color:#647980;box-shadow:none}
+#sheet[data-panel="gear31"] .gearBtn141:active:not(:disabled),#sheet[data-panel="gear31"] .gearQty141 button:active{transform:translateY(1px)}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35,#sheet[data-panel="fishing"] .fishUtility35 button,#sheet[data-panel="fishing"] .fishMap142{background:#dedbd0;color:#303b3c;border-color:#f0ede2;box-shadow:inset 0 -2px #b9b8ac}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 small,#sheet[data-panel="fishing"] .fishUtility35 small,#sheet[data-panel="fishing"] .fishUtility35 b,#sheet[data-panel="fishing"] .fishGearSplit44 .fishIcon35,#sheet[data-panel="fishing"] .fishUtility35 .fishIcon35{color:#46504e}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35:active{background:#ede9de}
+#sheet[data-panel="fishing"] .fishMap142{min-width:54px;justify-content:center;font-size:10px;padding:4px;white-space:nowrap}
+#sheet[data-panel="fishing"] .fishHeader35{padding:0;margin-bottom:3px}
+#sheet[data-panel="fishing"] .fishMain20 button:not(:disabled){background:#e4d0a4;color:#40362a;border-color:#c5ae80;border-top-color:#f4e6c6;box-shadow:0 3px #987f55,inset 0 -3px #c6ad7a}
+@media(max-width:350px){#sheet .fishMoney142{gap:3px}#sheet .fishCoin142,#sheet .fishMoney142 .lunaCoin37{width:23px;height:23px}#sheet .fishMoney142 small{font-size:9px}#sheet .fishLevelPanel142{gap:5px;padding:5px}#sheet .fishLevelBadge142 svg{width:24px;height:24px}#sheet .fishLevelBadge142 strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#sheet .fishLevelNotice142{animation:none}}
+.motionoff12 #sheet .fishLevelNotice142{animation:none}
+
+/* 1.44: beveled, clipped-corner RPG controls; subdued ivory/brass. */
+#sheet .gearGlyph144{width:15px;height:15px;flex:none;display:inline-block;vertical-align:middle;image-rendering:pixelated}
+#sheet[data-panel="gear31"] .gearTabs141{gap:4px;margin:12px 0 7px;border-bottom:2px solid #8b8270;padding-bottom:3px}
+#sheet[data-panel="gear31"] .gearTabs141 button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:4px 4px 0 0;background:#283f47;color:#ccd0c5;border:1px solid #60716e;min-height:42px;box-shadow:inset 0 2px #ffffff08}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#e0d1af;color:#443b2d;border-color:#f4e6c6;box-shadow:inset 0 -3px #b8a37c;position:relative}
+#sheet[data-panel="gear31"] .gearTabs141 button.on:after{content:"";position:absolute;bottom:-6px;left:25%;right:25%;height:3px;background:#e5c990}
+#sheet[data-panel="gear31"] .gearCurrent144{display:flex;align-items:center;gap:7px;min-height:45px;margin:8px 0 10px;padding:4px 9px;background:#1b343d;border:1px solid #71887a;border-left:3px solid #95b79c;border-radius:4px;text-align:left}
+#sheet[data-panel="gear31"] .gearCurrent144>img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}
+#sheet[data-panel="gear31"] .gearCurrentMark144{color:#a5c3a8;display:flex}
+#sheet[data-panel="gear31"] .gearCurrent144 small{display:block;color:#a9c0b5;font-size:10px}
+#sheet[data-panel="gear31"] .gearCurrent144 b{display:block;color:#f4e9cc;font-size:13px}
+#sheet[data-panel="gear31"] .gearCard31{border-radius:5px;border-color:#526b70;background:#183540;box-shadow:inset 0 0 0 2px #102a344d;padding:27px 8px 9px;gap:5px}
+#sheet[data-panel="gear31"] .gearCard31.premium{background:#243347;border-color:#8d79ae}
+#sheet[data-panel="gear31"] .gearCard31.on{border-color:#9cbda5;box-shadow:inset 0 0 0 1px #9cbda5}
+#sheet[data-panel="gear31"] .gearEquipped141{display:flex;align-items:center;gap:3px;padding:3px 5px}
+#sheet[data-panel="gear31"] .gearEquipped141 .gearGlyph144{width:10px;height:10px}
+#sheet[data-panel="gear31"] .gearGate144{display:flex;align-items:center;gap:3px;justify-content:center;color:#c3c6b7;font-size:10px}
+#sheet[data-panel="gear31"] .gearGate144 .gearGlyph144{width:11px;height:11px}
+#sheet[data-panel="gear31"] .gearBtn141,#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43,
+#sheet[data-panel="fishing"] .fishMain20 button:not(:disabled),#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35,#sheet[data-panel="fishing"] .fishUtility35 button,#sheet[data-panel="fishing"] .fishMap142{
+ --face144:#dedbd0;--rim144:#99988a;--hi144:#f4f0df;--shade144:#aaa99c;--ink144:#343b3a;
+ border:2px solid var(--rim144);border-radius:2px;background:var(--face144);color:var(--ink144);
+ clip-path:polygon(5px 0,calc(100% - 5px) 0,calc(100% - 5px) 2px,100% 2px,100% calc(100% - 5px),calc(100% - 2px) calc(100% - 5px),calc(100% - 2px) 100%,5px 100%,5px calc(100% - 2px),0 calc(100% - 2px),0 5px,2px 5px,2px 0);
+ box-shadow:inset 0 2px var(--hi144),inset 2px 0 var(--hi144),inset 0 -4px var(--shade144),inset -2px 0 var(--shade144);
+}
+#sheet[data-panel="gear31"] .gearBtn141{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 5px 9px;min-height:42px;font-size:12px;line-height:1.25}
+#sheet[data-panel="gear31"] .gearBtn141>span{min-width:0;overflow-wrap:anywhere}
+#sheet[data-panel="gear31"] .gearBtn141.buy141,#sheet[data-panel="fishing"] .fishMain20 button:not(:disabled){--face144:#e0d1af;--rim144:#a58e65;--hi144:#f4e8cb;--shade144:#baa57b;--ink144:#44382a}
+#sheet[data-panel="gear31"] .gearBtn141.lcBuy141{--face144:#d4c9e2;--rim144:#9b89af;--hi144:#ede4f5;--shade144:#b5a5c6;--ink144:#40364c}
+#sheet[data-panel="gear31"] .gearBtn141:disabled,#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43:disabled{--face144:#35484d;--rim144:#53676b;--hi144:#40565c;--shade144:#2a3c41;--ink144:#b8c5c5;opacity:1;box-shadow:inset 0 1px var(--hi144),inset 0 -2px var(--shade144)}
+#sheet[data-panel="gear31"] .gearBtn141:active:not(:disabled),#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43:active:not(:disabled),#sheet[data-panel="fishing"] .fishMain20 button:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px var(--shade144)}
+#sheet[data-panel="gear31"] .gearBaitBuy141{border-top:1px solid #51686b;padding-top:8px;gap:6px}
+#sheet[data-panel="gear31"] .gearQty141{gap:0;border:1px solid #8b9389;border-radius:3px;overflow:hidden}
+#sheet[data-panel="gear31"] .gearQty141 button{border:0;border-right:1px solid #9a9d8d;border-radius:0;background:#d0d0c4;color:#39423e;box-shadow:none;min-height:35px;position:relative;padding-bottom:6px}
+#sheet[data-panel="gear31"] .gearQty141 button:last-child{border-right:0}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141{background:#e0d1af;color:#443b2d;box-shadow:inset 0 -3px #a48e64}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);width:4px;height:4px;background:#615034}
+#sheet[data-panel="gear31"] .rodMaster43{background:#102b35;border:1px solid #38545c;padding:6px 5px}
+#sheet[data-panel="gear31"] .rodMaster43 .rodRepair43{min-height:36px;font-size:11px}
+#sheet[data-panel="fishing"] .fishMap142{padding:5px 6px 7px}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 small,#sheet[data-panel="fishing"] .fishUtility35 small,#sheet[data-panel="fishing"] .fishUtility35 b,#sheet[data-panel="fishing"] .fishGearSplit44 .fishIcon35,#sheet[data-panel="fishing"] .fishUtility35 .fishIcon35{color:#46504e}
+
+/* 1.45: spacious catalogue cards, compact status, actions only on the relevant item. */
+#sheet[data-panel="gear31"]>h2{font-size:22px;letter-spacing:.02em;color:#f4e5bf;margin-bottom:13px;padding-bottom:9px;border-bottom:1px solid #8d917b}
+#sheet[data-panel="gear31"] .fishWallet142{margin-bottom:9px}
+#sheet[data-panel="gear31"] .fishMoney142,#sheet[data-panel="gear31"] .fishLevelPanel142{border-radius:6px;background:#163641;border-color:#5e8087}
+#sheet[data-panel="gear31"] .fishMoney142.luna142{background:#253345;border-color:#77748e}
+#sheet[data-panel="gear31"] .gearTabs141{gap:6px;border:0;padding:0;margin:13px 0 16px}
+#sheet[data-panel="gear31"] .gearTabs141 button{min-height:43px;border:1px solid #64858a;border-radius:6px;background:#1a3e48;color:#c9dcda;box-shadow:inset 0 1px #ffffff12}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#e1c992;color:#413829;border:2px solid #f6e8c9;box-shadow:inset 0 -3px #bca16d,0 2px #8d7857}
+#sheet[data-panel="gear31"] .gearTabs141 button.on:after{bottom:-6px;left:calc(50% - 5px);right:auto;width:8px;height:8px;transform:rotate(45deg);border-right:1px solid #f6e8c9;border-bottom:1px solid #f6e8c9;background:#d1b77e}
+#sheet[data-panel="gear31"] .gearList145{gap:11px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet[data-panel="gear31"] .gearList145 .gearCard31{min-width:0;padding:25px 8px 9px;gap:7px;align-items:stretch;text-align:left;background:#163641;border:1px solid #65848a;border-radius:8px;box-shadow:inset 0 0 0 1px #0c293440}
+#sheet[data-panel="gear31"] .gearList145 .gearCard31.premium{background:#233747;border-color:#9384a6}
+#sheet[data-panel="gear31"] .gearList145 .gearCard31.on{border-color:#f1d49a;box-shadow:inset 0 0 0 1px #f1d49a,0 0 5px #e0c18436}
+#sheet[data-panel="gear31"] .gearList145 .gearRibbon141{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;position:absolute;top:13px;left:-24px;width:88px;height:19px;line-height:19px;transform:rotate(-45deg);transform-origin:center;z-index:3;background:#c4aedb;color:#30233e;border-top:1px solid #efe0fb;font-size:12px;font-weight:900;letter-spacing:1px;white-space:nowrap;pointer-events:none}
+#sheet[data-panel="gear31"] .gearList145 .gearEquipped141{top:5px;right:5px;color:#c9e9c7;background:#25463f;border-color:#9cbf9b;font-size:9px}
+#sheet[data-panel="gear31"] .gearList145 .gearPreview145{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:#f4ead0;text-align:center;border-radius:3px;touch-action:manipulation}
+#sheet[data-panel="gear31"] .gearArt145{width:100%;height:65px;display:flex;justify-content:center;align-items:center}
+#sheet[data-panel="gear31"] .gearArt145 img{width:100%;height:65px;max-width:96px;object-fit:contain;image-rendering:pixelated}
+#sheet[data-panel="gear31"] .gearInfo145{display:grid;gap:4px;width:100%;min-width:0}
+#sheet[data-panel="gear31"] .gearInfo145>b{font-size:12px;font-weight:800;min-height:0;line-height:1.3;color:#f3e8c9;overflow-wrap:anywhere}
+#sheet[data-panel="gear31"] .gearInfo145 .gearOdds40{background:transparent;border-top:1px solid #55747a;border-radius:0;padding:5px 0 0;margin:0;font-size:11px}
+#sheet[data-panel="gear31"] .gearInfo145 .gearOdds40 b{font-size:11px;min-height:0;color:#f2d89e}
+#sheet[data-panel="gear31"] .gearInfo145 .gearOdds40 small{font-size:10px}
+#sheet[data-panel="gear31"] .gearDetailHint145{display:flex;align-items:center;justify-content:center;gap:5px;color:#a5c4c8;font-size:10px;line-height:1.25}
+#sheet[data-panel="gear31"] .gearDetailHint145 i{width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+#sheet[data-panel="gear31"] .expanded145 .gearDetailHint145 i{transform:rotate(225deg)}
+#sheet[data-panel="gear31"] .gearStock145{color:#d3e1d8;font-size:11px}
+#sheet[data-panel="gear31"] .gearDetail145{display:grid;gap:5px;background:#102c36;border:1px solid #46666d;border-radius:4px;padding:7px;font-size:10px;color:#c5dbd7}
+#sheet[data-panel="gear31"] .gearDetail145>div:not(.rodMeter43){display:flex;justify-content:space-between;align-items:center;gap:4px}
+#sheet[data-panel="gear31"] .gearDetail145 b{min-height:0;font-size:10px}
+#sheet[data-panel="gear31"] .gearDetail145>small{text-align:right}
+#sheet[data-panel="gear31"] .gearList145 .gearActions141{gap:6px;margin:0}
+#sheet[data-panel="gear31"] .gearList145 .gearActions141:empty{display:none}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145{min-height:38px;padding:5px 4px 7px;gap:5px;font-size:11px;clip-path:none;border-radius:6px;border:1px solid #f0e6d0;box-shadow:inset 0 1px #fff9e7,inset 0 -3px #b4a992,0 1px #0c252c}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145.buy141{background:#e1c992;border-color:#f3e5c4;color:#423625;box-shadow:inset 0 1px #fff3d4,inset 0 -3px #b99e6b,0 1px #0c252c}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145.lcBuy141{background:#cbb8df;border-color:#efdefb;color:#3c2e49;box-shadow:inset 0 1px #f3e8ff,inset 0 -3px #a991c0,0 1px #0c252c}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145:disabled{background:#3b5055;border-color:#61767b;color:#c1cdd0;box-shadow:none}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145:active:not(:disabled){box-shadow:inset 0 2px #0002;transform:translateY(1px)}
+#sheet[data-panel="gear31"] .gearMiniCoin145,#sheet[data-panel="gear31"] .gearMiniMoon145{width:17px;height:17px;flex:none;display:inline-grid;place-items:center}
+#sheet[data-panel="gear31"] .gearMiniCoin145 img{width:17px;height:17px;object-fit:contain}
+#sheet[data-panel="gear31"] .gearMiniMoon145{border-radius:50%;background:#8d74ba;border:1px solid #f0defc;color:#ffedc2;font-size:14px;line-height:1}
+#sheet[data-panel="gear31"] .gearBaitTitle145{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#c4d7d5;font-size:11px}
+#sheet[data-panel="gear31"] .gearBaitTitle145 .gearCancel145{width:auto;min-height:30px;margin:0;padding:4px 7px;background:transparent;border:1px solid #58757a;box-shadow:none;color:#bfd1d0;border-radius:4px;font-size:10px}
+#sheet[data-panel="gear31"] .gearBaitBuy141{padding-top:7px}
+#sheet[data-panel="gear31"] .gearQty141 button{min-height:37px;font-size:12px}
+@media(min-width:650px){#sheet[data-panel="gear31"] .gearList145{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 1.46: keep bait cards within the same compact grid at narrow phone widths. */
+#sheet[data-panel="gear31"] .baitList145 .gearInfo145 .oddsRanks40{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 7px}
+#sheet[data-panel="gear31"] .baitList145 .gearStock145{display:block;overflow-wrap:anywhere;line-height:1.45}
+#sheet[data-panel="gear31"] .baitList145 .gearBaitTitle145{gap:2px;flex-wrap:wrap}
+#sheet[data-panel="gear31"] .baitList145 .gearBaitTitle145 .gearCancel145{margin-left:auto;min-height:25px;padding:3px 4px}
+#sheet[data-panel="gear31"] .baitList145 .gearQty141{min-width:0}
+#sheet[data-panel="gear31"] .baitList145 .gearQty141 button{min-width:0;padding:4px 0;font-size:11px}
+#sheet[data-panel="gear31"] .baitList145 .gearActions141{grid-template-columns:minmax(0,1fr)}
+
+/* 1.48: match the original warm-yellow action palette; align cards by grid row. */
+#sheet[data-panel="gear31"] .gearList145{align-items:stretch}
+#sheet[data-panel="gear31"] .gearList145 .gearCard31{align-self:stretch}
+#sheet[data-panel="gear31"] .gearList145 .gearActions141{margin-top:auto;min-width:0}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145:not(:disabled),
+#sheet[data-panel="gear31"] .gearBtn141.back141:not(:disabled){
+ background:#f7ce69;color:#392b17;border:1px solid #ffe5a0;box-shadow:inset 0 1px #fff2ba,inset 0 -3px #deb04e,0 1px #0c252c
+}
+#sheet[data-panel="gear31"] .gearList145 .gearAction145:active:not(:disabled),
+#sheet[data-panel="gear31"] .gearBtn141.back141:active:not(:disabled){background:#edbe59;box-shadow:inset 0 2px #bd8d37;transform:translateY(1px)}
+#sheet[data-panel="gear31"] .gearTabs141 button.on{background:#f7ce69;color:#392b17;border-color:#ffe5a0;box-shadow:inset 0 -3px #deb04e,0 2px #8d7857}
+#sheet[data-panel="gear31"] .gearTabs141 button.on:after{background:#e8b94e;border-color:#ffe5a0}
+#sheet[data-panel="gear31"] .gearQty141 button.chosen141{background:#f7ce69;color:#392b17;box-shadow:inset 0 -3px #deb04e}
+#sheet[data-panel="gear31"] .gearActiveSummary148{display:grid;gap:3px;padding:6px 7px;background:#102e38;border:1px solid #45605e;border-radius:5px;text-align:left;color:#c3d8d2;font-size:10px;line-height:1.35;min-width:0}
+#sheet[data-panel="gear31"] .gearActiveSummary148>div:not(.rodMeter43){display:flex;justify-content:space-between;gap:4px;align-items:center}
+#sheet[data-panel="gear31"] .gearActiveSummary148 strong{font-size:11px;color:#f6d788;white-space:nowrap}
+#sheet[data-panel="gear31"] .gearActiveSummary148 .rodMeter43{margin:1px 0 0}
+#sheet[data-panel="gear31"] .gearActiveSummary148 small{font-size:10px;text-align:center;line-height:1.35}
+#sheet[data-panel="fishing"] .fishMain20 button:not(:disabled),#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35:not(:disabled),#sheet[data-panel="fishing"] .fishUtility35 button:not(:disabled),#sheet[data-panel="fishing"] .fishMap142:not(:disabled){background:#f7ce69;color:#392b17;border-color:#ffe5a0;box-shadow:inset 0 2px #fff2ba,inset 0 -3px #deb04e}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 small,#sheet[data-panel="fishing"] .fishUtility35 small,#sheet[data-panel="fishing"] .fishUtility35 b,#sheet[data-panel="fishing"] .fishGearSplit44 .fishIcon35,#sheet[data-panel="fishing"] .fishUtility35 .fishIcon35{color:#503b20}
+
+/* 1.49: fishing mood panel and clear primary/secondary action hierarchy. */
+#sheet[data-panel="fishing"] #fishCondition130{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;margin:6px 0 7px;border:1px solid #5c7d82;border-radius:7px;background:#183b47;color:#d4e6db;min-width:0;box-sizing:border-box}
+#sheet[data-panel="fishing"] #fishCondition130.good{background:#21463c;border-color:#779b6c;color:#d7edbd}
+#sheet[data-panel="fishing"] #fishCondition130.poor{background:#263b48;border-color:#607480;color:#bfcfda}
+#sheet[data-panel="fishing"] #fishCondition130.rush{background:#4a4029;border-color:#e3c36d;color:#ffe18b}
+#sheet .fishMoodIcon149{width:32px;height:32px;flex:none;display:grid;place-items:center;background:#102c3659;border:1px solid currentColor;border-radius:6px}
+#sheet .fishMoodIcon149 svg{width:23px;height:18px}
+#sheet .fishMoodCopy149{flex:1;min-width:0;display:grid;gap:3px}
+#sheet .fishMoodCopy149 strong{font-size:13px;font-weight:850;line-height:1.3;color:inherit}
+#sheet .fishMoodCopy149 small{font-size:10px;font-weight:500;color:inherit;opacity:.88;line-height:1.35}
+#sheet .fishMoodMeter149{display:grid;gap:4px;text-align:center;justify-items:center;flex:none;min-width:44px}
+#sheet .fishMoodMeter149 small{font-size:8px;white-space:nowrap;color:inherit;font-weight:600}
+#sheet .fishMoodPips149{display:flex;gap:2px}
+#sheet .fishMoodPips149 i{width:5px;height:11px;border-radius:1px;background:#102c36;border:1px solid #7a9a9666;box-sizing:border-box}
+#sheet .fishMoodPips149 i.lit149{background:currentColor;border-color:currentColor}
+#sheet .fishRushTime149{font-size:15px;font-variant-numeric:tabular-nums;line-height:1}
+#sheet[data-panel="fishing"] .fishGearSplit44{margin:8px 0 10px;gap:7px}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35:not(:disabled){clip-path:none;min-height:54px;background:#193b47;border:1px solid #5a7b82;border-radius:7px;box-shadow:inset 0 1px #75959a22;color:#f4e8cb;gap:5px;padding:5px 6px}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 img{width:34px;height:38px;object-fit:contain;flex:none;image-rendering:pixelated}
+#sheet .fishGearLabel149{display:block;font-size:9px;color:#9dbfc0;font-weight:600;line-height:1.15;margin-bottom:2px}
+#sheet[data-panel="fishing"] .fishGearSplit44 .gearText44 b{display:block;font-size:12px;font-weight:800;color:#f4e8cb;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 small{font-size:10px;color:#b1cece;line-height:1.25}
+#sheet[data-panel="fishing"] .fishGearSplit44 .fishIcon35{color:#b1cece}
+#sheet[data-panel="fishing"] .fishMain20{margin:0 0 10px}
+#sheet[data-panel="fishing"] .fishMain20 button:not(:disabled){clip-path:none;min-height:48px;border-radius:9px;border:1px solid #ffe6a1;background:#f7ce69;color:#392b17;box-shadow:inset 0 1px #fff3bf,inset 0 -3px #d9a94c,0 2px #78572b;font-size:16px;letter-spacing:.03em}
+#sheet[data-panel="fishing"] .fishMain20 button[data-a="v10fstart"]:not(:disabled):before{content:"";display:block;width:19px;height:19px;flex:none;background:currentColor;clip-path:polygon(84% 0,100% 0,100% 23%,87% 23%,87% 35%,72% 35%,72% 48%,56% 48%,56% 63%,40% 63%,40% 78%,25% 78%,25% 100%,0 100%,0 78%,12% 78%,12% 63%,28% 63%,28% 48%,44% 48%,44% 35%,60% 35%,60% 23%,76% 23%,76% 12%,84% 12%)}
+#sheet[data-panel="fishing"] .fishUtility35{gap:7px;padding-top:7px;border-color:#365a64}
+#sheet[data-panel="fishing"] .fishUtility35 button:not(:disabled),#sheet[data-panel="fishing"] .fishMap142:not(:disabled){clip-path:none;background:#193b47;border:1px solid #5a7b82;color:#d9e7de;border-radius:6px;box-shadow:none}
+#sheet[data-panel="fishing"] .fishUtility35 button{min-height:39px;padding:5px 8px;gap:7px}
+#sheet[data-panel="fishing"] .fishUtility35 b{font-size:12px;color:#e0ebdf}
+#sheet[data-panel="fishing"] .fishUtility35 small{font-size:10px;color:#b1cece}
+#sheet[data-panel="fishing"] .fishUtility35 .fishIcon35,#sheet[data-panel="fishing"] .fishMap142 .fishIcon35{color:#c6d9c9}
+#sheet[data-panel="fishing"] .fishMap142:not(:disabled){padding:5px;min-height:33px}
+#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35:active:not(:disabled),#sheet[data-panel="fishing"] .fishUtility35 button:active:not(:disabled),#sheet[data-panel="fishing"] .fishMap142:active:not(:disabled){background:#2c515b}
+#sheet[data-panel="fishing"] .fishMain20 button:active:not(:disabled){background:#edbe59;box-shadow:inset 0 2px #bd8d37;transform:translateY(1px)}
+@media(max-width:350px){#sheet[data-panel="fishing"] #fishCondition130{gap:5px;padding:6px 5px}#sheet .fishMoodIcon149{width:25px;height:25px}#sheet .fishMoodIcon149 svg{width:18px}#sheet .fishMoodCopy149 strong{font-size:11px}#sheet .fishMoodCopy149 small{font-size:9px}#sheet[data-panel="fishing"] .fishGearSplit44 button.gearPart35 img{width:27px;height:33px}#sheet[data-panel="fishing"] .fishGearSplit44 .gearText44 b{font-size:11px}}

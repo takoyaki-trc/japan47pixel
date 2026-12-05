@@ -1,0 +1,2 @@
+/* Isolate all method-based browser storage access in this document, including shared legacy modules. */
+(()=>{const p='takoyaki_next003:',proto=Storage.prototype,g=proto.getItem,s=proto.setItem,r=proto.removeItem,k=proto.key;const wrap=x=>String(x).startsWith(p)?String(x):p+String(x);proto.getItem=function(x){return g.call(this,wrap(x))};proto.setItem=function(x,v){return s.call(this,wrap(x),v)};proto.removeItem=function(x){return r.call(this,wrap(x))};proto.clear=function(){for(let i=this.length-1;i>=0;i--){const x=k.call(this,i);if(x&&x.startsWith(p))r.call(this,x)}}})();

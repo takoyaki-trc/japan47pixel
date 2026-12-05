@@ -1,0 +1,9 @@
+
+#sheet .barnCowArt180.theme4:before,#sheet .barnDecorPreview175.cowDecor200.theme4{background-image:url("/tako-farm-world/assets09/cow-showa-200.webp?v=200")!important}
+#sheet .barnCowArt180.theme5:before,#sheet .barnDecorPreview175.cowDecor200.theme5{background-image:url("/tako-farm-world/assets09/cow-heisei-213.webp?v=213")!important}
+#sheet .barnCowArt180.theme6:before,#sheet .barnDecorPreview175.cowDecor200.theme6{background-image:url("/tako-farm-world/assets09/cow-reiwa-200.webp?v=200")!important}
+#sheet .barnCowArt180.theme7:before,#sheet .barnDecorPreview175.cowDecor200.theme7{background-image:url("/tako-farm-world/assets09/cow-taisho-201.webp?v=201")!important}
+#sheet .barnCowArt180.theme4:before,#sheet .barnCowArt180.theme5:before,#sheet .barnCowArt180.theme6:before,#sheet .barnCowArt180.theme7:before{filter:none}
+#sheet .barnDecorPreview175.cowDecor200.theme0{background-image:url("/tako-farm-world/assets09/cow-barn-181.svg?v=181")!important}
+#sheet .barnDecorPreview175.cowDecor200:is(.theme0,.theme4,.theme5,.theme6,.theme7){height:auto;aspect-ratio:4/5;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border:1px solid #806d51;image-rendering:pixelated}
+#sheet .barnDecor175>div{align-self:start}

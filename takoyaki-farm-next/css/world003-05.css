@@ -1,0 +1,14 @@
+
+/* Visible pixel-style hops: only the sprite moves; button, shadow and speech anchor remain fixed. */
+#map .barnGuide194 .npcSprite52{
+ animation:barnGuideHop198 var(--guidePace194,.9s) steps(1,end) infinite!important;
+ background-image:var(--idle52);
+ transform:translateY(0);
+}
+@keyframes barnGuideHop198{
+ 0%,12%,76%,100%{transform:translateY(0)}
+ 24%,60%{transform:translateY(calc(var(--guideHop198,-7px) * .45))}
+ 36%,48%{transform:translateY(var(--guideHop198,-7px))}
+}
+.motionoff12 #map .barnGuide194 .npcSprite52{animation:none!important;transform:none}
+@media(prefers-reduced-motion:reduce){#map .barnGuide194 .npcSprite52{animation:none!important;transform:none}}

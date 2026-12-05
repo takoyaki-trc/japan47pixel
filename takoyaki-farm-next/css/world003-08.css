@@ -1,0 +1,9 @@
+
+#map .farmChest204{position:absolute;z-index:9;display:block;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation}
+#map .farmChest204[hidden]{display:none!important}
+#map .farmChest204 svg{width:100%;height:100%;display:block;image-rendering:pixelated;pointer-events:none;overflow:visible}
+#map .farmChest204:focus-visible{outline:3px solid #fff0a2;outline-offset:2px}
+#map .farmChest204 .chestGlint204{animation:chestTwinkle204 1.7s steps(1,end) infinite}
+@keyframes chestTwinkle204{0%,100%{opacity:1}50%{opacity:0}}
+.motionoff12 #map .farmChest204 .chestGlint204{animation:none}
+@media(prefers-reduced-motion:reduce){#map .farmChest204 .chestGlint204{animation:none}}

@@ -1,0 +1,6 @@
+
+#app header .testFunds202{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px;margin-top:5px}
+#app header .testFunds202>span{font-size:9px;letter-spacing:.6px;color:#b3c4c8}
+#app header .testFunds202>button{min-width:0;min-height:29px;border:1px dashed #be9d54;border-radius:6px;background:#3c3628;color:#ffe29b;font-size:clamp(10px,3vw,12px);font-weight:800;padding:3px 2px;white-space:nowrap;box-shadow:none;font-variant-numeric:tabular-nums}
+#app header .testFunds202>button:last-child{color:#e4d6ff;border-color:#9a8ac6;background:#38304d}
+#app header .testFunds202>button:active{transform:translateY(1px);filter:brightness(1.2)}

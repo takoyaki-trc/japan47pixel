@@ -1,0 +1,4 @@
+
+#sheet .barnSpecies178_2 .barnAnimal175:not(.settle177){transition:left 1.6s linear,top 1.6s linear}
+#sheet .barnSpecies178_2 .barnAnimal175[data-act178="walk"] img{animation-duration:.40s}
+@media(prefers-reduced-motion:reduce){#sheet .barnSpecies178_2 .barnAnimal175{transition:none!important}}
