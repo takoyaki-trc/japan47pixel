@@ -1,0 +1,2 @@
+## DEV 0.10 — tree sprite quality
+Replace 32px atlas display with all 18 original individual 128×128 transparent PNGs from the approved trees010-update.zip. SHA verified against original files. No spatial resampling or additional compression. Shop 80px, orchard up to 64px, book up to 80px. Existing art IDs, economy, JS and saves unchanged. Previous atlas retained for rollback. This fork only; original FARMELUNE unchanged.

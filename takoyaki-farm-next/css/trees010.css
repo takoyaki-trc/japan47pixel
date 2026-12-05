@@ -1,0 +1,22 @@
+/* DEV 0.10: exact 128x128 RGBA PNG source images, no low-resolution atlas scaling. */
+.tkTree009{background-image:none;background-size:contain;background-position:center;background-repeat:no-repeat;image-rendering:pixelated;width:80px;height:80px;flex:none;aspect-ratio:1}
+.tkPlot004 .tkTree009{width:min(100%,64px);height:auto;aspect-ratio:1;max-height:none}
+.tk009BookTile .tkTree009{width:80px;max-width:100%;height:auto;aspect-ratio:1}
+.tkTree009[style="--tx:0%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-00.png")}
+.tkTree009[style="--tx:20%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-01.png")}
+.tkTree009[style="--tx:40%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-02.png")}
+.tkTree009[style="--tx:60%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-03.png")}
+.tkTree009[style="--tx:80%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-04.png")}
+.tkTree009[style="--tx:100%;--ty:0%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-05.png")}
+.tkTree009[style="--tx:0%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-06.png")}
+.tkTree009[style="--tx:20%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-07.png")}
+.tkTree009[style="--tx:40%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-08.png")}
+.tkTree009[style="--tx:60%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-09.png")}
+.tkTree009[style="--tx:80%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-10.png")}
+.tkTree009[style="--tx:100%;--ty:50%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-11.png")}
+.tkTree009[style="--tx:0%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-12.png")}
+.tkTree009[style="--tx:20%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-13.png")}
+.tkTree009[style="--tx:40%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-14.png")}
+.tkTree009[style="--tx:60%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-15.png")}
+.tkTree009[style="--tx:80%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-16.png")}
+.tkTree009[style="--tx:100%;--ty:100%"]{background-image:url("/takoyaki-farm-next/assets/trees010/tree-17.png")}
