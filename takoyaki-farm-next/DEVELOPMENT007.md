@@ -1,0 +1,4 @@
+# DEV 0.07
+- Reuse the current Takomin test18 pack-opening-v180.js from takoyaki-trc/takoyaki-media commit 7f5bf146970da7b3ecdb58d341b3267f41ac6b32. Only change its result return button text. Uses source 83 card records and original drawTakoyakiPack function unchanged. Second series, 3 cards/pack, 5% UR/LR/SA. Card image links are official source URLs; no external execution, engine copied locally.
+- Price provisional: 8000 G. No real payment or physical card redemption. First series placeholder until pack art and rules selected. Collection per card, duplicates, rarity and owned filters, image detail.
+- Purchase is atomically saved with pending receipt before opening; close/reopen or reload resumes without additional payment; rollback in case of storage failure. Original Takomin and FARMELUNE save data remain untouched. No shared holdings. Original farm and all DEV 0.06 systems unchanged.
