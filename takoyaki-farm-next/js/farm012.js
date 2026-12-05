@@ -34,6 +34,7 @@ function harvestTree(i,t=now(),rng=Math.random){let p=s.plots[i];if(!p||dead(p)|
 harvest=function(i,t=now()){return harvestTree(i,t)};
 function fillReserve(i){landRefill85(i);if(!s.plots[i]&&state().reserve.length)s.plots[i]=state().reserve.shift()}
 function clearDead(i){if(!dead(s.plots[i]))return false;s.plots[i]=null;fillReserve(i);return true}
+const originalLandBuy=landBuy85;landBuy85=function(i){let ok=originalLandBuy(i);if(ok)for(let k of Object.keys(s.plots))if(!s.plots[k]&&state().reserve.length)fillReserve(k);return ok};
 const normalPrice=d=>Math.max(1,crops[d.id][1]),seedPrice=d=>d.lc&&!state().premium[d.id]?d.price:normalPrice(d);
 function buySeed(id,n){let d=byId[id];if(!d||level()<d.lv||![1,10].includes(n))return false;let premium=d.lc&&!state().premium[id];if(premium){if(n!==1||testLC49()<d.price)return false;s.testLC49=testLC49()-d.price;state().premium[id]=true;}else{let total=seedPrice(d)*n;if(s.coins<total)return false;s.coins-=total} s.seeds[id]=(s.seeds[id]||0)+n;state().discovered[id]=true;return true}
 function supply(kind){let m=material(),e=extra();if(kind==='milk'&&m.dough.every(v=>!v)&&s.coins>=15){s.coins-=15;m.dough[0]++;m.doughChoice=0;return true}if(kind==='octopus'&&!Object.values(e.ingredients).some(v=>v>0)&&s.coins>=10){s.coins-=10;e.ingredients.octopus=(e.ingredients.octopus||0)+1;e.ingredientBook.octopus=(e.ingredientBook.octopus||0)+1;e.choice='octopus';return true}return false}
