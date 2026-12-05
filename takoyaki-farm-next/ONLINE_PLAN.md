@@ -1,0 +1,7 @@
+# Online phase (approved direction)
+1. Complete standalone facilities; integrate recipe inventory and economic transactions; balance locally.
+2. Introduce authenticated player identity and migration strategy. Existing local balances are not trusted online balances; never import unrestricted local G as spendable shared-store currency.
+3. Authoritative backend owns online wallets, finite pack batches and card inventory. Purchase transaction authenticates player, checks server wallet and purchase limit, locks or atomically updates stock, assigns pre-generated sealed receipt, debits wallet, credits cards. Idempotency key unique per user/request; retry returns same receipt. Receipt can resume opening with same results. No unpublished card contents exposed before purchase. Shared inventory reads only expose aggregates.
+4. Admin roles enforced on server; stock replenishment, scheduled release, price, per-user cap, audit log. User access only to own card/receipt rows.
+5. Tournament entries/ranking computed and verified server-side; rewards idempotent. Server-side validation of any farm earnings that can buy shared stock, including time, material inputs, transactions and replay. Do not rely on browser clocks or client assertions.
+6. Test concurrent last-stock purchases, duplicate requests, reload/reconnect, unauthorized admin writes, quota/failure recovery. No backend chosen or deployed yet; select database and configure with owner before public rollout.
