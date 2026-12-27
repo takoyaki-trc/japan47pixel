@@ -4,14 +4,14 @@
 *{box-sizing:border-box}body{margin:0;color:#304d49;background:radial-gradient(#efdcbc 1px,transparent 1px) 0 0/19px 19px,#fff7e7;font:bold 15px/1.5 system-ui}main{max-width:540px;margin:auto;padding:14px}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:7px}h1,h2,p{margin:4px 0}h1{font-size:22px}small{color:#986341}button,a{font:inherit;color:inherit;border:2px solid #f4dfbb;border-radius:15px;background:#fffef6;padding:10px 12px;box-shadow:0 3px #d8bd95;cursor:pointer;text-decoration:none;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}nav>*{flex:1;padding:10px 2px}.green,#task{background:#267964;border-color:#398970;color:white}#task{width:100%;margin:12px 0;text-align:left;padding:9px 14px}#task span{color:#ffdf83;font-size:12px;display:block}.bar{font-size:14px;margin:9px 0}#view{border:4px solid white;border-radius:24px;overflow:auto;background:#263a5a;box-shadow:0 4px #dbc5ad;max-height:min(510px,94vw)}canvas{display:block;image-rendering:pixelated}#msg{text-align:center;min-height:28px;margin-top:10px;font-size:14px}footer{font-size:12px;text-align:center;margin-top:16px;color:#846859}dialog{color:inherit;background:#fff8e6;width:min(94%,430px);border:4px solid white;border-radius:24px;padding:16px}dialog::backdrop{background:#162e40a8}dialog button,dialog a{display:block;width:100%;margin:10px 0;text-align:center}dialog p{font-size:14px}#trial{background:#a43d30;color:white;padding:8px;width:100%}progress{width:100%;accent-color:#e78c3c;height:10px}
 body{background:#091d28;color:#f7edce}main{background:#102f39;padding:10px;min-height:100dvh}small,footer{color:#b1cfc5}button,dialog{background:#193b46;border:1px solid #618281;box-shadow:0 2px #081e26;border-radius:7px;color:#ffedbf}#task,.green{background:#bde2c9;color:#183e36;border:1px solid #e4f4c9}#task{margin:9px 0;background:#204751;color:white;border-color:#988758}#view{border:2px solid #bc945c;border-radius:9px;box-shadow:0 3px #061920;max-height:min(520px,98vw)}.bar{padding:7px;background:#0c2631;border:1px solid #335562;color:#ffdc88;border-radius:6px}#msg{color:#cfdfd9}h1{font-size:20px}dialog{border:2px solid #b8995e}
 #panel{max-height:92dvh;overflow:auto}#body h2{font-size:20px;color:#ffdc86}.face{display:block;text-align:center;background:#12343e;border-block:2px solid #ad864b;margin:8px 0}.portrait{width:96px;margin:auto}.jobs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.jobs button{margin:0;font-size:13px;padding:12px 2px;background:#21564f}.selection{text-align:center}.arrival{animation:slide .38s ease-out}.arrival canvas{animation:bounce .65s ease-out}.arrival h2{background:#893d38;padding:7px 0;border-block:2px solid #ecb758}.economy{margin-top:10px}.economy button{font-size:14px}#wallet,#float{color:#ffd37d}@keyframes slide{from{opacity:0;transform:translateX(85%)}to{opacity:1;transform:none}}@keyframes bounce{50%{transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){.arrival,.arrival canvas{animation:none}}
-</style>
+[hidden]{display:none!important}#sky{font-size:12px;padding:4px 8px;margin-top:4px}#tools button{font-size:13px}#tools{gap:3px}</style>
 <main><button hidden id="trial">拡張体験中 ・ 保存せず元の惑星に戻る</button>
-<header><div><small>たこ焼き菜々　✦　ゲスト版</small><h1>わたしの惑星</h1></div><button id="info"></button></header>
+<header><div><small>たこ焼き菜々　✦　ゲスト版</small><h1>わたしの惑星</h1><button id="sky"></button></div><button id="info"></button></header>
 <button id="task"></button><div id="view"><canvas id="map" aria-label="惑星の区画。施設や空き地をタップ"></canvas></div>
-<p role="status" id="msg"></p><div class="bar" id="stats"></div><nav><button class="green" id="build">建てる</button><button id="move">移動する</button><button id="expand">土地拡張</button></nav>
+<p role="status" id="msg"></p><div class="bar" id="stats"></div><nav id="tools" hidden><button data-kind="path">土の道</button><button data-kind="stone">石畳</button><button data-kind="erase">撤去</button><button data-kind="scroll">スクロール</button><button data-kind="">完了</button></nav><nav id="normal"><button id="road">道路</button><button class="green" id="build">建てる</button><button id="move">移動する</button><button id="expand">土地拡張</button></nav>
 <nav class="economy"><button id="wallet"></button><button id="market">市場</button><button id="board">掲示板</button><button id="fish">釣り</button></nav><footer>このブラウザに自動保存 ・ 同じブラウザのたこ焼き屋と連動</footer></main>
 <dialog id="panel"><div id="body"></div><button onclick="closePanel()">閉じる</button></dialog>
-<script>
+<script src="../tako-farm-world/season-art-warm88.js?v=088"></script><script src="../tako-farm-world/season-art-cold88.js?v=088"></script><script>
 const $=x=>document.getElementById(x),canvas=$('map'),ctx=canvas.getContext('2d'),key='nana_planet_01'
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const types=[
@@ -158,6 +158,7 @@ function pop(title,desc,...options){
 }
 const count=i=>Object.values(s.tiles).filter(t=>t===i).length
 function refresh(){
+ s.roads??={};stamp=""
  sold=Number(read('nana_stall_01',{}).sold)||0
  recipes=read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-'))).length
  space=count(4)*2
@@ -181,6 +182,11 @@ function refresh(){
  $('task').onclick=()=>mode!==null?cancel():goal===8?report():goal===4?guideHouse():goal>=4?place(goal):visit(goal)
  $('trial').hidden=!trial
  $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):camp()?'最初の家に木材３つと建築キット１つが必要です':want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
+ if(brush){
+ $('msg').textContent=brush==='scroll'?'地図を動かしたら道の種類を選んでください':'タップ・なぞる操作で編集できます（無料）'
+ $('task').textContent='道路づくり　'+Object.keys(s.roads).length+' マス　｜　完了する'
+ $('task').onclick=()=>roadMode('')
+ }
  draw()
 }
 function cancel(){mode=source=target=null;refresh()}
@@ -207,8 +213,9 @@ function catalog(k=null){
  return [n+' ・ '+(lock||(i===4?materials():d)),lock?null:()=>i===4?guideHouse(k):k?commit(i,k):place(i)]
  }))
 }
-function place(i,k=null){source=k;mode=i;refresh()}
+function place(i,k=null){if(brush)roadMode("");source=k;mode=i;refresh()}
 function commit(i,k){
+ if(s.roads[k]){$('msg').textContent='道路を撤去してから建ててください';return}
  if(k in s.tiles||!sold||i<0||(!source&&(i<4||people<types[i][1]||i>4&&count(i))))return
  let old=people,moving=!!source
  if(!moving&&camp()&&i!==4)return
@@ -221,6 +228,7 @@ function commit(i,k){
  $('msg').textContent=types[i][0]+(moving?'を移動しました':'が完成！')+(people>old?'　'+(people-old)+'人が移住しました！':'')
 }
 canvas.onclick=e=>{
+ if(brush)return
  let r=canvas.getBoundingClientRect(),a=v=>Math.floor(v*canvas.width/r.width/32-.5)-s.level,x=a(e.clientX-r.left),y=a(e.clientY-r.top)
  if(!trial&&mode===null){
  let px=(e.clientX-r.left)*canvas.width/r.width,py=(e.clientY-r.top)*canvas.width/r.width
@@ -236,6 +244,7 @@ canvas.onclick=e=>{
  let k=x+','+y,i=s.tiles[k]
  if(mode===-1){if(i!=null)place(i,k);return}
  if(mode!==null){if(i==null)commit(mode,k);else $('msg').textContent='そこには建物があります';return}
+ if(i==null&&s.roads[k])return roadMode(s.roads[k])
  if(i==null)catalog(k);else {visit(i);if(sold)$('body').lastChild.onclick=()=>{closePanel();place(i,k)}}
 }
 $('info').onclick=roster
@@ -263,32 +272,123 @@ function tree(x,y){
 }
 function flower(x,y,c){R(x,y,1,4,'#367040');R(x-2,y+2,2,1,'#47863d');R(x-1,y,3,1,c);R(x,y-1,1,3,c);R(x,y,1,1,gold)}
 let bg=document.createElement('canvas'),stamp=''
-function terrain(){
- let w=canvas.width;bg.width=bg.height=w;g=bg.getContext('2d')
- let seed=832,rand=n=>(seed=seed*16807%2147483647)%n
- R(0,0,w,w,'#91c45a')
- for(let j=0;j<w*w/72;j++)O(rand(w),rand(w),rand(12)+2,rand(6)+2,['#9ac95e','#8abd56','#95c65b'][j%3])
- let h=w/2
+const seasons=['winter','spring','summer','autumn'],labels=['冬','春','夏','秋']
+const artBook={},paths=[],dirs=[[1,0],[0,1],[-1,0],[0,-1]]
+let preview=null,season,phase,brush='',stroke=null,stampScene=''
+for(const [name,files] of Object.entries(window.FARMELUNE_SEASON_ART88||{})){
+ artBook[name]={}
+ for(const [part,data] of Object.entries(files)){
+ let pic=new Image()
+ pic.onload=()=>{artBook[name][part]=pic;stamp=''}
+ pic.src='data:image/png;base64,'+data
+ }
+}
+function sky(){
+ let d=new Date(Date.now()+32400000),hour=preview??d.getUTCHours(),q=Math.floor(hour/6)
+ season=seasons[q];phase=hour<6||hour>=18?'夜':hour<10?'朝':'昼'
+ let text=(preview===null?'日本時間 '+d.toISOString().slice(11,16):'お試し')+'　'+labels[q]+'の'+phase+'　⌄'
+ if($('sky').textContent!==text)$('sky').textContent=text
+}
+$('sky').onclick=()=>pop('季節と時間','日本時間に合わせて６時間ごとに季節が巡ります。景色のお試し中も勤務や収穫の時刻は変わりません。',...[[null,'現在の時刻に戻す'],[2,'冬の夜　0〜6時'],[7,'春の朝　6〜10時'],[11,'春の昼　10〜12時'],[14,'夏の昼　12〜18時'],[20,'秋の夜　18〜24時']].map(([h,n])=>[n,()=>{preview=h;draw()}]))
+function scenery(){
+ let w=canvas.width,parts=artBook[season]||{},cold=season==='winter'
+ bg.width=bg.height=w;g=bg.getContext('2d');g.imageSmoothingEnabled=false
+ R(0,0,w,w,({winter:'#e4eaf0',spring:'#a4bd88',summer:'#8fa77a',autumn:'#b3b18a'})[season])
+ if(parts.grass){
+ g.globalAlpha=cold?.45:.48
+ for(let x=0;x<w;x+=48)for(let y=0;y<w;y+=48)g.drawImage(parts.grass,x,y,48,48)
+ g.globalAlpha=1
+ }
+ let seed=910,rand=n=>(seed=seed*16807%2147483647)%n
  for(let y=0;y<w;y++){
- let x=h+Math.round(6*Math.sin((y-h)/29))
- for(let i=0;i<3;i++)R(x-11+i-rand(3),y,24-i*2+rand(3),1,['#baa553','#e1b864','#f2d186'][i])
+ let x=Math.round(8+3*Math.sin(y/19));R(0,y,x+4,1,cold?'#b6c7d8':'#908052');R(0,y,x+2,1,cold?'#eaf8ff':'#edd090');R(0,y,x,1,cold?'#94cfe4':'#64bdc7');if(rand(5)===0)R(rand(x),y,3,1,'#d6faff')
  }
- for(let k of [-1,1])for(let x=h-66;x<h+67;x++)for(let i=0;i<3;i++)R(x,h+64*k+23+Math.round(3*Math.cos(x/15))+i-rand(2),1,16-2*i+rand(2),['#c6a757','#e9bc6c','#f2d186'][i])
- for(let j=0;j<w*w/23;j++){
- let x=rand(w),y=rand(w),a=g.getImageData(x,y,1,1).data[0]
- if(a>175){R(x,y,rand(4)+1,1,j%2?'#e6bb75':'#ffe299');continue}
- R(x,y,2,1,'#77a948');R(x+2,y-1,1,2,'#b7dc65')
- if(j%27===0)flower(x,y,['#fff9dc','#ff8b66','#ffe357','#dfb8fa'][j%4])
+ function grove(x,y){
+ let img=(x*7+y*13)%3===1&&parts.sakura||parts.tree
+ if(img)g.drawImage(img,x-19,y-40,38,44);else tree(x,y)
  }
- for(let y=0;y<w;y++){let x=Math.round(12+6*Math.sin(y/21));R(0,y,x+6,1,'#5b884b');R(0,y,x+4,1,'#e1b979');R(0,y,x+2,1,'#a4ead3');R(0,y,x,1,'#59b7c4');if(rand(5)===0)R(rand(x),y,4,1,'#bcf5da')}
- for(let x=0;x<w;x+=16){tree(x,rand(12)+15);if(x%32===0)bush(x,22)}
- for(let y=26;y<w;y+=23){tree(w-rand(9),y);if(y%3===0)bush(23,y)}
- for(let x=0;x<w;x+=16)if(Math.abs(x-h)>23)tree(x,w+rand(11)+8)
- for(let x of [h-99,h+24]){for(let y of [h-103,h+112]){
- box(x,y,74,4,'#d59656');R(x+1,y+1,72,1,cream)
- for(let k=0;k<74;k+=18){box(x+k,y-4,5,12,'#bf7346');R(x+k+1,y-3,3,2,cream);flower(x+k+6,y+6,'#fff3d3')}
- }}
+ for(let x=0;x<w+16;x+=23){grove(x,16+rand(10));grove(x,w+19+rand(10))}
+ for(let y=26;y<w;y+=31)grove(w-4,y)
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+ let k=[x-s.level,y-s.level].join(','),a=x*32+32,b=y*32+32
+ if(s.tiles[k]!=null||s.roads[k])continue
+ let p=((x-s.level)*379+(y-s.level)*661+(x-s.level)*(y-s.level)*79+3144)%13
+ if(p===0&&x>0&&x<N-1&&y>0&&y<N-1)grove(a,b+14)
+ else if(p<4&&parts.flowers)g.drawImage(parts.flowers,a-11,b-9,22,19)
+ }
+ paths.length=0
+ let seen=new Set()
+ function visitRoad(k,route){
+ seen.add(k);route.push(k)
+ let [x,y]=k.split(',').map(Number)
+ for(let [dx,dy] of dirs){
+ let next=[x+dx,y+dy].join(',')
+ if(s.roads[next]&&!seen.has(next)){visitRoad(next,route);route.push(k)}
+ }
+ }
+ for(let [k,type] of Object.entries(s.roads)){
+ let [x,y]=k.split(',').map(Number),a=(x+s.level+1)*32,b=(y+s.level+1)*32
+ if(!seen.has(k)){let route=[];visitRoad(k,route);if(route.length>1)route.pop();paths.push(route)}
+ let linked=(u,v)=>s.roads[[x+u,y+v].join(',')]?16:11
+ let l=linked(-1,0),r=linked(1,0),u=linked(0,-1),d=linked(0,1)
+ R(a-l,b-u,l+r,u+d,cold?'#b2beca':'#98815b')
+ g.save();g.beginPath();g.rect(a-l+(l<16),b-u+(u<16),l+r-(l<16)-(r<16),u+d-(u<16)-(d<16));g.clip()
+ R(a-16,b-16,32,32,type==='path'?'#dcaf75':'#b6ac9b')
+ if(parts[type])g.drawImage(parts[type],a-16,b-16,32,32)
+ g.restore()
+ }
  g=ctx
+}
+function lights(list,t){
+ if(phase==='夜'){
+ R(0,0,canvas.width,canvas.height,'#10164070')
+ for(let a of list)if(!a.compact&&[2,3,4,6].includes(a.i)){
+ let x=a.x,y=a.y+3
+ for(let i=4;i>0;i--)O(x,y,i*7,i*5,'#ffbe4211')
+ for(let dx of [-14,14]){R(x+dx-3,y-4,6,7,'#ffce5d');R(x+dx-2,y-3,4,4,'#fff2aa');R(x+dx,y-4,1,7,'#a46635')}
+ }
+ }else if(phase==='朝')R(0,0,canvas.width,canvas.height,'#ffe5a022')
+ if(season!=='summer')for(let j=0;j<28;j++){
+ let w=canvas.width,x=(j*73+Math.round(4*Math.sin(t/5+j))+w)%w,y=(j*j*29+t*(j%2+1))%w
+ R(x,y,2,j%2+1,season==='winter'?'#fff':season==='spring'?'#ffc2cb':'#ffad51')
+ }
+}
+function roadMode(v){
+ stroke=null;brush=v
+ $('tools').hidden=!v
+ canvas.style.touchAction=v&&v!=='scroll'?'none':'auto'
+ for(let b of $('tools').children)b.classList.toggle('green',b.dataset.kind===v)
+ $('normal').hidden=!!v
+ mode=source=null;refresh()
+}
+$('road').onclick=()=>roadMode('path')
+for(let b of $('tools').children)b.onclick=()=>roadMode(b.dataset.kind)
+function paint(e){
+ let r=canvas.getBoundingClientRect(),cell=v=>Math.floor(v*canvas.width/r.width/32-.5)-s.level
+ let x=cell(e.clientX-r.left),y=cell(e.clientY-r.top)
+ if([x,y].some(v=>v< -s.level||v>=9+s.level))return
+ let [a,b]=stroke.last||[x,y]
+ for(;;){
+ let k=a+','+b
+ if(k in s.tiles)$('msg').textContent='建物のマスには道路を敷けません'
+ else if(brush==='erase')delete s.roads[k]
+ else s.roads[k]=brush
+ if(a===x&&b===y)break
+ if(Math.abs(a-x)>Math.abs(b-y))a+=Math.sign(x-a);else b+=Math.sign(y-b)
+ }
+ stroke.last=[x,y];stamp='';draw()
+}
+canvas.onpointerdown=e=>{
+ if(!brush||brush==='scroll'||!e.isPrimary)return
+ canvas.setPointerCapture(e.pointerId);stroke={id:e.pointerId};paint(e)
+}
+canvas.onpointermove=e=>{if(stroke?.id===e.pointerId)paint(e)}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(stroke?.id===e.pointerId){stroke=null;persist();$('task').textContent='道路づくり　'+Object.keys(s.roads).length+' マス　｜　完了する'}}
+function walk(t,j,w){
+ let route=paths[j%paths.length]
+ if(!route)return [w/2+Math.round(6*Math.sin(t/12)),w/2+Math.abs((t*2+j*41)%360-180)-90]
+ let f=(t+j*19)/16,i=Math.floor(f),p=route[i%route.length].split(',').map(Number),q=route[(i+1)%route.length].split(',').map(Number)
+ return p.map((v,k)=>Math.round((v+(q[k]-v)*(f-i)+s.level+1)*32)+(k?7:0))
 }
 function person(x,y,t,j){
  let hair=['#723937','#39364e','#a45942','#a63c57'][j%4],coat=['#347993','#df6749','#804b93','#e99944'][j%4]
@@ -330,24 +430,26 @@ function art(x,y,i,t){
 }
 function draw(){
  walkers=[];let t=Math.floor(Date.now()/200),w=canvas.width,h=w/2
- if(bg.width!==w||!stamp){terrain();stamp='ok'}
+ sky();if(bg.width!==w||stamp!==season){scenery();stamp=season}
  ctx.drawImage(bg,0,0)
  let list=Object.keys(s.tiles).map(k=>{let [a,b]=k.split(',').map(Number);return {k,x:h+(a-4)*32,y:h+(b-4)*32,i:s.tiles[k]}}).sort((a,b)=>a.y-b.y)
  for(let a of list){
- let small=mode!==null||list.some(b=>a!==b&&Math.abs(a.x-b.x)<64&&Math.abs(a.y-b.y)<64)
+ let small=brush||mode!==null||list.some(b=>a!==b&&Math.abs(a.x-b.x)<64&&Math.abs(a.y-b.y)<64)
  ctx.save();ctx.translate(a.x,a.y);if(small)ctx.scale(.5,.5);art(0,0,a.i,t);ctx.restore()
- if(!small&&a.i<4){
+ a.compact=small;a.label=!small&&a.i<4
+ }
+ if(!brush&&mode===null)lights(list,t)
+ for(let a of list)if(a.label){
  let y=a.y+20
  R(a.x-29,y,58,15,'#142d32ee');ctx.font='bold 11px sans-serif';ctx.fillStyle=cream;ctx.textAlign='center';ctx.fillText(types[a.i][0],a.x,y+12)
  }
- }
- if(mode!==null){
+ if(brush||mode!==null){
  for(let a=0;a<N;a++)for(let b=0;b<N;b++){
  let k=(a-s.level)+','+(b-s.level)
- R(17+a*32,17+b*32,30,30,source===k?'#ffca6399':k in s.tiles?'#12384933':'#fffbd380')
+ R(17+a*32,17+b*32,30,30,source===k?'#ffca6399':k in s.tiles?'#12384933':s.roads[k]?'#fff1':brush?'#ffffff30':'#fffbd380')
  }
  }else for(let j=0;j<=Math.min(people,16);j++){
- let d=(t*2+j*41)%360,y=h+Math.abs(d-180)-90,x=h+Math.round(6*Math.sin((y-h)/29))
+ let [x,y]=walk(t,j,w)
  if(list.every(a=>Math.abs(a.x-x)>23||Math.abs(a.y-y)>26)){
  person(x,y,t,j)
  if(j&&!trial)walkers.push({x,y,j})
