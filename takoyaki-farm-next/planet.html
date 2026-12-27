@@ -3,12 +3,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#304d49;background:radial-gradient(#efdcbc 1px,transparent 1px) 0 0/19px 19px,#fff7e7;font:bold 15px/1.5 system-ui}main{max-width:540px;margin:auto;padding:14px}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:7px}h1,h2,p{margin:4px 0}h1{font-size:22px}small{color:#986341}button,a{font:inherit;color:inherit;border:2px solid #f4dfbb;border-radius:15px;background:#fffef6;padding:10px 12px;box-shadow:0 3px #d8bd95;cursor:pointer;text-decoration:none;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}nav>*{flex:1;padding:10px 2px}.green,#task{background:#267964;border-color:#398970;color:white}#task{width:100%;margin:12px 0;text-align:left;padding:9px 14px}#task span{color:#ffdf83;font-size:12px;display:block}.bar{font-size:14px;margin:9px 0}#view{border:4px solid white;border-radius:24px;overflow:auto;background:#263a5a;box-shadow:0 4px #dbc5ad;max-height:min(510px,94vw)}canvas{display:block;image-rendering:pixelated}#msg{text-align:center;min-height:28px;margin-top:10px;font-size:14px}footer{font-size:12px;text-align:center;margin-top:16px;color:#846859}dialog{color:inherit;background:#fff8e6;width:min(94%,430px);border:4px solid white;border-radius:24px;padding:16px}dialog::backdrop{background:#162e40a8}dialog button,dialog a{display:block;width:100%;margin:10px 0;text-align:center}dialog p{font-size:14px}#trial{background:#a43d30;color:white;padding:8px;width:100%}progress{width:100%;accent-color:#e78c3c;height:10px}
 body{background:#091d28;color:#f7edce}main{background:#102f39;padding:10px;min-height:100dvh}small,footer{color:#b1cfc5}button,dialog{background:#193b46;border:1px solid #618281;box-shadow:0 2px #081e26;border-radius:7px;color:#ffedbf}#task,.green{background:#bde2c9;color:#183e36;border:1px solid #e4f4c9}#task{margin:9px 0;background:#204751;color:white;border-color:#988758}#view{border:2px solid #bc945c;border-radius:9px;box-shadow:0 3px #061920;max-height:min(520px,98vw)}.bar{padding:7px;background:#0c2631;border:1px solid #335562;color:#ffdc88;border-radius:6px}#msg{color:#cfdfd9}h1{font-size:20px}dialog{border:2px solid #b8995e}
+#panel{max-height:92dvh;overflow:auto}#body h2{font-size:20px;color:#ffdc86}.face{display:block;text-align:center;background:#12343e;border-block:2px solid #ad864b;margin:8px 0}.portrait{width:96px;margin:auto}.jobs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.jobs button{margin:0;font-size:13px;padding:12px 2px;background:#21564f}.selection{text-align:center}.arrival{animation:slide .38s ease-out}.arrival canvas{animation:bounce .65s ease-out}.arrival h2{background:#893d38;padding:7px 0;border-block:2px solid #ecb758}.economy{margin-top:10px}.economy button{font-size:14px}#wallet,#float{color:#ffd37d}@keyframes slide{from{opacity:0;transform:translateX(85%)}to{opacity:1;transform:none}}@keyframes bounce{50%{transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){.arrival,.arrival canvas{animation:none}}
 </style>
 <main><button hidden id="trial">拡張体験中 ・ 保存せず元の惑星に戻る</button>
 <header><div><small>たこ焼き菜々　✦　ゲスト版</small><h1>わたしの惑星</h1></div><button id="info"></button></header>
 <button id="task"></button><div id="view"><canvas id="map" aria-label="惑星の区画。施設や空き地をタップ"></canvas></div>
 <p role="status" id="msg"></p><div class="bar" id="stats"></div><nav><button class="green" id="build">建てる</button><button id="move">移動する</button><button id="expand">土地拡張</button></nav>
-<footer>このブラウザに自動保存 ・ 同じブラウザのたこ焼き屋と連動</footer></main>
+<nav class="economy"><button id="wallet"></button><button id="market">市場</button><button id="board">掲示板</button><button id="fish">釣り</button></nav><footer>このブラウザに自動保存 ・ 同じブラウザのたこ焼き屋と連動</footer></main>
 <dialog id="panel"><div id="body"></div><button onclick="closePanel()">閉じる</button></dialog>
 <script>
 const $=x=>document.getElementById(x),canvas=$('map'),ctx=canvas.getContext('2d'),key='nana_planet_01'
@@ -18,9 +19,116 @@ const types=[
  ['住民の家',0,'住民が２人まで暮らせます。'],['花の公園',2,'花を見に移住希望者が２人増えます。'],['マイホーム',4,'自分の家。惑星の発展記録が見られます。'],['宇宙港',8,'移住船で希望者が４人増えます。']]
 const costs=[100,200,300,500,800,1000]
 let s=read(key,{tiles:{'2,2':0,'6,2':1,'2,6':2,'6,6':3},batter:0,ready:0,harvest:0,level:0}),trial=false,coins=0,mode=null,source=null,target=null,sold,people,want,space,recipes,N
-function save(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}refresh()}
+const jobs=[
+ ['木こり','木材',3,6],['建築家','建築キット',1,21],['採掘師','鉄鉱石',2,10],['勇者','星のかけら',1,25],['水汲み','生地',3,5],['釣り人','銀の小魚',2,9],['薬草師','月見草',3,6],['ソース職人','地ソース',2,11]]
+const traits=[['しっかり者',0],['のんびり屋',25],['気まぐれ',35],['世話好き',10],['食いしん坊',15]]
+const names='コハク ミナモ ユズ ナギ フウ ソラ ミツバ アオ シオン リク ノノ スバル ハナ トワ レン スズネ'.split(' ')
+const day=()=>Math.floor((Date.now()+32400000)/86400000),cash=()=>Number(read('nana_stall_01',{}).coins||0)+s.net
+const qty=i=>i===4?s.batter:s.bag[i]||0
+function add(i,n){if(i===4)s.batter+=n;else s.bag[i]=qty(i)+n}
+let walkers=[],hook,auto=false
+function persist(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}}
+function settle(){
+ s.folk??=[];s.net??=0;s.bag??={};s.done??={};s.log??=[]
+ if(trial){$('wallet').textContent='体験中';return}
+ let changed=false
+ while(s.folk.length<people){
+ let id=s.folk.length
+ s.folk.push({id,name:names[id%16]+(id<16?'':'・'+(1+Math.floor(id/16))),trait:Math.floor(Math.random()*traits.length),job:-1,purse:0,heart:0,last:day()-1,newcomer:true,result:'シゴト待ち'})
+ changed=true
+ }
+ let now=day(),money=cash()
+ let active=s.folk.filter(r=>r.job>=0&&r.last<now)
+ if(active.length){
+ let start=Math.min(...active.map(r=>r.last))+1
+ for(let d=start;d<=now;d++){
+ let paid=0,rest=0,working=0
+ for(let r of active){
+ if(r.last>=d)continue
+ if(money<10){r.result='給料待ち ・ 入金後に再開';r.last=now-1;continue}
+ s.net-=10;money-=10;r.purse+=10;paid+=10;r.last=d
+ let [name,item,n]=jobs[r.job]
+ if(Math.random()*100<Math.max(0,traits[r.trait][1]-r.heart*3)){rest++;r.result='今日はサボってお昼寝…'}
+ else{add(r.job,n);working++;r.result=item+' ＋'+n}
+ }
+ if(paid){s.log.unshift(new Date(d*86400000).toISOString().slice(5,10)+'　出勤 '+working+'人・サボり '+rest+'人 ／ 給料 '+paid+' G');s.log.length=Math.min(7,s.log.length)}
+ if(money<10){for(let r of active)if(r.last<now){r.last=now-1;r.result='給料待ち ・ 入金後に再開'}break}
+ }
+ changed=true
+ }
+ if(changed&&JSON.stringify(s)!==JSON.stringify(read(key,null)))persist()
+ $('wallet').textContent=cash()+' G'
+ if(auto&&!$('panel').open&&mode===null&&s.folk.some(r=>r.newcomer))queueMicrotask(arrival)
+}
+function arrival(){
+ if(trial||$('panel').open||mode!==null)return
+ let r=s.folk.find(r=>r.newcomer)
+ if(r)choose(r,true)
+}
+function portrait(r){
+ let cv=document.createElement('canvas');cv.width=32;cv.height=27;cv.className='portrait'
+ g=cv.getContext('2d');person(16,23,0,r.id+1);g=ctx
+ $('body').querySelector('.face').append(cv)
+}
+function choose(r,fresh=false){
+ let title=fresh?'住民がやってきました！':'シゴトを選ぶ'
+ pop(title,'<span class="face"></span><b>'+r.name+'　'+traits[r.trait][0]+'</b><br>日給 10 G ・ '+(r.last===day()?'変更は明日から':'残高があればすぐ勤務')+'<br>サボる確率 '+Math.max(0,traits[r.trait][1]-r.heart*3)+'％　'+(fresh?'どのシゴトを任せる？':''),
+ ...jobs.map(([n,item,num],i)=>[n+'｜'+item+' ×'+num,()=>{
+ r.job=i;r.newcomer=false
+ if(r.last<day())r.last=day()-1
+ let more=s.folk.some(v=>v.newcomer)
+ save()
+ if(!more)profile(r)
+ }]))
+ $('body').className='selection'+(fresh?' arrival':'')
+ portrait(r)
+ let grid=document.createElement('div');grid.className='jobs'
+ grid.append(...$('body').querySelectorAll('button'));$('body').append(grid)
+}
+function hearts(r){return '<span style="color:#ff9397">'+'♥'.repeat(r.heart)+'♡'.repeat(5-r.heart)+'</span>'}
+function profile(r){
+ if(r.job<0)return choose(r,r.newcomer)
+ pop(r.name+'　'+jobs[r.job][0],'<span class="face"></span>'+traits[r.trait][0]+'　'+hearts(r)+'<br>所持金 '+r.purse+' G ／ 日給 10 G<br>'+r.result+'<br>惑星の残高 '+cash()+' G',
+ ['ボーナスを渡す　10 G',cash()<10?null:()=>{if(cash()>=10){s.net-=10;r.purse+=10;save()}profile(r)}],
+ ['銀の小魚を贈る　残り '+qty(5)+' 匹'+(r.heart===5?'（仲良しMAX）':'　♥＋1'),!qty(5)||r.heart>=5?null:()=>{add(5,-1);r.heart++;save();profile(r)}],
+ ['シゴトを変える',()=>choose(r)],['住民一覧',roster])
+ portrait(r)
+}
+function roster(){
+ if(trial)return report()
+ pop('住民手帳　'+s.folk.length+' 人','毎日0時（日本時間）に更新。休んだ日も給料を支払います。残高不足なら仕事を休止し、入金後に当日分から再開。♥１つでサボる確率が３ポイント下がります。<br>１日分の給料 '+s.folk.filter(r=>r.job>=0).length*10+' G ／ 残高 '+cash()+' G',
+ ['惑星の発展記録',report],['勤務日誌',()=>pop('勤務日誌',s.log.join('<br>')||'まだ勤務記録がありません。',['住民手帳',roster])],
+ ...s.folk.map(r=>[r.name+'　'+(jobs[r.job]?.[0]||'未配属')+'　♥'+r.heart+'　'+r.purse+' G',()=>profile(r)]))
+}
+function market(){
+ pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。',
+ ...jobs.map(([,item,,price],i)=>[item+' ×'+qty(i)+'　売る ＋'+price+' G',qty(i)?()=>{add(i,-1);s.net+=price;save();market()}:null]))
+}
+function board(){
+ pop('クエスト掲示板','毎日0時に更新 ・ 素材を納品して報酬を受け取ろう。',
+ ...[4,5,...[0,1,2,3,6,7].filter((_,i)=>i===day()%6)].map(i=>{
+ let [,item,n,p]=jobs[i],reward=n*p+20,done=s.done[i]===day()
+ return [item+' '+qty(i)+' / '+n+(done?'　達成済み':'　納品 ＋'+reward+' G'),done||qty(i)<n?null:()=>{add(i,-n);s.net+=reward;s.done[i]=day();save();board()}]
+ }))
+}
+function fish(){
+ pop('小川で釣り','浮きが沈んで「ヒット！」が出たら引こう。銀の小魚は住民にプレゼントできます。',['釣り糸をたらす',()=>{
+ pop('小川で釣り','<span id="float">～～～　浮き　～～～</span>',['引く',()=>{
+ let win=$('float')?.dataset.hit
+ if(win){add(5,1);save()}
+ pop('小川で釣り',win?'銀の小魚を釣った！　所持 '+qty(5)+' 匹':'少し早かったみたい。',['もう一度',fish],['住民に会う',roster])
+ }])
+ let f=$('float')
+ hook=setTimeout(()=>{if(!f.isConnected||!$('panel').open)return;f.textContent='ヒット！　今だ！';f.dataset.hit='1'
+ hook=setTimeout(()=>{if(f.isConnected&&$('panel').open)pop('逃げられた！','もう一度挑戦しよう。',['釣りをする',fish])},2600)},1200+Math.random()*1800)
+ }])
+}
+for(let [id,fn] of Object.entries({fish,market,board,wallet:roster}))$(id).onclick=()=>trial?pop('拡張体験中','体験を終了すると利用できます。'):fn()
+
+function save(){persist();refresh()}
 function closePanel(){$('panel').close()}
 function pop(title,desc,...options){
+ clearTimeout(hook);$('body').className='';$('panel').scrollTop=0;
  $('body').innerHTML='<h2>'+title+'</h2><p>'+desc+'</p>'
  for(let [name,fn] of options){let b=document.createElement('button');b.textContent=name;b.disabled=!fn;b.onclick=()=>{closePanel();fn()};$('body').append(b)}
  if(!$('panel').open)$('panel').showModal()
@@ -30,6 +138,7 @@ function refresh(){
  sold=Number(read('nana_stall_01',{}).sold)||0
  recipes=read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-'))).length
  space=count(4)*2;want=sold+2*count(5)+4*count(7);people=Math.min(space,want)
+ settle()
  N=9+s.level*2
  let size=(N+1)*32
  if(canvas.width!==size){canvas.width=canvas.height=size;canvas.style.width=Math.max($('view').clientWidth,size*.96)+'px'}
@@ -55,6 +164,7 @@ function visit(i){
  else opts.push(['たこ焼きボディを収穫',()=>{s.ready=0;s.harvest++;save()}])
  }
  if(i===2||i===3){d+=' 試遊版では素材在庫は別管理です。';if(trial)d='拡張体験を終了すると利用できます。';else opts.push(['施設に入る',()=>location.href=i===2?'lab.html':'shop.html'])}
+ if(i===4&&!trial)opts.push(['住民手帳',roster])
  if(i>=4)opts.push(['発展記録',report])
  const from=Object.keys(s.tiles).find(k=>s.tiles[k]===i)
  if(sold&&from)opts.push(['移動する',()=>place(i,from)])
@@ -76,6 +186,11 @@ function commit(i,k){
 }
 canvas.onclick=e=>{
  let r=canvas.getBoundingClientRect(),a=v=>Math.floor(v*canvas.width/r.width/32-.5)-s.level,x=a(e.clientX-r.left),y=a(e.clientY-r.top)
+ if(!trial&&mode===null){
+ let px=(e.clientX-r.left)*canvas.width/r.width,py=(e.clientY-r.top)*canvas.width/r.width
+ let hit=walkers.find(w=>Math.abs(px-w.x)<=12&&Math.abs(py-w.y+10)<=14)
+ if(hit)return profile(s.folk[hit.j-1])
+ }
  if([x,y].some(v=>v< -s.level||v>=9+s.level))return
  if(mode===null&&!(x+','+y in s.tiles)){
  let px=(e.clientX-r.left)*canvas.width/r.width,py=(e.clientY-r.top)*canvas.width/r.width
@@ -87,7 +202,7 @@ canvas.onclick=e=>{
  if(mode!==null){if(i==null)commit(mode,k);else $('msg').textContent='そこには建物があります';return}
  if(i==null)catalog(k);else {visit(i);if(sold)$('body').lastChild.onclick=()=>{closePanel();place(i,k)}}
 }
-$('info').onclick=report
+$('info').onclick=roster
 $('build').onclick=()=>{cancel();catalog()}
 $('move').onclick=()=>{cancel();sold?place(-1):pop('移動する','初売り後にすべての建物を動かせます。')}
 $('expand').onclick=()=>{
@@ -178,7 +293,7 @@ function art(x,y,i,t){
  bush(x-21,y+12);bush(x+21,y+12)
 }
 function draw(){
- let t=Math.floor(Date.now()/200),w=canvas.width,h=w/2
+ walkers=[];let t=Math.floor(Date.now()/200),w=canvas.width,h=w/2
  if(bg.width!==w||!stamp){terrain();stamp='ok'}
  ctx.drawImage(bg,0,0)
  let list=Object.keys(s.tiles).map(k=>{let [a,b]=k.split(',').map(Number);return {k,x:h+(a-4)*32,y:h+(b-4)*32,i:s.tiles[k]}}).sort((a,b)=>a.y-b.y)
@@ -197,10 +312,14 @@ function draw(){
  }
  }else for(let j=0;j<=Math.min(people,16);j++){
  let d=(t*2+j*41)%360,y=h+Math.abs(d-180)-90,x=h+Math.round(6*Math.sin((y-h)/29))
- if(list.every(a=>Math.abs(a.x-x)>23||Math.abs(a.y-y)>26))person(x,y,t,j)
+ if(list.every(a=>Math.abs(a.x-x)>23||Math.abs(a.y-y)>26)){
+ person(x,y,t,j)
+ if(j&&!trial)walkers.push({x,y,j})
+ }
  }
 }
 function center(){let v=$('view');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2}
+auto=true;let lastDay=day();setInterval(()=>{if(!trial&&lastDay!==day()){lastDay=day();closePanel();refresh()}},10000)
 window.onpageshow=()=>{if(!trial)s=read(key,s);refresh()}
 window.onstorage=()=>{if(!trial){s=read(key,s);closePanel();cancel()}}
 window.onresize=()=>{canvas.width=0;refresh();center()}
