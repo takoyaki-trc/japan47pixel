@@ -1,0 +1,135 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わたしの惑星｜たこ焼き菜々</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#304d49;background:radial-gradient(#efdcbc 1px,transparent 1px) 0 0/19px 19px,#fff7e7;font:bold 15px/1.5 system-ui}main{max-width:540px;margin:auto;padding:14px}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:7px}h1,h2,p{margin:4px 0}h1{font-size:22px}small{color:#986341}button,a{font:inherit;color:inherit;border:2px solid #f4dfbb;border-radius:15px;background:#fffef6;padding:10px 12px;box-shadow:0 3px #d8bd95;cursor:pointer;text-decoration:none;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}nav>*{flex:1;padding:10px 2px}.green,#task{background:#267964;border-color:#398970;color:white}#task{width:100%;margin:12px 0;text-align:left;padding:9px 14px}#task span{color:#ffdf83;font-size:12px;display:block}.bar{font-size:14px;margin:9px 0}#view{border:4px solid white;border-radius:24px;overflow:auto;background:#263a5a;box-shadow:0 4px #dbc5ad;max-height:min(510px,94vw)}canvas{display:block;image-rendering:pixelated}#msg{text-align:center;min-height:28px;margin-top:10px;font-size:14px}footer{font-size:12px;text-align:center;margin-top:16px;color:#846859}dialog{color:inherit;background:#fff8e6;width:min(94%,430px);border:4px solid white;border-radius:24px;padding:16px}dialog::backdrop{background:#162e40a8}dialog button,dialog a{display:block;width:100%;margin:10px 0;text-align:center}dialog p{font-size:14px}#trial{background:#a43d30;color:white;padding:8px;width:100%}progress{width:100%;accent-color:#e78c3c;height:10px}
+</style>
+<main><button hidden id="trial">拡張体験中 ・ 保存せず元の惑星に戻る</button>
+<header><div><small>たこ焼き菜々　✦　ゲスト版</small><h1>わたしの惑星</h1></div><button id="info"></button></header>
+<button id="task"></button><div id="view"><canvas id="map" aria-label="惑星の区画。施設や空き地をタップ"></canvas></div>
+<p role="status" id="msg"></p><div class="bar" id="stats"></div><nav><button class="green" id="build">建てる</button><button id="move">移動する</button><button id="expand">土地拡張</button></nav>
+<footer>このブラウザに自動保存 ・ 同じブラウザのたこ焼き屋と連動</footer></main>
+<dialog id="panel"><div id="body"></div><button onclick="closePanel()">閉じる</button></dialog>
+<script>
+const $=x=>document.getElementById(x),canvas=$('map'),ctx=canvas.getContext('2d'),key='nana_planet_01'
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+const types=[
+ ['生地の滝',0,'滝から生地をくみます。'],['鉄板畑',0,'生地にタコを加えて育てます。'],['研究所',0,'収穫したボディを参考に、器やトッピングを選んでレシピを保存しよう。'],['たこ焼き屋',0,'お品書きに登録して開店。お会計が済むと移住希望者が増えます。'],
+ ['住民の家',0,'住民が２人まで暮らせます。'],['花の公園',2,'花を見に移住希望者が２人増えます。'],['マイホーム',4,'自分の家。惑星の発展記録が見られます。'],['宇宙港',8,'移住船で希望者が４人増えます。']]
+const costs=[100,200,300,500,800,1000]
+let s=read(key,{tiles:{'2,2':0,'6,2':1,'2,6':2,'6,6':3},batter:0,ready:0,harvest:0,level:0}),trial=false,coins=0,mode=null,source=null,target=null,sold,people,want,space,recipes,N
+function save(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}refresh()}
+function closePanel(){$('panel').close()}
+function pop(title,desc,...options){
+ $('body').innerHTML='<h2>'+title+'</h2><p>'+desc+'</p>'
+ for(let [name,fn] of options){let b=document.createElement('button');b.textContent=name;b.disabled=!fn;b.onclick=()=>{closePanel();fn()};$('body').append(b)}
+ if(!$('panel').open)$('panel').showModal()
+}
+const count=i=>Object.values(s.tiles).filter(t=>t===i).length
+function refresh(){
+ sold=Number(read('nana_stall_01',{}).sold)||0
+ recipes=read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-'))).length
+ space=count(4)*2;want=sold+2*count(5)+4*count(7);people=Math.min(space,want)
+ N=9+s.level*2
+ let size=(N+1)*24
+ if(canvas.width!==size){canvas.width=canvas.height=size;canvas.style.width=Math.max($('view').clientWidth,size*1.4)+'px'}
+ $('info').textContent='住民 '+people+' / '+space+' 人 ›'
+ $('stats').innerHTML='<span>土地 '+N+'×'+N+'</span><span>収穫 '+s.harvest+' 個</span><span>販売 '+sold+' 食</span>'
+ let goal=!s.harvest?(!s.batter&&!s.ready?0:1):!recipes?2:!sold?3:!space?4:people<2?3:!count(5)?5:people<4?4:!count(6)?6:people<8?(space<=people?4:3):!count(7)?7:8
+ let action=['滝で生地をくもう',s.ready?'鉄板畑でボディを収穫しよう':'鉄板畑にタネをまこう','研究所で一品保存しよう',sold?'お店で販売して移住希望者を増やそう':'たこ焼き屋で最初の一食を売ろう','住民の家を建てよう','花の公園をつくろう','マイホームを建てよう','宇宙港を建てよう','惑星の発展記録を見よう'][goal]
+ $('task').innerHTML='<span>✦ '+(mode!==null?'配置中 ・ タップで中止':people>=8?'星のまち':'次の目標')+'</span>'+(mode!==null?(mode===-1?'移動する建物を選ぶ':types[mode][0]+'の場所を選ぶ'):action+'　›')
+ $('task').onclick=()=>mode!==null?cancel():goal===8?report():goal>=4?place(goal):visit(goal)
+ $('trial').hidden=!trial
+ $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
+ draw()
+}
+function cancel(){mode=source=target=null;refresh()}
+function report(){pop('惑星の発展記録','住民 '+people+' 人 ／ 定員 '+space+' 人<br>移住待ち '+(want-people)+' 人<br>たこ焼き１食の販売で１人が移住を希望。家１軒に２人住めます。<br><br>'+types.slice(4).map(([n,r],i)=>n+'　'+(count(i+4)?count(i+4)+' 軒':r>people?r+' 人で解放':sold?'建設可能':'初売りで解放')).join('<br>'),['建てる',()=>catalog()])}
+function visit(i){
+ let [n,,d]=types[i],opts=[]
+ if(i===0)opts.push(['生地をくむ（手持ち '+s.batter+'）',()=>{s.batter++;save()}])
+ if(i===1){
+ let wait=Math.ceil((s.ready-Date.now())/1000)
+ if(!s.ready)opts.push(s.batter?['タコ入りのタネをまく ・ 生地１',()=>{s.batter--;s.ready=Date.now()+5000;save()}]:['生地の滝へ',()=>visit(0)])
+ else if(wait>0){d='育成中 ・ あと '+wait+' 秒';setTimeout(()=>{if($('panel').open&&$('body').textContent.includes('育成中'))visit(1)},1000)}
+ else opts.push(['たこ焼きボディを収穫',()=>{s.ready=0;s.harvest++;save()}])
+ }
+ if(i===2||i===3){d+=' 試遊版では素材在庫は別管理です。';if(trial)d='拡張体験を終了すると利用できます。';else opts.push(['施設に入る',()=>location.href=i===2?'lab.html':'shop.html'])}
+ if(i>=4)opts.push(['発展記録',report])
+ const from=Object.keys(s.tiles).find(k=>s.tiles[k]===i)
+ if(sold&&from)opts.push(['移動する',()=>place(i,from)])
+ pop(n,d,...opts)
+}
+function catalog(k=null){
+ pop('建物を選ぶ',sold?'空き地に無料で建設できます。':'たこ焼き屋で１食売ると建設できます。',...types.slice(4).map(([n,r,d],j)=>{
+ let i=j+4,lock=!sold?'初売り後':r>people?'住民'+r+'人':i>4&&count(i)?'建設済み':''
+ return [n+' ・ '+(lock||d),lock?null:()=>k?commit(i,k):place(i)]
+ }))
+}
+function place(i,k=null){source=k;mode=i;refresh()}
+function commit(i,k){
+ if(k in s.tiles||!sold||i<0||(!source&&(i<4||people<types[i][1]||i>4&&count(i))))return
+ let old=people,moving=!!source
+ if(source)delete s.tiles[source]
+ s.tiles[k]=i;mode=source=null;save()
+ $('msg').textContent=types[i][0]+(moving?'を移動しました':'が完成！')+(people>old?'　'+(people-old)+'人が移住しました！':'')
+}
+canvas.onclick=e=>{
+ let r=canvas.getBoundingClientRect(),a=v=>Math.floor(v*canvas.width/r.width/24-.5)-s.level,x=a(e.clientX-r.left),y=a(e.clientY-r.top)
+ if([x,y].some(v=>v< -s.level||v>=9+s.level))return
+ let k=x+','+y,i=s.tiles[k]
+ if(mode===-1){if(i!=null)place(i,k);return}
+ if(mode!==null){if(i==null)commit(mode,k);else $('msg').textContent='そこには建物があります';return}
+ if(i==null)catalog(k);else {visit(i);if(sold)$('body').lastChild.onclick=()=>{closePanel();place(i,k)}}
+}
+$('info').onclick=report
+$('build').onclick=()=>{cancel();catalog()}
+$('move').onclick=()=>{cancel();sold?place(-1):pop('移動する','初売り後にすべての建物を動かせます。')}
+$('expand').onclick=()=>{
+ cancel()
+ if(!trial)return pop('トレカで土地拡張','実物たこ焼きトレカの購入特典コインで、外周を１マスずつ広げる予定です。購入連携は準備中です。<br><br>体験用の2,900枚で最大21×21まで試せます。体験中の変更は保存されません。',['体験を始める',()=>{trial=true;coins=2900;s=structuredClone(s);refresh();$('expand').click()}])
+ let cost=costs[s.level]
+ pop('拡張体験 ・ 残り'+coins+'枚',cost?N+'×'+N+' → '+(N+2)+'×'+(N+2)+'（＋'+(4*N+4)+'マス）':'最大サイズです。',...(cost?[['体験コイン'+cost+'枚で広げる',()=>{coins-=cost;s.level++;save();center()}]]:[]),['体験を終える',()=>location.reload()])
+}
+$('trial').onclick=()=>location.reload()
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function art(x,y,i,t){
+ const b=(u,v,w,h,c)=>rect(x+u,y+v,w,h,c),dark='#493441',gold='#ffcc61',white='#fff5ce'
+ b(2,18,20,4,'#639668')
+ if(i===0){
+ for(let j=0;j<3;j++){b(2+j*6,6-j%2*3,8,13,'#596174');b(3+j*6,5-j%2*3,7,10,'#9da199');b(3+j*6,4-j%2*3,7,3,'#44865c')}
+ b(7,6,9,13,gold);b(8,6,6,13,white);b(3,17,18,4,gold);b(5,17,14,3,white);b(10,7+t%8,2,4,'#fff');return}
+ if(i===1){b(1,5,22,15,dark);b(2,6,20,11,'#78504b');b(3,18,18,1,'#f69148')
+ for(let j=0;j<6;j++){let u=4+j%3*6,v=7+Math.floor(j/3)*5;b(u,v,5,4,dark);if(s.ready){b(u,v,4,3,s.ready>Date.now()?white:'#ea8535');b(u+1,v,2,1,gold)}}return}
+ if(i===5){b(10,9,4,10,dark);for(let j=0;j<7;j++){let u=3+j*7%16,v=4+j*3%7;b(u-2,v-2,7,6,'#cb5580');b(u-2,v-3,6,5,'#ff9fb0');b(u,v-1,2,2,white)}return}
+ if(i===7){b(4,14,16,5,dark);b(8,6,8,11,white);b(9,3,6,4,'#d54446');b(11,1,2,3,'#d54446');b(10,8,4,4,'#36adc6');b(10,16,4,3+t%3,gold);return}
+ let roof=['','','#467ab5','#da433c','#dc7040','','#934e92'][i]
+ b(3,7,18,13,dark);b(4,9,16,10,'#ffd68c');b(10,12,5,8,'#7c4342');b(5,12,4,5,dark);b(6,13,2,3,white);b(16,12,3,4,'#73baca')
+ for(let j=0;j<4;j++){b(4-j,2+j*2,16+j*2,4,dark);b(5-j,2+j*2,14+j*2,2,roof);b(6-j,2+j*2,4,1,'#ffffff66')}
+ if(i===3){b(4,10,16,6,dark);for(let j=0;j<5;j++){b(2+j*4,7,2,4,white);b(5+j*3,14,2,2,gold)}b(2,16,20,2,'#e98b45')}
+ if(i===2){b(10,2,4,5,white);b(8,6,8,3,white);b(9,7,6,2,'#49d7be')}
+ if(i===6){b(9,4,6,3,gold);b(11,2,2,7,gold)}
+}
+function draw(){
+ let w=canvas.width,t=Math.floor(Date.now()/240)
+ rect(0,0,w,w,'#25375a')
+ for(let j=0;j<150;j++)rect(j*137%w,j*j*31%w,1,1,whiteStar(j,t))
+ rect(11,12,w-22,w-19,'#824350');rect(11,11,w-22,w-20,'#ce8555')
+ for(let j=0;j<N*N;j++){
+ let a=j%N,b=Math.floor(j/N),x=12+a*24,y=12+b*24,k=(a-s.level)+','+(b-s.level),i=s.tiles[k]
+ rect(x,y,24,24,'#85bc70');rect(x,y,23,23,mode>=0&&mode!==null&&i==null?'#e1ed90':(a+b)%2?'#a8d678':'#b4dd7d')
+ for(let m=1;m<5;m++)rect(x+2+(j*13+m*7)%19,y+2+(j*3+m*5)%19,2,2,m===1&&j%3===0?'#fff3a3':'#90c86a')
+ if(i!=null){if(source===k)rect(x,y,23,23,'#ffce68');art(x,y,i,t)}
+ }
+ for(let j=0;j<Math.min(people,60);j++){
+ let [a,b]=Object.keys(s.tiles).filter(k=>s.tiles[k]===4)[Math.floor(j/2)].split(',').map(Number)
+ let x=12+(a+s.level)*24+3+j%2*10+Math.abs((t+j)%7-3),y=12+(b+s.level)*24+16
+ rect(x,y,6,7,'#433449');rect(x+1,y+1,4,3,'#ffcd97');rect(x,y+4,6,3,['#da4949','#386bab','#f09c36'][j%3]);rect(x+t%2,y+7,4,1,'#433449')
+ }
+}
+function whiteStar(j,t){return (j+t)%6?'#91b9d9':'white'}
+function center(){let v=$('view');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2}
+window.onpageshow=()=>{if(!trial)s=read(key,s);refresh()}
+window.onstorage=()=>{if(!trial){s=read(key,s);closePanel();cancel()}}
+window.onresize=()=>{canvas.width=0;refresh();center()}
+refresh();center();setInterval(draw,240)
+</script></html>
