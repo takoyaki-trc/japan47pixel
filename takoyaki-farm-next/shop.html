@@ -1,0 +1,109 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星空たこ焼き通り｜新たこ焼きファーム</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaeb radial-gradient(#ebdcb6 1px,transparent 1px) 0 0/18px 18px;color:#384940;font: bold 15px/1.55 system-ui,sans-serif}main{max-width:520px;margin:auto;padding:14px}header,section,nav,.row{display:flex;align-items:center;gap:9px;justify-content:space-between}h1,h2,p{margin:4px 0}h1{font-size:21px}h2{font-size:16px}button,a,input,select{font:inherit;color:inherit;border:0;border-radius:13px;padding:10px;background:#fffefa;box-shadow:0 3px #d9c9a8;cursor:pointer;text-decoration:none;min-width:0}button:active,a:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.55}small{font-size:12px;color:#76664f}b{color:#a45325}section{background:#fffdf6;border-radius:18px;padding:12px;margin:12px 0;box-shadow:0 3px #e5d7b6}#scene{display:block;width:100%;image-rendering:pixelated;border:4px solid white;border-radius:20px;box-shadow:0 4px #d5bf91}#dish{width:29%;image-rendering:pixelated}.green,nav .on{background:#237864;color:white;box-shadow:0 4px #155544}.hot{background:#ffbd54;box-shadow:0 4px #cd7834;color:#552f22}#action{width:100%;font-size:18px}nav{margin:17px 0}nav button{flex:1;padding:9px 0;font-size:13px}#panel{padding:12px 0;overflow-wrap:anywhere}.row{margin-bottom:12px;flex-wrap:wrap}input,select{max-width:100%}progress{width:100%;accent-color:#269079;height:10px}#note{min-height:25px;text-align:center;color:#975327;font-size:13px}#balance{background:#ffe19b;border-radius:20px;padding:6px 12px;white-space:nowrap}footer{font-size:12px;margin:18px 0;color:#78674d}#desc{flex:1;overflow-wrap:anywhere}#panel img{width:64px}#panel button{font-size:13px}
+</style>
+<main><header><div><small>星空たこ焼き通り　試遊版</small><h1 id="title"></h1></div><b id="balance"></b></header>
+<div class="row"><small id="level"></small><small id="goal"></small></div><progress id="xp"></progress>
+<canvas id="scene" width="200" height="148" aria-label="星空の商店街とたこ焼き屋の行列"></canvas>
+<section><canvas id="dish" width="320" height="240"></canvas><div id="desc"></div><button id="open" class="green"></button></section>
+<button id="action" class="hot"></button><p id="note" role="status"></p>
+<nav><button>お品書き</button><button>お店づくり</button><button>売上</button><button>食べ歩き</button></nav><div id="panel"></div>
+<footer>このブラウザに試遊データを保存。農園の通貨・在庫とは別です。</footer><div class="row"><a href="index.html">農園へ</a><a href="lab.html">研究所で新作を作る</a></div></main>
+<script src="data/assets.js"></script><script>
+const $=id=>document.getElementById(id),key='nana_stall_01',A=window.ASSETS,all=Object.values(A).flat(),byId=Object.fromEntries(all.map(a=>[a.id,a])),category=id=>id.split('-')[0],width=p=>({bodies:24,toppings:16,effects:28}[category(p.id)]||20)*p.s/100;
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
+const s=read(key,{name:'星のたこ焼き屋',coins:0,sold:0,color:0,menu:'classic',history:[],book:[],fans:{},stock:9});
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('note').textContent='保存できません。端末の空き容量をご確認ください'}}
+const classic={id:'classic',name:'すっぴん焼き',dish:{plate:'plates-01',pieces:[0,1,2,3].map(i=>({id:'bodies-01',s:85,r:0,x:23+18*i,y:49}))}};
+const menu=[classic,...read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-')))];
+let visiting=null;
+try{const v=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(typeof v.shop==='string'&&typeof v.name==='string'&&v.dish.pieces.length<=100&&v.dish.pieces.every(p=>Object.hasOwn(byId,p.id)&&[p.s,p.r,p.x,p.y].every(Number.isFinite))&&A.plates.some(a=>a.id===v.dish.plate))visiting=v}catch{}
+let meal=visiting||menu.find(m=>m.id===s.menu)||classic,opened=false,queue=[],serial=0,tab=0,notice='',timer,next=0;
+const levels=[[1,'たこ焼き屋台',0],[5,'お持ち帰り専門店',0],[10,'街のたこ焼き屋',4],[20,'イートイン付き店舗',8],[30,'大型専門店',12],[50,'たこ焼き御殿',20],[99,'宇宙一のたこ焼き屋',30]];
+const lv=()=>Math.min(99,1+Math.floor(s.sold/3)),stage=()=>levels.filter(a=>a[0]<=lv()).at(-1),names=['港の船長','星の旅人','ねぎ農家','鉄板職人','宇宙飛行士','牧場の娘'];
+const price=()=>60+Math.min(40,meal.dish.pieces.length*2);
+function say(t){$('note').textContent=t}
+const imCache=new Map();function load(a){if(!a)return Promise.reject(Error('素材がありません'));if(!imCache.has(a.id)){imCache.set(a.id,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{imCache.delete(a.id);reject(Error(a.name+'の画像が読み込めません'))};im.src=a.src}))}return imCache.get(a.id)}
+async function canvasFor(d,w=640,h=480){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;const a=byId[d.plate]||A.plates[0],plate=await load(a);let pw=w*.86,ph=pw*plate.height/plate.width;if(ph>h*.84){ph=h*.84;pw=ph*plate.width/plate.height}ctx.drawImage(plate,w/2-pw/2,h*.54-ph/2,pw,ph);const pieces=d.pieces.filter(p=>byId[p.id]);const images=await Promise.all(pieces.map(p=>load(byId[p.id])));pieces.forEach((p,i)=>{const im=images[i],iw=w*width(p)/100,ih=iw*im.height/im.width;ctx.save();ctx.translate(w*p.x/100,h*p.y/100);ctx.rotate(p.r*Math.PI/180);ctx.drawImage(im,-iw/2,-ih/2,iw,ih);ctx.restore()});return canvas}
+let revision=0;
+async function preview(){let n=++revision;try{let c=await canvasFor(meal.dish,320,240);if(n===revision)$('dish').getContext('2d').drawImage(c,0,0)}catch{say('料理画像の読み込みに失敗しました')}}
+const c=$('scene').getContext('2d'),colors=['#d34c3e','#297967','#46528a','#9a547c'];
+function box(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function words(t,x,y,k='#fff1c2',size=7){c.font='bold '+size+'px sans-serif';c.textAlign='center';c.fillStyle=k;c.fillText(t,x,y,155)}
+function person(x,y,i,walk=false,pack=false,hand=false){
+const ink='#382a43',skin='#ffd299',coat=['#4783ab','#b74b54','#4d9063','#ee9f38','#866ac1','#ed8290'][i%6],step=walk?Math.round(Math.sin(Date.now()/90)):0;
+box(x-6,y-1,13,2,'#875b50');for(let k of [-1,1])box(x+k*3-1,y-4,3,4+k*step,ink);
+box(x-5,y-11,11,8,ink);box(x-4,y-11,9,7,coat);box(x-6,y-18,13,9,ink);box(x-5,y-16,11,6,skin);
+box(x-5,y-20,11,4,ink);box(x-6,y-18,6,4,ink);for(let k of [-1,1])box(x+k*3,y-14,1,2,ink);
+if(i%2){box(x-5,y-22,11,4,coat);box(x-7,y-19,15,2,coat)}
+box(x+5,y-(hand?15:9),3,hand?9:4,skin);if(pack){box(x+5,y-7,9,6,'#fff7db');box(x+5,y-5,9,2,'#c05137')}}
+let exit=null;
+function draw(){
+const t=Date.now(),red=colors[visiting?.color]||colors[s.color],ink='#432d3b',gold='#ffcd60',wood='#995133';
+box(0,0,200,148,'#252649');for(let i=0;i<64;i++)box(i*73%200,i*39%57,1,1,(i+Math.floor(t/600))%3?'#9589be':'#fff8cc');
+box(168,9,16,16,'#f8bf70');box(171,6,10,22,'#f8bf70');box(167,13,18,5,wood);box(172,14,5,1,'#fff9bb');
+for(let i=0;i<18;i++){let y=37+i*13%23;box(i*12,y,11,60,'#49406b');for(let j=0;j<4;j++)box(i*12+3,y+j*6+3,3,3,j%2?gold:'#786597')}
+box(0,84,200,64,'#c88c67');for(let i=0;i<9;i++)for(let j=0;j<14;j++)box(j*16-(i%2)*8,84+i*8,15,7,'#dfa57a');
+const expanded=lv()>=5, L=expanded?9:30,R=expanded?191:140;
+box(L,39,R-L,56,ink);box(L+4,43,R-L-8,48,'#f3bd75');box(L+9,47,R-L-18,29,'#693b37');
+for(let i=0;i<3;i++)box(L-5+i*5,36-i*5,R-L+10-i*10,6,red);
+if(lv()>=30)for(let i=0;i<4;i++)box(30+i*5,26-i*4,140-i*10,4,lv()>=50?gold:red);
+box(49,10,102,15,ink);box(51,12,98,11,wood);words((visiting?.shop||s.name).slice(0,11),100,20,'#fff1ca',8);
+person(80,77,0);box(74,54,13,4,'#fff7dd');box(77,51,7,4,'#fff7dd');
+for(let i=0;i<10;i++){let x=L+i*(R-L)/10;box(x,41,Math.ceil((R-L)/10)-1,9,i%2?'#fff2ce':red)}
+for(let x of [L+6,R-12]){box(x,46,8,20,ink);box(x-1,49,10,14,'#ff7e43');box(x+1,50,2,10,'#ffdf87')}
+box(L+5,75,R-L-10,17,wood);box(L+2,73,R-L-4,4,'#ffcd81');box(47,68,26,6,ink);
+for(let i=0;i<5;i++){box(48+i*5,68,4,4,'#e98c36');box(49+i*5,68,2,1,'#fff4c3');if(opened)box(48+i*5,65-(t/160+i*3)%9,2,2,'#ffe7bf')}
+words(opened?'営 業 中':'準 備 中',79,87);
+if(stage()[2])for(let j=0;j<Math.min(3,stage()[2]/4);j++){box(116+j*20,66,15,3,gold);box(122+j*20,69,3,4,wood)}
+diners.forEach((g,i)=>{const x=121+(i%4)*17,y=68+Math.floor(i/4)*24;person(x,y,g.i);box(x-7,y-4,15,5,wood);box(x-5,y-6,10,3,gold)});
+for(let [i,g] of queue.entries()){
+const x=85+i*21,y=115+4*(i%2);g.x+=(x-g.x)*.14;
+person(g.x,y,g.i,Math.abs(g.x-x)>1,false,!i&&g.state===0);
+if(!i){box(65,78,41,12,'#fff8df');words(['注文！','待ってるよ','お会計'][g.state],85,87,ink)}}
+if(exit){const d=(t-exit.at)/20;if(d<97)person(83-d,125,exit.i,true,!exit.eat);else exit=null}
+words(visiting?'食べ歩き訪問中':stage()[1]+'　'+(stage()[2]?stage()[2]+'席':'お持ち帰り'),100,141,ink,8);
+requestAnimationFrame(draw)}
+const diners=[];
+function hud(){
+const target=levels.find(a=>a[0]>lv()),g=queue[0];
+$('title').textContent=visiting?.shop||s.name;$('balance').textContent=s.coins+' G';
+$('level').textContent=visiting?'食べ歩き体験':'Lv.'+lv()+'　販売 '+s.sold+'食';
+$('goal').textContent=visiting?'無料試食':target?'あと'+((target[0]-1)*3-s.sold)+'食で改装':'最終店舗';
+$('xp').max=target?(target[0]-1)*3:1;$('xp').value=target?s.sold:1;
+$('desc').textContent='看板メニュー　'+meal.name+'　'+price()+' G'+(visiting?'':' ／ 残り'+s.stock+'食');
+$('open').hidden=!!visiting;$('open').textContent=opened?'受付終了':'開店';
+$('action').disabled=false;
+$('action').textContent=visiting?'試食して図鑑に記録':g?['注文を聞く','パックを渡す','お会計 ＋'+price()+' G'][g.state]:opened?'次のお客さんを待っています':'お店を開ける';
+if(g?.eat)$('action').textContent=['店内の注文を聞く','席に運ぶ','お会計'][g.state];
+if(!visiting&&!g&&opened)$('action').disabled=true;
+if(!visiting&&!s.stock&&(!g||g.state===0))$('action').textContent='鉄板に9食仕込む（試遊用・無料）';
+if(tab===2)panel()}
+function arrive(){if(visiting||!opened||queue.length>=5||!s.stock)return;queue.push({x:210,i:serial++%6,state:0,eat:stage()[2]>diners.length&&serial%2===1});hud()}
+$('open').onclick=()=>{opened=!opened;if(opened&&!queue.length)arrive();say(opened?'先頭のお客さんから注文を聞こう！':'新しい受付を終了しました');hud()};
+function pay(g){const old=stage()[0];s.sold++;s.coins+=price();s.fans[g.i]=(s.fans[g.i]||0)+1;s.history.unshift(names[g.i]+' ／ '+meal.name+' ＋'+price()+' G');s.history.length=Math.min(10,s.history.length);exit={...g,at:Date.now()};save();say(old!==stage()[0]?'改装完了！ '+stage()[1]:names[g.i]+'「ごちそうさま！」　'+s.fans[g.i]+'回来店');hud()}
+$('action').onclick=()=>{
+if(visiting){if(!s.book.some(a=>a.shop===meal.shop&&a.name===meal.name)){s.book.push(meal);save()}say('食べ歩き図鑑に記録しました');tab=3;panel();return}
+let g=queue[0];if(!s.stock&&(!g||!g.state)){s.stock=9;save();say('仕込み完了！');hud();return}
+if(!g){if(!opened)$('open').click();return}
+if(!g.state){g.state=1;say(names[g.i]+'「'+meal.name+'を'+(g.eat?'店内で！':'お持ち帰りで！')+'」')}
+else if(g.state===1){s.stock--;save();g.state=2;if(g.eat){queue.shift();diners.push(g);say('お席へどうぞ！');setTimeout(()=>{diners.splice(diners.indexOf(g),1);pay(g)},4500)}else say('パックを渡しました。お会計をしよう')}
+else{queue.shift();pay(g)}
+hud()};
+function elem(tag,str,click){const el=document.createElement(tag);el.textContent=str;if(click)el.onclick=click;return el}
+function row(...items){const d=elem('div','');d.className='row';d.append(...items);$('panel').append(d)}
+function panel(){
+$('panel').replaceChildren();document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i===tab?'on':'';b.hidden=!!visiting&&i!==3;b.onclick=()=>{tab=i;panel()}});
+if(tab===0){row(elem('small','研究所で保存した料理を選べます。試遊用の仕込みは無料です。'));
+for(const m of menu){const b=elem('button',m===meal?'看板メニュー':'看板にする',()=>{if(queue.length||diners.length||opened){say('受付を終了し、接客を終えてから変更できます');return}meal=m;s.menu=m.id;save();preview();panel();hud();say('看板メニューを変更しました')});row(elem('span',m.name),b)}}
+if(tab===1){const input=elem('input','');input.value=s.name;input.maxLength=11;input.setAttribute('aria-label','店名');row(input,elem('button','店名を保存',()=>{s.name=input.value.trim()||s.name;save();hud()}));row(...['朱色','深緑','藍色','藤色'].map((n,i)=>{let b=elem('button',n,()=>{s.color=i;save();panel()});b.style.background=colors[i];b.style.color='white';if(i===s.color)b.style.outline='3px solid #eaa22d';return b}));for(const [l,n,k]of levels)row(elem('small','Lv.'+l+'　'+n),elem('b',lv()>=l?'解放済み':k?k+'席':'持ち帰り'))}
+if(tab===2){row(elem('strong','累計 '+s.sold+'食　'+s.coins+' G'));for(const v of s.history)row(elem('small',v))}
+if(tab===3){
+if(visiting){const a=elem('a','自分の屋台へ');a.href='shop.html';row(a,elem('small','試食は自分の図鑑にのみ記録されます。'))}
+else row(elem('button','看板メニューの訪問URLを作る',()=>{const u=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify({shop:s.name,name:meal.name,color:s.color,dish:meal.dish}));if(meal.dish.pieces.length>100)return say('共有は素材100点までです');const f=elem('input','');f.value=u;f.readOnly=true;row(f,elem('button','コピー',async()=>{try{await navigator.clipboard.writeText(u);say('コピーしました')}catch{f.select()}}));f.select()}));
+row(elem('strong','宇宙たこ焼き食べ歩き図鑑　'+s.book.length+'品'));
+for(const v of s.book){let im=elem('img','');canvasFor(v.dish,160,120).then(a=>im.src=a.toDataURL()).catch(()=>{});row(im,elem('small',v.shop+' ／ '+v.name),elem('button',v.like?'♥':'♡',()=>{v.like=!v.like;save();panel()}))}
+}}
+if(visiting){tab=3;opened=true}
+setInterval(arrive,3900);panel();hud();preview();draw();say(visiting?'店主が共有した一皿を試食できます':'まずは開店して、最初の一食を売ろう！');
+</script></html>
