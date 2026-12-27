@@ -28,6 +28,19 @@ const qty=i=>i===4?s.batter:s.bag[i]||0
 function add(i,n){if(i===4)s.batter+=n;else s.bag[i]=qty(i)+n}
 let walkers=[],hook,auto=false
 function persist(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}}
+const camp=()=>!!sold&&!count(4)
+const readyHouse=()=>qty(0)>=3&&qty(1)>=1
+const spare=i=>Math.max(0,qty(i)-(camp()?[3,1][i]||0:0))
+const materials=()=>'木材 '+qty(0)+'/3 ・ 建築キット '+qty(1)+'/1'
+function guideHouse(k=null){
+ if(camp()&&trial&&!readyHouse())return pop('拡張体験中','通常の惑星で最初の家を完成させてください。')
+ if(camp()&&!trial){
+ let pending=s.folk.find(r=>r.job<0)
+ if(pending)return choose(pending,true)
+ }
+ if(!readyHouse())return pop('住民の家',materials()+'<br>木こりが木材を３つ、建築家が建築キットを１つ作ります。日給は１人10 Gです。',...(!trial?[['住民手帳',roster],['たこ焼き屋で稼ぐ',()=>visit(3)]]:[]))
+ pop('住民の家',materials()+'<br>木材３つと建築キット１つを使って２人用の家を建てます。移動は無料です。',[k?'ここに建てる':'建てる場所を選ぶ',()=>k?commit(4,k):place(4)])
+}
 function settle(){
  s.folk??=[];s.net??=0;s.bag??={};s.done??={};s.log??=[]
  if(trial){$('wallet').textContent='体験中';return}
@@ -38,7 +51,7 @@ function settle(){
  changed=true
  }
  let now=day(),money=cash()
- let active=s.folk.filter(r=>r.job>=0&&r.last<now)
+ let active=s.folk.filter(r=>r.job>=0&&r.last<now).sort((a,b)=>Number(!!b.firstShift)-Number(!!a.firstShift))
  if(active.length){
  let start=Math.min(...active.map(r=>r.last))+1
  for(let d=start;d<=now;d++){
@@ -48,8 +61,8 @@ function settle(){
  if(money<10){r.result='給料待ち ・ 入金後に再開';r.last=now-1;continue}
  s.net-=10;money-=10;r.purse+=10;paid+=10;r.last=d
  let [name,item,n]=jobs[r.job]
- if(Math.random()*100<Math.max(0,traits[r.trait][1]-r.heart*3)){rest++;r.result='今日はサボってお昼寝…'}
- else{add(r.job,n);working++;r.result=item+' ＋'+n}
+ if(!r.firstShift&&Math.random()*100<Math.max(0,traits[r.trait][1]-r.heart*3)){rest++;r.result='今日はサボってお昼寝…'}
+ else{delete r.firstShift;add(r.job,n);working++;r.result=item+' ＋'+n}
  }
  if(paid){s.log.unshift(new Date(d*86400000).toISOString().slice(5,10)+'　出勤 '+working+'人・サボり '+rest+'人 ／ 給料 '+paid+' G');s.log.length=Math.min(7,s.log.length)}
  if(money<10){for(let r of active)if(r.last<now){r.last=now-1;r.result='給料待ち ・ 入金後に再開'}break}
@@ -71,6 +84,16 @@ function portrait(r){
  $('body').querySelector('.face').append(cv)
 }
 function choose(r,fresh=false){
+ if(camp()&&!trial){
+ if(r.job>=0)return profile(r)
+ let [role,item,n]=jobs[r.id]
+ pop('住民がやってきました！','<span class="face"></span><b>'+r.name+' ・ '+traits[r.trait][0]+'</b><br>'+(r.id?'② 次は建築家にキットを作ってもらおう。':'① まず木こりに木材を集めてもらおう。')+'<br>最初の家が完成するまで仮住まいです。<br>初仕事は必ず成功 ・ 日給 10 G<br>残高 '+cash()+' G',
+ [role+'を任せる　'+item+' ×'+n,()=>{
+ r.job=r.id;r.newcomer=false;r.firstShift=true;save()
+ if(r.id===1)guideHouse()
+ }])
+ $('body').className='selection arrival';portrait(r);return
+ }
  let title=fresh?'住民がやってきました！':'シゴトを選ぶ'
  pop(title,'<span class="face"></span><b>'+r.name+'　'+traits[r.trait][0]+'</b><br>日給 10 G ・ '+(r.last===day()?'変更は明日から':'残高があればすぐ勤務')+'<br>サボる確率 '+Math.max(0,traits[r.trait][1]-r.heart*3)+'％　'+(fresh?'どのシゴトを任せる？':''),
  ...jobs.map(([n,item,num],i)=>[n+'｜'+item+' ×'+num,()=>{
@@ -91,7 +114,7 @@ function profile(r){
  pop(r.name+'　'+jobs[r.job][0],'<span class="face"></span>'+traits[r.trait][0]+'　'+hearts(r)+'<br>所持金 '+r.purse+' G ／ 日給 10 G<br>'+r.result+'<br>惑星の残高 '+cash()+' G',
  ['ボーナスを渡す　10 G',cash()<10?null:()=>{if(cash()>=10){s.net-=10;r.purse+=10;save()}profile(r)}],
  ['銀の小魚を贈る　残り '+qty(5)+' 匹'+(r.heart===5?'（仲良しMAX）':'　♥＋1'),!qty(5)||r.heart>=5?null:()=>{add(5,-1);r.heart++;save();profile(r)}],
- ['シゴトを変える',()=>choose(r)],['住民一覧',roster])
+ [camp()?'最初の家を建てる':'シゴトを変える',()=>camp()?guideHouse():choose(r)],['住民一覧',roster])
  portrait(r)
 }
 function roster(){
@@ -101,14 +124,14 @@ function roster(){
  ...s.folk.map(r=>[r.name+'　'+(jobs[r.job]?.[0]||'未配属')+'　♥'+r.heart+'　'+r.purse+' G',()=>profile(r)]))
 }
 function market(){
- pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。',
- ...jobs.map(([,item,,price],i)=>[item+' ×'+qty(i)+'　売る ＋'+price+' G',qty(i)?()=>{add(i,-1);s.net+=price;save();market()}:null]))
+ pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。'+(camp()?'最初の家の分は取り置きします。':'')+'',
+ ...jobs.map(([,item,,price],i)=>[item+' ×'+qty(i)+'　売る ＋'+price+' G',spare(i)?()=>{add(i,-1);s.net+=price;save();market()}:null]))
 }
 function board(){
  pop('クエスト掲示板','毎日0時に更新 ・ 素材を納品して報酬を受け取ろう。',
  ...[4,5,...[0,1,2,3,6,7].filter((_,i)=>i===day()%6)].map(i=>{
  let [,item,n,p]=jobs[i],reward=n*p+20,done=s.done[i]===day()
- return [item+' '+qty(i)+' / '+n+(done?'　達成済み':'　納品 ＋'+reward+' G'),done||qty(i)<n?null:()=>{add(i,-n);s.net+=reward;s.done[i]=day();save();board()}]
+ return [item+' '+qty(i)+' / '+n+(done?'　達成済み':'　納品 ＋'+reward+' G'),done||spare(i)<n?null:()=>{add(i,-n);s.net+=reward;s.done[i]=day();save();board()}]
  }))
 }
 function fish(){
@@ -137,23 +160,31 @@ const count=i=>Object.values(s.tiles).filter(t=>t===i).length
 function refresh(){
  sold=Number(read('nana_stall_01',{}).sold)||0
  recipes=read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-'))).length
- space=count(4)*2;want=sold+2*count(5)+4*count(7);people=Math.min(space,want)
+ space=count(4)*2
+ if(camp())s.pioneers=true
+ want=sold+2*count(5)+4*count(7)+(s.pioneers?1:0)
+ people=camp()?(s.folk?.[0]?.job===0?2:1):Math.min(space,want)
  settle()
  N=9+s.level*2
  let size=(N+1)*32
  if(canvas.width!==size){canvas.width=canvas.height=size;canvas.style.width=Math.max($('view').clientWidth,size*.96)+'px'}
- $('info').textContent='住民 '+people+' / '+space+' 人 ›'
+ $('info').textContent=camp()?'仮住まい '+people+' 人 ›':'住民 '+people+' / '+space+' 人 ›'
  $('stats').innerHTML='<span>土地 '+N+'×'+N+'</span><span>収穫 '+s.harvest+' 個</span><span>販売 '+sold+' 食</span>'
  let goal=!s.harvest?(!s.batter&&!s.ready?0:1):!recipes?2:!sold?3:!space?4:people<2?3:!count(5)?5:people<4?4:!count(6)?6:people<8?(space<=people?4:3):!count(7)?7:8
  let action=['滝で生地をくもう',s.ready?'鉄板畑でボディを収穫しよう':'鉄板畑にタネをまこう','研究所で一品保存しよう',sold?'お店で販売して移住希望者を増やそう':'たこ焼き屋で最初の一食を売ろう','住民の家を建てよう','花の公園をつくろう','マイホームを建てよう','宇宙港を建てよう','惑星の発展記録を見よう'][goal]
+ if(camp()){
+ goal=4
+ action=s.folk[0]?.job!==0?'木こりを迎えよう':s.folk[1]?.job!==1?'建築家を迎えよう':readyHouse()?'２人の家を建てよう':'日給を稼いで資材を集めよう'
+ }
+ if(goal===4&&mode===null)action+='<br>'+materials()
  $('task').innerHTML='<span>✦ '+(mode!==null?'配置中 ・ タップで中止':people>=8?'星のまち':'次の目標')+'</span>'+(mode!==null?(mode===-1?'移動する建物を選ぶ':types[mode][0]+'の場所を選ぶ'):action+'　›')
- $('task').onclick=()=>mode!==null?cancel():goal===8?report():goal>=4?place(goal):visit(goal)
+ $('task').onclick=()=>mode!==null?cancel():goal===8?report():goal===4?guideHouse():goal>=4?place(goal):visit(goal)
  $('trial').hidden=!trial
- $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
+ $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):camp()?'最初の家に木材３つと建築キット１つが必要です':want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
  draw()
 }
 function cancel(){mode=source=target=null;refresh()}
-function report(){pop('惑星の発展記録','住民 '+people+' 人 ／ 定員 '+space+' 人<br>移住待ち '+(want-people)+' 人<br>たこ焼き１食の販売で１人が移住を希望。家１軒に２人住めます。<br><br>'+types.slice(4).map(([n,r],i)=>n+'　'+(count(i+4)?count(i+4)+' 軒':r>people?r+' 人で解放':sold?'建設可能':'初売りで解放')).join('<br>'),['建てる',()=>catalog()])}
+function report(){pop('惑星の発展記録','住民 '+people+' 人 ／ '+(camp()?'仮住まい':'定員 '+space+' 人')+'<br>移住待ち '+(want-people)+' 人<br>たこ焼き１食の販売で１人が移住を希望。家１軒に２人住めます。<br><br>'+types.slice(4).map(([n,r],i)=>n+'　'+(count(i+4)?count(i+4)+' 軒':r>people?r+' 人で解放':sold?'建設可能':'初売りで解放')).join('<br>'),['建てる',()=>catalog()])}
 function visit(i){
  let [n,,d]=types[i],opts=[]
  if(i===0)opts.push(['生地をくむ（手持ち '+s.batter+'）',()=>{s.batter++;save()}])
@@ -171,15 +202,20 @@ function visit(i){
  pop(n,d,...opts)
 }
 function catalog(k=null){
- pop('建物を選ぶ',sold?'空き地に無料で建設できます。':'たこ焼き屋で１食売ると建設できます。',...types.slice(4).map(([n,r,d],j)=>{
- let i=j+4,lock=!sold?'初売り後':r>people?'住民'+r+'人':i>4&&count(i)?'建設済み':''
- return [n+' ・ '+(lock||d),lock?null:()=>k?commit(i,k):place(i)]
+ pop('建物を選ぶ',sold?'住民の家には木材と建築キットを使います。':'たこ焼き屋で１食売ると建設できます。',...types.slice(4).map(([n,r,d],j)=>{
+ let i=j+4,lock=!sold?'初売り後':camp()&&i!==4?'最初の家を建てよう':r>people?'住民'+r+'人':i>4&&count(i)?'建設済み':''
+ return [n+' ・ '+(lock||(i===4?materials():d)),lock?null:()=>i===4?guideHouse(k):k?commit(i,k):place(i)]
  }))
 }
 function place(i,k=null){source=k;mode=i;refresh()}
 function commit(i,k){
  if(k in s.tiles||!sold||i<0||(!source&&(i<4||people<types[i][1]||i>4&&count(i))))return
  let old=people,moving=!!source
+ if(!moving&&camp()&&i!==4)return
+ if(!moving&&i===4){
+ if(!readyHouse()||camp()&&s.folk[1]?.job!==1)return guideHouse(k)
+ add(0,-3);add(1,-1)
+ }
  if(source)delete s.tiles[source]
  s.tiles[k]=i;mode=source=null;save()
  $('msg').textContent=types[i][0]+(moving?'を移動しました':'が完成！')+(people>old?'　'+(people-old)+'人が移住しました！':'')
@@ -320,7 +356,7 @@ function draw(){
 }
 function center(){let v=$('view');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2}
 auto=true;let lastDay=day();setInterval(()=>{if(!trial&&lastDay!==day()){lastDay=day();closePanel();refresh()}},10000)
-window.onpageshow=()=>{if(!trial)s=read(key,s);refresh()}
+window.onpageshow=e=>{if(e.persisted&&!trial){closePanel();s=read(key,s);refresh()}}
 window.onstorage=()=>{if(!trial){s=read(key,s);closePanel();cancel()}}
 window.onresize=()=>{canvas.width=0;refresh();center()}
 refresh();center();setInterval(draw,240)
