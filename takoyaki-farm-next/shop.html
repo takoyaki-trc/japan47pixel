@@ -68,8 +68,40 @@ function food(x,y){
 frame(x-9,y-4,19,9,milk,wood);
 for(let i=-1;i<2;i++){frame(x+i*5-2,y-3,5,5,oak,wood);box(x+i*5-1,y-2,3,1,honey);box(x+i*5,y-3,2,1,'#4b8740')}}
 const inside=()=>stage()[0]>=10;
+// Load only the current shop and stages explicitly previewed by the player.
+const rooms=new Map();
+function room(tier){
+ if(!rooms.has(tier)){
+  const img=new Image(), index=levels.findIndex(v=>v[0]===tier);
+  img.src='assets/shop/0'+(index+1)+'-Lv'+String(tier).padStart(2,'0')+'.webp';
+  rooms.set(tier,img);
+ }
+ return rooms.get(tier);
+}
 function scenery(){
 const indoor=inside(),tier=stage()[0],dye=colors[visiting?.color]||colors[s.color];
+const bg=room(tier);
+if(bg.complete&&bg.naturalWidth){
+ c.drawImage(bg,0,0,256,300);
+ const title=(visiting?.shop||s.name).slice(0,11);
+ const width=Math.max(62,Array.from(title).length*8+10);
+ frame(128-width/2-1,4,width+2,16,ink);
+ frame(128-width/2,5,width,14,dye,honey);
+ words(title,128,15,milk,8);
+ const counter={1:66,5:64,10:56,20:60,30:55,50:55,99:62}[tier];
+ c.save();
+ c.beginPath();c.rect(0,0,256,counter);c.clip();
+ drawShopkeeper(counter+4);
+ c.restore();
+ if(queue.some(g=>g.state==='cook')){
+  for(const x of [69,81,93]){
+   const rise=Math.floor(Date.now()/155+x)%12;
+   box(x+rise%3,counter-6-rise,2,3,milk);
+  }
+ }
+ return;
+}
+// Keep the playable drawn shop while a background loads or is unavailable.
 if(!indoor){
 box(0,0,256,300,'#95c65d');
 for(let i=0;i<450;i++){let x=i*71%256,y=(i*43+i*i*7)%301;box(x,y,3,2,i%2?'#acd567':'#77aa50');if(i%9===0)box(x,y-2,2,3,milk)}
@@ -100,14 +132,17 @@ for(let i=0;i<5;i++){let a=left+7-i*4;frame(a,7+i*5,256-a*2,7,dye);box(a+2,8+i*5
 for(let i=0;i<10;i++){let w=(270-left*2)/10;frame(left-7+i*w,31,Math.ceil(w),9,i%2?milk:dye)}
 }else{frame(81,0,94,35,dye);for(let i=0;i<6;i++)box(82+i*15,24,1,11,ink)}
 frame(82,10,92,17,ink,honey);words((visiting?.shop||s.name).slice(0,11),128,22,milk,8);
-const cooking=queue.some(g=>g.state==='cook'),chefFrame=cooking?(Math.floor(Date.now()/450)%2?3:6):queue.some(g=>g.state==='ready')?5:0;
-if(!NanaCast.paint(c,NanaCast.chef(chefFrame),128,68,32))person(128,66,0);
+drawShopkeeper(68);
 frame(left-3,64,262-left*2,23,wood);box(left,66,256-left*2,12,honey);
 for(let i=0;i<6;i++)for(let j=0;j<2;j++){let x=78+i*6,y=66+j*6;frame(x,y,6,6,oak);box(x+1,y+1,3,1,milk)}
 food(129,71);
 for(let i=0;i<3;i++){frame(151+i*7,66,6,11,[red,milk,'#4a8f52'][i]);box(153+i*7,64,2,4,ink)}
 for(let x of [left-8,264-left])plant(x,88,true);
 for(let x of [85,96,109]){let j=Math.floor(Date.now()/170+x)%11;box(x+j%3,61-j,2,3,milk)}
+}
+function drawShopkeeper(feet){
+const cooking=queue.some(g=>g.state==='cook'),chefFrame=cooking?(Math.floor(Date.now()/450)%2?3:6):queue.some(g=>g.state==='ready')?5:0;
+if(!NanaCast.paint(c,NanaCast.chef(chefFrame),128,feet,32))person(128,feet-2,0);
 }
 const exits=[];
 function positions(){
@@ -118,7 +153,7 @@ frame(x-21,y-13,43,34,wood);frame(x-21,y-16,43,32,honey);frame(x-18,y-13,37,26,m
 box(x-2,y-8,5,6,'#49804c');box(x-3,y-10,7,3,red);
 for(let n=0;n<5;n++){const id=n*rows*2+row*2+(side===1?1:0);if(id>=cap)break;
 let [dx,dy]=[[-side*29,0],[side*29,0],[0,22],[-11,-20],[11,-20]][n];
-let a=x+dx,b=y+dy;frame(a-8,b-7,17,17,wood);frame(a-7,b-9,15,15,colors[s.color]);box(a-6,b-7,12,2,honey);res[id]={x:a,y:b,fx:x+dx*.43,fy:y+dy*.45}}
+let a=x+dx,b=y+dy;frame(a-8,b-7,17,17,wood);frame(a-7,b-9,15,15,colors[visiting?.color]||colors[s.color]);box(a-6,b-7,12,2,honey);res[id]={x:a,y:b,fx:x+dx*.43,fy:y+dy*.45}}
 }return res}
 function walk(g,x,y,dt){const d=Math.hypot(x-g.x,y-g.y),k=Math.min(1,dt*88/(d||1));g.x+=(x-g.x)*k;g.y+=(y-g.y)*k;return k===1}
 const roles=['注文受付','配膳','レジ','清掃'],crew=['あかり','ハル','みなと','すず'],fees=[0,160,240,320],tasks=['call','ready','bill','dirty'];
@@ -226,7 +261,7 @@ function draw(now=performance.now()){
  if(now-last<32)return;
  let dt=Math.min(.12,(now-last)/1000);last=now;
  scenery();places=positions();targets=[];
- frame(177,87,24,13,wood);frame(181,83,15,10,ink);box(183,85,11,3,'#a5da8f');
+ frame(177,77,24,13,wood);frame(181,73,15,10,ink);box(183,75,11,3,'#a5da8f');
  const bubbles=[];
  for(const g of queue){
   g.age+=dt;
@@ -327,9 +362,16 @@ function showStage(l){
 const d=elem('dialog',''),view=elem('canvas',''),back=elem('button','閉じる',()=>d.close());
 d.style.cssText='width:min(92vw,440px);border:0;border-radius:18px;background:#fff9e9;text-align:center;color:#384940';
 view.width=$('scene').width;view.height=$('scene').height;view.style.cssText='display:block;width:100%;image-rendering:auto;margin:10px auto';
+const renderPreview=()=>{
 previewStage=levels.find(v=>v[0]===l);
-try{scenery();positions();view.getContext('2d').drawImage($('scene'),0,0);d.append(elem('strong','Lv.'+l+' '+stage()[1]+'　'+stage()[2]+'席'),view,back)}finally{previewStage=null}
-document.body.append(d);d.onclose=()=>d.remove();d.showModal()}
+try{scenery();positions();view.getContext('2d').drawImage($('scene'),0,0);d.replaceChildren(elem('strong','Lv.'+l+' '+stage()[1]+'　'+stage()[2]+'席'),view,back)}finally{previewStage=null}
+};
+const image=room(l);
+renderPreview();
+document.body.append(d);
+d.onclose=()=>{image.removeEventListener('load',renderPreview);d.remove()};
+if(!image.complete)image.addEventListener('load',renderPreview,{once:true});
+d.showModal()}
 function bookPanel(){
  const book=elem('article','');book.className='book';$('panel').append(book);
  const locked=opened||queue.length>0;
