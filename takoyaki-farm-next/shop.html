@@ -5,12 +5,12 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}nav bu
 </style>
 <main><header><div><small><a href="planet.html" style="color:inherit">← わたしの惑星</a></small><h1 id="title"></h1></div><b id="balance"></b></header>
 <div class="row"><small id="level"></small><small id="goal"></small></div><progress id="xp"></progress>
-<nav><button>お品書き</button><button>お店づくり</button><button>売上</button><button>食べ歩き</button><button>スタッフ</button></nav><div id="status" style="text-align:center;margin:3px 0"></div><canvas id="scene" width="256" height="300" aria-label="たこ焼き屋と客席を見下ろした店内マップ。お客さんの吹き出しで接客"></canvas>
+<nav><button>お品書き</button><button>お店づくり</button><button>売上</button><button>食べ歩き</button><button>スタッフ</button></nav><div id="status" style="text-align:center;margin:3px 0"></div><canvas id="scene" width="512" height="600" aria-label="たこ焼き屋と客席を見下ろした店内マップ。お客さんの吹き出しで接客"></canvas>
 <section><canvas id="dish" width="320" height="240"></canvas><div id="desc"></div><button id="open" class="green"></button></section>
 <button id="action" class="hot"></button><p id="note" role="status"></p>
 <div id="panel"></div>
 <footer>このブラウザに試遊データを保存。惑星の所持金・収穫ボディと連動します。</footer><div class="row"><a href="planet.html">惑星へ</a><a href="lab.html">研究所で新作を作る</a></div></main>
-<script src="data/assets.js"></script><script>
+<link rel="stylesheet" href="../tako-farm-world/staff-art103.css?v=156"><div hidden id="sheet"><span class="restSprite60 staffArt103"></span></div><script src="../tako-farm-world/assets09/restaurant-art-065.js?v=065"></script><script src="js/cast.js?v=1"></script><script src="data/assets.js"></script><script>
 const $=id=>document.getElementById(id),key='nana_stall_01',A=window.ASSETS,all=Object.values(A).flat(),byId=Object.fromEntries(all.map(a=>[a.id,a])),category=id=>id.split('-')[0],width=p=>({bodies:24,toppings:16,effects:28}[category(p.id)]||20)*p.s/100;
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
 const s=read(key,{name:'星のたこ焼き屋',coins:0,sold:0,color:0,menu:'classic',history:[],book:[],fans:{},stock:0});
@@ -38,9 +38,15 @@ async function canvasFor(d,w=640,h=480){const canvas=document.createElement('can
 let revision=0;
 async function preview(){let n=++revision;try{let c=await canvasFor(meal.dish,320,240);if(n===revision)$('dish').getContext('2d').drawImage(c,0,0)}catch{say('料理画像の読み込みに失敗しました')}}
 const c=$('scene').getContext('2d'),colors=['#d34c3e','#297967','#46528a','#9a547c'];
+c.scale(2,2);c.imageSmoothingEnabled=false;
 function box(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function words(t,x,y,k='#fff1c2',size=7){c.font='bold '+size+'px sans-serif';c.textAlign='center';c.fillStyle=k;c.fillText(t,x,y,155)}
 function person(x,y,i,walk=false,pack=false,hand=false){
+if(NanaCast.paint(c,NanaCast.guest(i),x,y-(walk?Math.round(Math.sin(Date.now()/90)):0),27)){
+ if(hand){let raise=Math.round(Math.sin(Date.now()/125));box(x+7,y-16,3,8,'#593947');box(x+8,y-16,2,7,'#ffbf7e');frame(x+6,y-21+raise,6,6,'#ffd497')}
+ if(pack){box(x+4,y-8,10,6,'#fff7db');box(x+4,y-6,10,2,'#c05137')}
+ return
+}
 const ink='#382a43',skin='#ffd299',coat=['#4783ab','#b74b54','#4d9063','#ee9f38','#866ac1','#ed8290'][i%6],step=walk?Math.round(Math.sin(Date.now()/90)):0;
 box(x-6,y-1,13,2,'#875b50');for(let k of [-1,1])box(x+k*3-1,y-4,3,4+k*step,ink);
 box(x-5,y-11,11,8,ink);box(x-4,y-11,9,7,coat);box(x-6,y-18,13,9,ink);box(x-5,y-16,11,6,skin);
@@ -94,7 +100,8 @@ for(let i=0;i<5;i++){let a=left+7-i*4;frame(a,7+i*5,256-a*2,7,dye);box(a+2,8+i*5
 for(let i=0;i<10;i++){let w=(270-left*2)/10;frame(left-7+i*w,31,Math.ceil(w),9,i%2?milk:dye)}
 }else{frame(81,0,94,35,dye);for(let i=0;i<6;i++)box(82+i*15,24,1,11,ink)}
 frame(82,10,92,17,ink,honey);words((visiting?.shop||s.name).slice(0,11),128,22,milk,8);
-person(128,66,0);frame(121,42,15,6,milk);box(124,40,9,4,milk);box(124,56,9,7,milk);box(125,57,7,2,dye);
+const cooking=queue.some(g=>g.state==='cook'),chefFrame=cooking?(Math.floor(Date.now()/450)%2?3:6):queue.some(g=>g.state==='ready')?5:0;
+if(!NanaCast.paint(c,NanaCast.chef(chefFrame),128,68,32))person(128,66,0);
 frame(left-3,64,262-left*2,23,wood);box(left,66,256-left*2,12,honey);
 for(let i=0;i<6;i++)for(let j=0;j<2;j++){let x=78+i*6,y=66+j*6;frame(x,y,6,6,oak);box(x+1,y+1,3,1,milk)}
 food(129,71);
@@ -208,7 +215,9 @@ function worker(a,dt){
  }
  if(n<0&&!a.job&&!moving)return;
  const x=Math.round(a.x),y=Math.round(a.y);
- person(x,y,n<0?0:n+1,moving);frame(x-6,y-22,13,5,n<0?milk:colors[n]);box(x-3,y-9,7,6,milk);
+ const feet=y-(moving?Math.round(Math.sin(Date.now()/90)):0)
+ if(n<0)NanaCast.paint(c,NanaCast.chef(moving?1+Math.floor(Date.now()/155)%2:0),x,feet,27)
+ else NanaCast.staff(c,n,[1,2,1,3][i],x,feet,27);
  if(i===1&&a.job&&!a.pick){if(a.job.m.pic)c.drawImage(a.job.m.pic,x-12,y-16,24,18);else food(x,y-6)}
  if(i===3&&a.job)box(x+7,y-5,6,4,'#97dfe6')
 }
@@ -252,14 +261,14 @@ function draw(now=performance.now()){
   if(!queue.includes(g))continue;
   const dirty=g.state==='dirty',p=spot(g),x=dirty?p.fx:g.x,y=dirty?p.fy+16:g.y;
   if(g.state==='ask'){
-   const bx=Math.min(212,Math.max(44,x)),by=y-69;
+   const bx=Math.min(212,Math.max(44,x)),by=y-74;
    frame(bx-43,by,86,46,milk);box(bx-3,by+45,7,3,milk);box(bx-1,by+48,3,2,milk);
    if(g.m.pic)c.drawImage(g.m.pic,bx-21,by+1,42,31);else food(bx,by+17);
    c.fillStyle=ink;c.font='bold 8px sans-serif';c.fillText(g.m.name,bx,by+41,80);continue
   }
   const label={think:'…',call:'注文！',cook:'焼き中',ready:g.eat?'配膳':'お渡し',bill:'会計',dirty:'片付け'}[g.state];
   if(!label)continue;
-  frame(x-16,y-34,33,14,g.worker?milk:'#ffe282');words(label,x,y-24,ink,8);
+  frame(x-16,y-41,33,14,g.worker?milk:'#ffe282');words(label,x,y-31,ink,8);
   if(!g.worker&&tasks.includes(g.state))targets.push({g,x,y})
  }
 }
@@ -270,7 +279,7 @@ function handle(g){
 }
 $('scene').onclick=e=>{
  let r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*256/r.width,y=(e.clientY-r.top)*300/r.height;
- handle(targets.find(t=>Math.abs(t.x-x)<20&&y>=t.y-39&&y<=t.y+10)?.g)
+ handle(targets.find(t=>Math.abs(t.x-x)<20&&y>=t.y-44&&y<=t.y+10)?.g)
 };
 function restock(m){
  if(visiting)return
@@ -360,7 +369,7 @@ function staffPanel(){
   const card=elem('section',''),data=elem('div',''),role=s.team[n],active=role!==undefined,job=team[role]?.job;
   const tag=elem('b',name+'　'+roles[role??(hired(n)<0?n:tasks.findIndex((_,i)=>hired(i)<0))]);tag.style.color=colors[n];
   data.append(tag,elem('div',active?'Lv.'+(1+Math.floor(Math.min(60,s.work[n])/10))+'　担当 '+s.work[n]+'回':fees[n]+' G'));
-  card.append(data);
+  card.append(NanaCast.badge(n),data);
   if(active){
    if(opened||queue.length)card.append(elem('small',job?'接客中':'待機中'));
    else{
