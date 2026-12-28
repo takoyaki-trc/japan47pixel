@@ -130,17 +130,17 @@ function add(i,n){if(i===4)s.batter+=n;else s.bag[i]=qty(i)+n}
 let mapSize=0;let walkers=[],hook,auto=false
 function persist(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}}
 const camp=()=>!!sold&&!count(4)
-const readyHouse=()=>qty(0)>=3&&qty(1)>=1
-const spare=i=>Math.max(0,qty(i)-(camp()?[3,1][i]||0:0))
-const materials=()=>'木材 '+qty(0)+'/3 ・ 建築キット '+qty(1)+'/1'
+const readyHouse=()=>qty(0)>=3
+const spare=i=>Math.max(0,qty(i)-(camp()&&i===0?3:0))
+const materials=()=>'木材 '+qty(0)+'/3'
 function guideHouse(k=null){
  if(camp()&&trial&&!readyHouse())return pop('拡張体験中','通常の惑星で最初の家を完成させてください。')
  if(camp()&&!trial){
- let pending=s.folk.find(r=>r.job<0)
+ let pending=s.folk.find(r=>r.id<2&&r.job!==r.id)
  if(pending)return choose(pending,true)
  }
- if(!readyHouse())return pop('住民の家',materials()+'<br>斧マークの木をタップして木材３つを集めよう。建築家は建築キットを１つ作ります。日給は１人10 Gです。',...(!trial?[['住民手帳',roster],['たこ焼き屋で稼ぐ',()=>visit(3)]]:[]))
- pop('住民の家',materials()+'<br>木材３つと建築キット１つを使って２人用の家を建てます。移動は無料です。',[k?'ここに建てる':'建てる場所を選ぶ',()=>k?commit(4,k):place(4)])
+ if(!readyHouse())return pop('住民の家',materials()+'<br>斧マークの木をタップして木材３つを集めよう。建築家が指定した場所に家を建てます。日給は１人10 Gです。',...(!trial?[['住民手帳',roster],['たこ焼き屋で稼ぐ',()=>visit(3)]]:[]))
+ pop('住民の家',materials()+'<br>木材３つを使って２人用の家を建てます。移動は無料です。',[k?'ここに建てる':'建てる場所を選ぶ',()=>k?commit(4,k):place(4)])
 }
 const woodCost=i=>({4:3,5:3,6:6,7:9})[i]
 const cellXY=k=>k.split(',').map(v=>(Number(v)+s.level+1)*32)
@@ -205,10 +205,10 @@ function dispatch(k,i){
  if(!cut&&s.orders.some(o=>o.i===i&&i!==4))return pop('建設中','この施設はすでに建設中です。')
  let candidates=s.folk.filter(r=>(r.onDuty??r.job)===job&&paid(r))
  let r=candidates.find(r=>!s.orders.some(o=>o.id===r.id))
- if(!r)return pop(jobs[job][0]+'の手配',s.folk.some(v=>(v.onDuty??v.job)===job&&(v.skipped||v.result.includes('サボって'))&&v.last===day())&&!candidates.length?'今日はサボり中です。明日の勤務を待つか、別の住民を配属できます。':candidates.length?'作業中です。終わるまでお待ちください。':!sold?'まず、たこ焼き屋で１食販売して木こりを迎えよう。':'担当者の配属・日給・勤務状況を住民手帳で確認できます。転職は翌日からです。',['住民手帳',roster])
+ if(!r)return pop(jobs[job][0]+'の手配',s.folk.some(v=>(v.onDuty??v.job)===job&&(v.skipped||v.result.includes('サボって'))&&v.last===day())&&!candidates.length?'今日はサボり中です。明日の勤務を待つか、別の住民を配属できます。':candidates.length?'作業中です。終わるまでお待ちください。':!sold?'まず、たこ焼き屋で１食販売して木こりを迎えよう。':'担当者の配属・日給・勤務状況を住民手帳で確認できます。職業変更はすぐに反映されます。',['住民手帳',roster])
  if(!cut){
- if(qty(0)<woodCost(i)||i===4&&!readyHouse())return pop('資材が足りません','木をタップして木こりを呼びましょう。<br>木材 '+qty(0)+' / '+woodCost(i)+(i===4?' ・ 建築キット '+qty(1)+' / 1':''))
- add(0,-woodCost(i));if(i===4)add(1,-1)
+ if(qty(0)<woodCost(i)||i===4&&!readyHouse())return pop('資材が足りません','木をタップして木こりを呼びましょう。<br>木材 '+qty(0)+' / '+woodCost(i))
+ add(0,-woodCost(i))
  }
  let path=routeTo(r,k),now=Date.now(),arrive=now+Math.max(900,(path.length-1)*320)
  s.orders.push({k,i,cut,id:r.id,path,now,arrive,end:arrive+(cut?2600:5000)})
@@ -292,8 +292,8 @@ function settle(){
  else{
  let lumberjack=r.job===0
  delete r.firstShift
- if(!lumberjack)add(r.job,n)
- working++;r.result=lumberjack?'木をタップして伐採しよう':item+' ＋'+n
+ if(!lumberjack&&r.job!==1)add(r.job,n)
+ working++;r.result=lumberjack?'木をタップして伐採しよう':r.job===1?'建設場所を指定して仕事を依頼しよう':item+' ＋'+n
  }
  }
  if(paid){s.log.unshift(new Date(d*86400000).toISOString().slice(5,10)+'　出勤 '+working+'人・サボり '+rest+'人 ／ 給料 '+paid+' G');s.log.length=Math.min(7,s.log.length)}
@@ -319,20 +319,21 @@ function portrait(r){
 }
 function choose(r,fresh=false){
  if(camp()&&!trial){
- if(r.job>=0)return profile(r)
+ if(r.job===r.id)return profile(r)
  let [role,item,n]=jobs[r.id]
- pop('住民がやってきました！','<span class="face"></span><b>'+r.name+' ・ '+traits[r.trait][0]+'</b><br>'+(r.id?'② 次は建築家にキットを作ってもらおう。':'① まず木こりに木材を集めてもらおう。')+'<br>最初の家が完成するまで仮住まいです。<br>初仕事は必ず成功 ・ 日給 10 G<br>残高 '+cash()+' G',
- [role+'を任せる　'+(r.id?item+' ×'+n:'１本で木材 ×3'),()=>{
- r.job=r.id;r.newcomer=false;r.firstShift=true;save()
+ pop('住民がやってきました！','<span class="face"></span><b>'+r.name+' ・ '+traits[r.trait][0]+'</b><br>'+(r.id?'② 建築家に家を建ててもらおう。':'① まず木こりに木材を集めてもらおう。')+'<br>最初の家が完成するまで仮住まいです。<br>初仕事は必ず成功 ・ 日給 10 G<br>残高 '+cash()+' G',
+ [role+'を任せる　'+(r.id?'建物を建てる':'１本で木材 ×3'),()=>{
+ r.job=r.id;r.onDuty=r.id;r.newcomer=false;r.firstShift=true;save()
  if(r.id===1&&!readyHouse())pop('最初の家を建てよう','斧マークの木をタップすると、木こりが木材を３つ集めます。伐採後は３分で再生します。',['木を探す',()=>{}]);else if(r.id===1)guideHouse()
  }])
  $('body').className='selection arrival';portrait(r);return
  }
  let title=fresh?'住民がやってきました！':'シゴトを選ぶ'
- pop(title,'<span class="face"></span><b>'+r.name+'　'+traits[r.trait][0]+'</b><br>日給 10 G ・ '+(r.last===day()?'変更は明日から':'残高があればすぐ勤務')+'<br>サボる確率 '+Math.max(0,traits[r.trait][1]-r.heart*3)+'％　'+(fresh?'どのシゴトを任せる？':''),
+ pop(title,'<span class="face"></span><b>'+r.name+'　'+traits[r.trait][0]+'</b><br>日給 10 G ・ '+(r.last===day()?'変更はすぐ反映':'残高があればすぐ勤務')+'<br>サボる確率 '+Math.max(0,traits[r.trait][1]-r.heart*3)+'％　'+(fresh?'どのシゴトを任せる？':''),
  ...jobs.map(([n,item,num],i)=>[n+'｜'+(i===0?'１本で木材 ×3':item+' ×'+num),()=>{
- if(r.last===day())r.onDuty??=r.job
- r.job=i;r.newcomer=false
+ if(s.orders.some(o=>o.id===r.id))return pop('作業中です','今の作業が終わってから変更できます。',['住民手帳',roster])
+ r.job=i;r.onDuty=i;r.newcomer=false
+ if(r.last===day()&&!r.skipped&&!r.result.includes('給料待ち'))r.result='配属変更 ・ '+jobs[i][0]+'として勤務中'
  if(r.last<day())r.last=day()-1
  let more=s.folk.some(v=>v.newcomer)
  save()
@@ -362,11 +363,11 @@ function roster(){
 }
 function market(){
  pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。'+(camp()?'最初の家の分は取り置きします。':'')+'',
- ...jobs.map(([,item,,price],i)=>[item+' ×'+qty(i)+'　売る ＋'+price+' G',spare(i)?()=>{add(i,-1);s.net+=price;save();market()}:null]))
+ ...jobs.map(([,item,,price],i)=>[item+' ×'+qty(i)+'　売る ＋'+price+' G',spare(i)?()=>{add(i,-1);s.net+=price;save();market()}:null]).filter((_,i)=>i!==1))
 }
 function board(){
  pop('クエスト掲示板','毎日0時に更新 ・ 素材を納品して報酬を受け取ろう。',
- ...[4,5,...[0,1,2,3,6,7].filter((_,i)=>i===day()%6)].map(i=>{
+ ...[4,5,...[0,2,3,6,7].filter((_,i)=>i===day()%5)].map(i=>{
  let [,item,n,p]=jobs[i],reward=n*p+20,done=s.done[i]===day()
  return [item+' '+qty(i)+' / '+n+(done?'　達成済み':'　納品 ＋'+reward+' G'),done||spare(i)<n?null:()=>{add(i,-n);s.net+=reward;s.done[i]=day();save();board()}]
  }))
@@ -422,7 +423,7 @@ function refresh(){
  $('goal').innerHTML+='<br>木材 '+qty(0)+' / '+woodCost(goal)
  }
  $('trial').hidden=!trial
- $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):camp()?'最初の家に木材３つと建築キット１つが必要です':want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
+ $('msg').textContent=mode!==null?(mode===-1?'建物をタップ':'明るい空き地をタップ'):camp()?'最初の家に木材３つが必要です':want>space?'あと '+(want-space)+' 人が空き家を待っています':'施設や空き地をタップしてみよう'
  $('camera').hidden=!!brush||mode!==null
  if(brush){
  $('msg').textContent=brush==='scroll'?'地図を動かしたら道の種類を選んでください':'タップ・なぞる操作で編集できます（無料）'
@@ -798,7 +799,7 @@ $('village').onclick=roster
 const go=id=>()=>$(id).click()
 $('collect').onclick=()=>pop('収穫','生地 '+s.batter+' 個　ボディ '+bodies()+' 個<br>斧マークの木をタップすると木こりが向かいます。',['生地の滝',()=>visit(0)],[s.ready&&Date.now()>=s.ready?'鉄板畑 ・ 収穫する':'鉄板畑',()=>visit(1)])
 $('cook').onclick=()=>pop('料理・販売','累計販売 '+sold+' 食',['研究所でレシピを作る',()=>visit(2)],['たこ焼き屋を開く',()=>visit(3)],['素材市場',go('market')])
-$('plan').onclick=()=>pop('建築','土地 '+N+'×'+N+'　木材 '+qty(0)+'　建築キット '+qty(1),['建物を建てる',go('build')],['道路を敷く・撤去する',go('road')],['建物を移動',go('move')],['土地拡張',go('expand')])
+$('plan').onclick=()=>pop('建築','土地 '+N+'×'+N+'　木材 '+qty(0),['建物を建てる',go('build')],['道路を敷く・撤去する',go('road')],['建物を移動',go('move')],['土地拡張',go('expand')])
 $('funds').onclick=$('bag').onclick=()=>pop('持ち物','所持金 '+$('wallet').textContent+'<br><br>'+jobs.map(([,n],i)=>n+'　'+qty(i)+' 個').join('<br>')+'<br>ボディ残り　'+bodies()+' 個',['素材市場',go('market')],['住民の所持金・給料',roster])
 $('outing').onclick=()=>pop('おでかけ','わたしの惑星　住民 '+people+' 人',['釣り',go('fish')],['クエスト掲示板',go('board')],['素材市場',go('market')],['住民手帳',roster],['惑星の発展記録',report])
 $('help').onclick=()=>pop('わたしの惑星','旗の目標をタップすると次の作業に進めます。<br><br>マップはドラッグで移動。右の＋と−で拡大・縮小、照準で中央に戻ります。<br><br>建築から道路や建物を配置できます。道路を敷く途中で地図を動かすときは「スクロール」を選びます。<br><br>試遊データはこのブラウザに保存されます。',['次の目標へ',go('task')],['季節と時間',go('sky')])
