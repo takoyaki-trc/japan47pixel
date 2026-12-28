@@ -2,10 +2,39 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffaeb radial-gradient(#ebdcb6 1px,transparent 1px) 0 0/18px 18px;color:#384940;font: bold 15px/1.55 system-ui,sans-serif}main{max-width:520px;margin:auto;padding:14px}header,section,nav,.row{display:flex;align-items:center;gap:9px;justify-content:space-between}h1,h2,p{margin:4px 0}h1{font-size:21px}h2{font-size:16px}button,a,input,select{font:inherit;color:inherit;border:0;border-radius:13px;padding:10px;background:#fffefa;box-shadow:0 3px #d9c9a8;cursor:pointer;text-decoration:none;min-width:0}button:active,a:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.55}small{font-size:12px;color:#76664f}b{color:#a45325}section{background:#fffdf6;border-radius:18px;padding:12px;margin:12px 0;box-shadow:0 3px #e5d7b6}#scene{display:block;width:100%;image-rendering:auto;border:4px solid white;border-radius:20px;box-shadow:0 4px #d5bf91}#dish{width:29%;image-rendering:pixelated}.green,nav .on{background:#237864;color:white;box-shadow:0 4px #155544}.hot{background:#ffbd54;box-shadow:0 4px #cd7834;color:#552f22}#action{width:100%;font-size:18px}nav{margin:17px 0}nav button{flex:1;padding:9px 0;font-size:13px}#panel{padding:12px 0;overflow-wrap:anywhere}.row{margin-bottom:12px;flex-wrap:wrap}input,select{max-width:100%}progress{width:100%;accent-color:#269079;height:10px}#note{min-height:25px;text-align:center;color:#975327;font-size:13px}#balance{background:#ffe19b;border-radius:20px;padding:6px 12px;white-space:nowrap}footer{font-size:12px;margin:18px 0;color:#78674d}#desc{flex:1;overflow-wrap:anywhere}#panel img{width:64px}#panel button{font-size:13px}
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}nav button{font-size:clamp(10px,3vw,14px);padding:9px 0}#panel{scroll-margin-top:8px}.book{background:#fff2ce;border:4px double #925535;box-shadow:inset 5px 0 #b14332,0 4px #d4b887;padding:16px;border-radius:8px;color:#512d24}.book h2{text-align:center;letter-spacing:2px;color:#923525}.line{display:grid;grid-template-columns:34% 1fr;align-items:center;border-top:2px dotted #c69a6a;margin-top:12px;padding:6px 0}.line canvas{width:100%;image-rendering:pixelated}.special b{color:#b73724}.ops{display:flex;gap:6px;flex-wrap:wrap}.book button,.book a{display:inline-block;padding:7px;margin:3px 0}.book a{margin-top:14px}.book .ops button:first-child{background:#296955;color:white}section{margin:7px 0;padding:7px}#dish{width:22%}#note{margin:6px 0}#scene{max-height:65dvh;width:min(100%,55.46dvh);max-width:100%;margin:auto;touch-action:manipulation}#panel section{padding:14px}#panel section div{font-size:13px}
+nav{grid-template-columns:repeat(4,1fr)}
+nav button:nth-child(8){order:-2}nav button:nth-child(6){order:-1}
+#hall{position:relative;width:min(100%,55.46dvh);margin:auto}
+#voices{position:absolute;inset:4px;pointer-events:none;overflow:hidden;border-radius:16px}
+.voice{position:absolute;transform:translateX(-14px);width:max-content;background:#fff8e6;color:#523b2c;border:1px solid #8d6947;border-radius:7px;box-shadow:0 2px 3px #38291a44;line-height:1.35}
+.voice.right{transform:translateX(calc(14px - 100%))}
+.voice:not(.sign):after{content:"";position:absolute;top:100%;left:10px;width:7px;height:7px;background:#fff8e6;border-right:1px solid #8d6947;border-bottom:1px solid #8d6947;transform:translateY(-4px) rotate(45deg)}
+.voice.right:after{left:auto;right:10px}
+.sign{padding:2px;font-size:12px;border-radius:5px;transform:translate(3px,10px)}
+.sign.right{transform:translate(calc(-100% - 3px),10px)}
+.order{width:44px;height:44px;padding:3px;display:grid;place-items:center;z-index:2}
+.order canvas{width:35px;height:35px}
+.words{min-width:65px;max-width:112px;font:600 10px/1.35 system-ui;padding:5px 7px}
+@media(max-width:390px){.words{min-width:55px;max-width:90px;font-size:9px;padding:4px 5px}}
+.talk{width:min(92%,380px);color:#fff6da;background:#193e44;border:3px double #ffc36a;border-radius:18px;text-align:center}
+.talk::backdrop{background:#1e1315aa}
+.talk small{color:#ffdb80}.talk canvas{display:block;width:86px;margin:auto}
+.talk>p{background:#fff2d5;padding:12px;color:#533225;border-radius:10px;text-align:left;min-height:100px}
+.talk button{display:block;width:100%;margin:9px auto;color:#54322c;font-size:14px}
+.book{text-align:center;background:linear-gradient(90deg,#e5c194,#fff3d7 6%,#fff9e9 90%,#f2deba);border:6px solid #642f24;box-shadow:inset 0 0 0 2px #c89449,0 4px #361822;padding:14px}
+.book h2{font-size:21px;margin:10px auto 0}.book h3{font-size:15px;color:#843621;border-block:1px solid #c79852;padding:4px;margin:14px 0 2px}
+.book .hero,.book .item{width:100%;color:#66371e;box-shadow:none;background:none;border-radius:0;padding:6px}
+.book .hero{display:block;border:3px double #b3833f;margin:12px auto;background:#ffedbe}
+.hero>strong{display:block;background:#ab3c24;color:#ffedba;padding:4px}
+.hero canvas{width:54%;display:block;margin:auto}
+.book .item{display:flex;align-items:center;text-align:left;gap:10px;border-bottom:1px dashed #b78c59}
+.item canvas,#panel section canvas{width:32%;max-width:110px}
+.book b,.book small{display:block}.book b{font-size:15px}.book button,.book a{margin:4px;font-size:13px}.book button.item,.book button.hero{margin-inline:0;background:#ffe7b8}
+#choices{background:#edd4a8;padding:7px;border-radius:8px}
 </style>
 <main><header><div><small><a href="planet.html" style="color:inherit">← わたしの惑星</a></small><h1 id="title"></h1></div><b id="balance"></b></header>
 <div class="row"><small id="level"></small><small id="goal"></small></div><progress id="xp"></progress>
-<nav><button>お品書き</button><button>お店づくり</button><button>売上</button><button>食べ歩き</button><button>スタッフ</button></nav><div id="status" style="text-align:center;margin:3px 0"></div><canvas id="scene" width="1280" height="1500" aria-label="たこ焼き屋と客席を見下ろした店内マップ。お客さんの吹き出しで接客"></canvas>
+<nav><button>メニュー</button><button>お店づくり</button><button>売上</button><button>食べ歩き</button><button>スタッフ</button><button>仕込み</button><button>メモ</button><button>営業</button></nav><div id="status" style="text-align:center;margin:3px 0"></div><div id="hall"><canvas id="scene" width="1280" height="1500" aria-label="たこ焼き屋と客席を見下ろした店内マップ。お客さんの吹き出しで接客"></canvas><div id="voices"></div></div>
 <section><canvas id="dish" width="320" height="240"></canvas><div id="desc"></div><button id="open" class="green"></button></section>
 <button id="action" class="hot"></button><p id="note" role="status"></p>
 <div id="panel"></div>
@@ -31,7 +60,8 @@ let meal=visiting||menu.find(m=>m.id===s.menu)||classic,opened=false,queue=[],se
 const levels=[[1,'青空屋台',4],[5,'大屋台',8],[10,'街のたこ焼き屋',8],[20,'広い店内の専門店',12],[30,'大型専門店',16],[50,'たこ焼き御殿',20],[99,'宇宙一のたこ焼き屋',30]];
 let previewStage=null;
 const lv=()=>visiting&&Number.isInteger(visiting.level)?Math.max(1,Math.min(99,visiting.level)):Math.min(99,1+Math.floor(s.sold/3)),stage=()=>previewStage||levels.filter(a=>a[0]<=lv()).at(-1),names=['港の船長','星の旅人','ねぎ農家','鉄板職人','宇宙飛行士','牧場の娘'];
-const price=(m=meal)=>60+Math.min(40,m.dish.pieces.length*2);
+const price=(m=meal)=>visiting?basePrice(m):s.prices[m.id]??basePrice(m);
+const basePrice=m=>60+Math.min(40,m.dish.pieces.length*2);
 function say(t){$('note').textContent=t}
 const imCache=new Map();function load(a){if(!a)return Promise.reject(Error('素材がありません'));if(!imCache.has(a.id)){imCache.set(a.id,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{imCache.delete(a.id);reject(Error(a.name+'の画像が読み込めません'))};im.src=a.src}))}return imCache.get(a.id)}
 async function canvasFor(d,w=640,h=480){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;const a=byId[d.plate]||A.plates[0],plate=await load(a);let pw=w*.86,ph=pw*plate.height/plate.width;if(ph>h*.84){ph=h*.84;pw=ph*plate.width/plate.height}ctx.drawImage(plate,w/2-pw/2,h*.54-ph/2,pw,ph);const pieces=d.pieces.filter(p=>byId[p.id]);const images=await Promise.all(pieces.map(p=>load(byId[p.id])));pieces.forEach((p,i)=>{const im=images[i],iw=w*width(p)/100,ih=iw*im.height/im.width;ctx.save();ctx.translate(w*p.x/100,h*p.y/100);ctx.rotate(p.r*Math.PI/180);ctx.drawImage(im,-iw/2,-ih/2,iw,ih);ctx.restore()});return canvas}
@@ -193,7 +223,102 @@ function route(a,x,y){
  const lane=x<128?106:150;
  a.path=[[lane,a.y],[lane,y],[x,y]];
 }
-function changeState(g,state){g.state=state;g.age=0;hud()}
+s.affinity??={};s.notes??=[];s.prices??={};
+let paused=false,editing=false,selectedDish=null;
+const tips=[
+ 'よく焼きのボディにかつおぶしをのせて、湯気を重ねたら、香りまで届きそうだね。',
+ '青い楕円皿にイカスミブラック。紅しょうがを少し散らすと、港の夜景みたいだよ。',
+ 'ふわとろにねぎをたっぷり。仕上げはマヨネーズが好きだな。',
+ 'カリカリの上に細切りチーズとソース。木舟で食べたいね。',
+ '黒い楕円皿に激辛レッドを並べて、金のきらめきを添えたら星空みたい！',
+ 'チーズのボディに青のりとソースマヨ。白いお皿が似合うと思うな。'
+];
+function startTalk(g){
+ if(paused||visiting||s.notes.includes(g.i))return;
+ paused=true;
+ const d=elem('dialog',''),id=g.i,portrait=elem('canvas',''),name=elem('strong',''),line=elem('p',''),actions=elem('div','');
+ d.className='talk';d.oncancel=e=>e.preventDefault();
+ portrait.width=180;portrait.height=192;
+ NanaCast.paint(portrait.getContext('2d'),NanaCast.guest(id),90,190,188);
+ d.append(elem('small','💡 レシピのヒント　｜　営業を一時停止中'),portrait,name,line,actions);
+ document.body.append(d);
+ let typing;
+ function type(message,done){
+  name.textContent=names[id]+'　♥ '+s.affinity[id]+'/100';
+  line.textContent='';let i=0;
+  function finish(){clearInterval(typing);line.textContent=message;actions.replaceChildren();done()}
+  actions.replaceChildren(elem('button','▼ 全文表示',finish));
+  typing=setInterval(()=>{line.textContent=message.slice(0,++i);if(i>=message.length)finish()},38)
+ }
+ function answer(delta,reply){
+  const was=s.affinity[id];
+  s.affinity[id]=Math.max(0,Math.min(100,was+delta));
+  s.notes.push(id);save();
+  type(reply,()=>{
+   const diff=s.affinity[id]-was;
+   actions.append(elem('p','ヒントをメモしました　♥ '+(diff>0?'+':'')+diff),elem('button','営業に戻る',()=>d.close()))
+  })
+ }
+ d.onclose=()=>{clearInterval(typing);delete g.hint;d.remove();paused=false;last=performance.now();hud();if(tab===6)panel()};
+ setTimeout(()=>{
+  d.showModal();
+  type('ねえ、こんなたこ焼きはどう？　'+tips[id],()=>{
+   for(const [label,delta,reply] of [['いいね！ 研究所で試してみるよ',8,'楽しみ！ 次に来たら頼んでみるね。'],['参考にするね',2,'うん。新作ができたら教えてね。'],['ごめん、今は手が離せなくて…',-5,'あっ、忙しいところごめんね。']])
+    actions.append(elem('button',label,()=>answer(delta,reply)))
+  })
+ },650)
+}
+function greet(g){
+ const peer=g.eat&&queue.find(q=>q!==g&&q.eat&&['think','eat'].includes(q.state)&&q.seat%(stage()[2]<=8?4:6)===g.seat%(stage()[2]<=8?4:6));
+ g.line=peer?'ここ、相席いいですか？':['いい匂いだなあ。','今日は何にしようかな。','お腹ぺこぺこ！','焼きたてが楽しみ。','星の旅の途中なんだ。','このお店、気になってたの。'][g.i];
+ if(peer){peer.replyAt=peer.age+2;peer.line='…';peer.stayUntil=peer.age+4}
+}
+const bubblesByGuest=new Map();
+function showBubble(g,x,y){
+ let icon={call:'✋',cook:'🍳',ready:'🍽️',bill:'💰',dirty:'🧹'}[g.state],line='',art=false;
+ if(g.state==='think')line=g.line;
+ if(g.state==='eat')line=g.age<2?g.line:price(g.m)>basePrice(g.m)+10?'ちょっと高いかな…':price(g.m)<basePrice(g.m)-10?'お得だね！':'😋';
+ if(g.state==='leave')line='ごちそうさま！';
+ if(g.replyAt&&g.age>=g.replyAt&&['think','eat'].includes(g.state))line='どうぞ、どうぞ！';
+ if(g.state==='call'&&g.worker&&!g.worker.path.length){icon='';line='注文受付';x=g.worker.x;y=g.worker.y}
+ if(g.artLeft>0){art=true;line='';icon=''}
+ if(g.hint){icon='💡';line='';art=false}
+ if(!line&&!art&&!icon)return;
+ let el=bubblesByGuest.get(g);
+ if(!el){el=elem('span','');$('voices').append(el);bubblesByGuest.set(g,el)}
+ el.active=true;
+ const key=art?'dish'+g.m.id+!!g.m.pic:line||icon;
+ if(el.key!==key){
+  el.key=key;el.className='voice '+(art?'order':line?'words':'sign');
+  el.textContent=line||icon||'';
+  if(art){
+   const cv=elem('canvas','');cv.width=cv.height=140;cv.setAttribute('aria-label',g.m.name);
+   if(g.m.pic)cv.getContext('2d').drawImage(g.m.pic,0,17,140,105);
+   else {const ctx=cv.getContext('2d');ctx.font='70px sans-serif';ctx.fillText('🍽️',24,92)}
+   el.append(cv)
+  }
+ }
+ el.classList.toggle('right',x>128);
+ el.style.left=x/256*100+'%';el.style.bottom='calc('+((300-y+22)/3)+'% + 5px)';
+}
+function paintVoices(bubbles){
+ for(const e of bubblesByGuest.values())e.active=false;
+ for(const g of bubbles){
+  if(!queue.includes(g))continue;
+  const dirty=g.state==='dirty',p=spot(g),x=dirty?p.fx:g.x,y=dirty?p.fy+16:g.y;
+  showBubble(g,x,y);
+  if(!g.worker&&tasks.includes(g.state))targets.push({g,x,y})
+ }
+ for(const g of exits)if(g.y<270)showBubble(g,g.x,g.y);
+ for(const [g,e] of bubblesByGuest)if(!e.active){e.remove();bubblesByGuest.delete(g)}
+}
+
+function changeState(g,state){
+ g.state=state;g.age=0;delete g.replyAt;delete g.stayUntil;
+ if(state==='think')greet(g);
+ if(state==='eat')g.line=['外はカリッと！','熱々だね！','いい香り！','焼き加減が絶妙。','星まで届けたい！','また食べたいな。'][g.i];
+ hud()
+}
 function dispatch(g){
  if(!g||g.worker||!queue.includes(g))return;
  const i=tasks.indexOf(g.state),a=team[i];
@@ -218,19 +343,21 @@ function complete(a){
  if(hired(i)>=0){s.work[hired(i)]++;save()}
  if(i===0){
   const options=listed().filter(m=>available(m)>0);
-  if(!options.length){changeState(g,'call');say('売り切れです。お品書きで仕込もう')}
+  if(!options.length){changeState(g,'call');say('売り切れです。仕込みタブで準備しよう')}
   else{
    if(options.includes(meal))options.push(meal);
-   g.m=g.id===1&&options.includes(meal)?meal:options[Math.floor(Math.random()*options.length)];picture(g.m);
+   const weighted=options.flatMap(m=>Array(price(m)>basePrice(m)+10?1:price(m)<basePrice(m)-10?3:2).fill(m));
+   g.m=g.id===1&&options.includes(meal)?meal:weighted[Math.floor(Math.random()*weighted.length)];picture(g.m);
    say(names[g.i]+'「'+g.m.name+'、ひとつお願いします！」');changeState(g,'ask');
-   a.wait=2.5;return
+   g.artLeft=5;release(a);return
   }
  }else if(i===1){changeState(g,g.eat?'eat':'register');say(g.m.name+'をお渡ししました')}
  else if(i===2){
   const m=g.m,p=price(m),old=stage()[0];
   s.pans[m.id]--;s.sold++;s.coins+=p;s.revenue+=p;s.fans[g.i]=(s.fans[g.i]||0)+1;
   s.history.unshift(names[g.i]+' ／ '+m.name+' ＋'+p+' G');s.history.length=Math.min(10,s.history.length);
-  exits.push({x:g.x,y:g.y,i:g.i,eat:g.eat});
+  s.affinity[g.i]=Math.min(100,(s.affinity[g.i]||0)+3);
+  exits.push({state:"leave",x:g.x,y:g.y,i:g.i,eat:g.eat});
   if(g.eat)changeState(g,'dirty');else queue.splice(queue.indexOf(g),1);
   save();say(s.sold===1?'初売り成功！ 左上から惑星に戻って木こりを迎えよう':old!==stage()[0]?'改装完了！ '+stage()[1]:names[g.i]+'「ごちそうさま！」 ＋'+p+' G')
  }else queue.splice(queue.indexOf(g),1);
@@ -244,9 +371,8 @@ function worker(a,dt){
  const moving=a.path.length>0;
  if(moving){if(walk(a,...a.path[0],dt*(1.3+Math.min(.7,(s.work[n]||0)/90))))a.path.shift()}
  else if(a.job){
-  if(a.job.state==='ask'){a.wait-=dt;if(a.wait<=0){changeState(a.job,'cook');release(a)}}
-  else if(a.pick){a.pick=false;approach(a)}
-  else if((a.wait+=dt)>(i===3?1.3:.42))complete(a)
+  if(a.pick){a.pick=false;approach(a)}
+  else if((a.wait+=dt)>(i===3?1.3:i===0?2:.42))complete(a)
  }
  if(n<0&&!a.job&&!moving)return;
  const x=Math.round(a.x),y=Math.round(a.y);
@@ -258,13 +384,13 @@ function worker(a,dt){
 }
 function draw(now=performance.now()){
  requestAnimationFrame(draw);
- if(now-last<32)return;
+ if(paused||now-last<32)return;
  let dt=Math.min(.12,(now-last)/1000);last=now;
  scenery();places=positions();targets=[];
  frame(177,77,24,13,wood);frame(181,73,15,10,ink);box(183,75,11,3,'#a5da8f');
  const bubbles=[];
  for(const g of queue){
-  g.age+=dt;
+  g.age+=dt;if(g.artLeft>0)g.artLeft-=dt;
   const p=spot(g);
   if(g.state==='dirty'){frame(p.fx-7,p.fy-3,15,7,'#d0c4ab');bubbles.push(g);continue}
   if(g.state==='arrive'){
@@ -272,9 +398,16 @@ function draw(now=performance.now()){
    if(far&&!g.turn){
     if(walk(g,Math.abs(g.y-p.y-26)>1?117:p.x,p.y+26,dt))g.turn=true
    }else if(walk(g,!far&&Math.abs(g.y-p.y)>1?117:p.x,p.y,dt))changeState(g,'think')
-  }else if(g.state==='think'&&g.age>1.1)changeState(g,'call');
+  }else if(g.state==='think'&&g.age>Math.max(4,g.stayUntil||0))changeState(g,'call');
+  else if(g.state==='ask'&&g.artLeft<=0)changeState(g,'cook');
   else if(g.state==='cook'&&g.age>2.2)changeState(g,'ready');
-  else if(g.state==='eat'&&g.age>4.5)changeState(g,'register');
+  else if(g.state==='eat'&&g.age>2&&!g.tasted){
+   g.tasted=true;
+   s.affinity[g.i]??=Math.min(100,(s.fans[g.i]||0)*3);
+   if(!paused&&!s.notes.includes(g.i)&&(!s.notes.length||Math.random()<(s.affinity[g.i]>=40?.2:.06))){
+    g.hint=true;startTalk(g)
+   }
+  }else if(g.state==='eat'&&g.age>Math.max(4.5,g.stayUntil||0))changeState(g,'register');
   else if(g.state==='register'){
    if(g.eat&&Math.abs(p.x-128)>46&&!g.returning){
     if(walk(g,g.x,p.y+26,dt))g.returning=true
@@ -292,24 +425,11 @@ function draw(now=performance.now()){
   person(g.x,g.y,g.i,true,!g.eat)
  }
  if(!inside())for(let i=0;i<14;i++){let t=Date.now()/65+i*22;box((i*51+Math.sin(t/22)*7+256)%256,t%300,3,2,'#ffd1ca')}
- for(const g of bubbles.sort((a,b)=>Number(a.state==='ask')-Number(b.state==='ask'))){
-  if(!queue.includes(g))continue;
-  const dirty=g.state==='dirty',p=spot(g),x=dirty?p.fx:g.x,y=dirty?p.fy+16:g.y;
-  if(g.state==='ask'){
-   const bx=Math.min(212,Math.max(44,x)),by=y-74;
-   frame(bx-43,by,86,46,milk);box(bx-3,by+45,7,3,milk);box(bx-1,by+48,3,2,milk);
-   if(g.m.pic)c.drawImage(g.m.pic,bx-21,by+1,42,31);else food(bx,by+17);
-   c.fillStyle=ink;c.font='bold 8px sans-serif';c.fillText(g.m.name,bx,by+41,80);continue
-  }
-  const label={think:'…',call:'注文！',cook:'焼き中',ready:g.eat?'配膳':'お渡し',bill:'会計',dirty:'片付け'}[g.state];
-  if(!label)continue;
-  frame(x-16,y-41,33,14,g.worker?milk:'#ffe282');words(label,x,y-31,ink,8);
-  if(!g.worker&&tasks.includes(g.state))targets.push({g,x,y})
- }
+ paintVoices(bubbles)
 }
 function handle(g){
- if(!g||visiting)return;
- if(g.state==='call'&&!total())return say('仕込みが足りません。お品書きを確認してください');
+ if(!g||visiting||paused)return;
+ if(g.state==='call'&&!total())return say('仕込みが足りません。仕込みを確認してください');
  dispatch(g)
 }
 $('scene').onclick=e=>{
@@ -343,15 +463,15 @@ function hud(){
  else if(!total())action.textContent=!allowed(meal)?'研究所で一品作る':bodies()<bodyCost(meal)?'鉄板畑に戻って収穫する':'１食仕込む（ボディ '+bodyCost(meal)+' 個）';
  else if(!opened)action.textContent='お店を開ける';
  else{action.textContent=queue.length?'接客中':'お客さんを待っています';action.disabled=true}
- if([0,2,4].includes(tab))panel()
+ if([0,2,4,5].includes(tab))panel()
 }
 function arrive(){
- if(visiting||!opened||total()<=queue.filter(g=>!g.m).length||queue.filter(g=>!g.eat).length>=3)return;
+ if(paused||visiting||!opened||total()<=queue.filter(g=>!g.m).length||queue.filter(g=>!g.eat).length>=3)return;
  const free=Array.from({length:stage()[2]},(_,i)=>i).find(i=>!queue.some(g=>g.seat===i));
  const eat=free!==undefined&&serial%3!==2;
  queue.push({id:++seq,x:116,y:311,i:serial++%6,state:'arrive',age:0,seat:eat?free:-1,eat});hud()
 }
-$('open').onclick=()=>{if(!opened&&!total()){say('まずお品書きで１食仕込もう');return}opened=!opened;if(opened&&!queue.length)arrive();say(opened?'手を上げたお客さんをタップ。雇った担当は自動で動きます':'新しい受付を終了しました');hud()};
+$('open').onclick=()=>{if(!opened&&!total()){say('まず仕込みタブで１食準備しよう');return}opened=!opened;if(opened&&!queue.length)arrive();say(opened?'手を上げたお客さんをタップ。雇った担当は自動で動きます':'新しい受付を終了しました');hud()};
 $('action').onclick=()=>{
  if(visiting){if(!s.book.some(a=>a.shop===meal.shop&&a.name===meal.name)){s.book.push(meal);save()}say('食べ歩き図鑑に記録しました');tab=3;panel();return}
  const g=pending();if(g)handle(g);else if(!total()){if(allowed(meal)&&bodies()<bodyCost(meal))location.href='planet.html?field=1';else restock(meal)}else if(!opened)$('open').click()
@@ -372,37 +492,90 @@ document.body.append(d);
 d.onclose=()=>{image.removeEventListener('load',renderPreview);d.remove()};
 if(!image.complete)image.addEventListener('load',renderPreview,{once:true});
 d.showModal()}
+function goTab(i){tab=i;panel();$('panel').scrollIntoView({behavior:'smooth'})}
+function plate(m){
+ const cv=elem('canvas','');cv.width=160;cv.height=120;
+ picture(m).then(im=>{if(im)cv.getContext('2d').drawImage(im,0,0)});
+ return cv
+}
 function bookPanel(){
- const book=elem('article','');book.className='book';$('panel').append(book);
- const locked=opened||queue.length>0;
- book.append(elem('strong','鉄板畑のボディ　'+bodies()+' 個'))
- const farm=elem('a','鉄板畑へ →');farm.href='planet.html?field=1';book.append(farm)
- if(requested&&!s.list.includes(requested.id))book.append(elem('p','お品書きが満杯です。１品外してから追加してください。'))
- book.append(elem('h2','◆　たこ焼き お品書き　◆'),elem('small',locked?'受付終了後、片付けが終わると編集できます':'最大5品。おすすめは注文されやすくなります。'));
- for(const m of [meal,...listed().filter(q=>q!==meal)]){
-  const line=elem('div',''),info=elem('div',''),pic=elem('canvas','');pic.width=160;pic.height=120;
-  line.className='line'+(meal===m?' special':'');picture(m).then(im=>{if(im)pic.getContext('2d').drawImage(im,0,0)});
-  const qty=available(m);
-  info.append(elem('b',(meal===m?'★ 本日のおすすめ　':'')+m.name),elem('div',price(m)+' G　'+(qty?'残り '+qty+'食':'売り切れ')));
-  line.append(pic,info);book.append(line);
-  const controls=elem('div','');controls.className='ops';book.append(controls);
-  if(allowed(m)){
- const prep=elem('button','１食仕込む ・ '+bodyCost(m)+' 個使用',()=>restock(m))
- prep.disabled=bodies()<bodyCost(m);controls.append(prep)
- }else controls.append(elem('small','定番の仕込みは初売り後に解放'))
-  if(!locked&&m!==meal){
-   controls.append(elem('button','おすすめに',()=>{meal=m;s.menu=m.id;save();preview();hud()}),elem('button','外す',()=>{s.list=s.list.filter(id=>id!==m.id);save();hud()}))
+ const book=elem('article',''),locked=opened||queue.length>0;
+ if(locked)editing=false;
+ book.className='book';$('panel').append(book);
+ const edit=elem('button',editing?'✓ 編集完了':'✎ メニュー編集',()=>{editing=!editing;selectedDish=null;panel()});
+ book.append(locked?elem('small','営業中・閲覧のみ'):edit,elem('h2',s.name),elem('div','◆　お し な が き　◆'));
+ function entry(m,hero){
+  const slot=elem(editing?'button':'div',''),info=elem('div','');
+  slot.className=hero?'hero':'item';
+  if(hero)slot.append(elem('strong','✦　本日のおすすめ　✦'));
+  info.append(elem('b',m.name),elem('small',available(m)>0?'残り '+available(m)+' 食':'売り切れ'),elem('strong',price(m)+' G'));
+  slot.append(plate(m),info);book.append(slot);
+  if(!editing)return;
+  let hold;
+  slot.onclick=()=>{selectedDish=selectedDish===m&&!hero?null:m;panel();$('choices')?.scrollIntoView({block:'nearest'})};
+  if(!hero){
+   slot.onpointerdown=()=>{hold=setTimeout(()=>{selectedDish=m;panel()},530)};
+   slot.onpointercancel=slot.onpointerup=slot.onpointerleave=()=>clearTimeout(hold);
+   slot.oncontextmenu=e=>e.preventDefault()
   }
  }
- if(!locked){
- const extras=menu.filter(m=>allowed(m)&&!s.list.includes(m.id));
- if(extras.length){
- book.append(elem('h2','追加できる料理'));
- for(const m of extras){
-  const add=elem('button','＋ '+m.name,()=>{s.list.push(m.id);picture(m);save();hud()});add.disabled=s.list.length>=5;book.append(add)
- }}
+ entry(meal,true);
+ if(editing)book.append(elem('small','料理をタップして価格や掲載順を変更。長押しでも開けます。'));
+ for(const custom of [false,true]){
+  const list=listed().filter(m=>own.includes(m)===custom);
+  book.append(elem('h3',custom?'研究所の創作たこ焼き':'定番たこ焼き'));
+  list.forEach(m=>{
+   entry(m,false);
+   if(!editing||m!==selectedDish)return;
+   const group=elem('div','');group.id='choices';book.append(group);
+   const act=(name,fn,disabled=false)=>{const b=elem('button',name,()=>{fn();save();preview();hud()});b.disabled=disabled;group.append(b)};
+   const idx=s.list.indexOf(m.id),move=q=>{let j=s.list.indexOf(q.id);[s.list[idx],s.list[j]]=[s.list[j],s.list[idx]]};
+   group.append(elem('p','価格が低いほど選ばれやすくなります。標準 '+basePrice(m)+' G　販売 '+price(m)+' G'));
+   for(const n of [-5,5])act((n>0?'＋':'−')+'5 G',()=>s.prices[m.id]=price(m)+n,Math.abs(price(m)+n-basePrice(m))>20);
+   act('標準に戻す',()=>delete s.prices[m.id]);
+   act('おすすめに',()=>{meal=m;s.menu=m.id},meal===m);
+   for(const n of [-1,1]){
+    let q=list[list.indexOf(m)+n];
+    act(n<0?'↑ 上へ':'↓ 下へ',()=>move(q),!q)
+   }
+   const swap=q=>{
+    s.list.splice(idx,1,...(q?[q.id]:[]));
+    if(meal===m){meal=q||listed()[0];s.menu=meal.id}
+    if(q)picture(q);selectedDish=null
+   };
+   act('外す',()=>swap(null),s.list.length<=1);
+   for(const q of menu.filter(q=>allowed(q)&&!s.list.includes(q.id)))act('入替 ・ '+q.name,()=>swap(q))
+  });
+  if(!list.length)book.append(elem('small',custom?'研究所で作った一皿を登録できます':'登録なし'));
  }
- const link=elem('a','研究所で新作を作る →');link.href='lab.html';book.append(link)
+ if(editing){
+  book.append(elem('h3','料理を追加　'+s.list.length+' / 5'));
+  for(const m of menu.filter(m=>allowed(m)&&!s.list.includes(m.id))){
+   const b=elem('button','＋ '+m.name,()=>{s.list.push(m.id);picture(m);save();hud()});b.disabled=s.list.length>=5;book.append(b)
+  }
+ }
+ if(requested&&!s.list.includes(requested.id))book.append(elem('p','編集で料理を入れ替えて新作を登録しよう。'));
+ const lab=elem('a','研究所へ');lab.href='lab.html';
+ book.append(elem('div',''),elem('button','仕込みへ',()=>goTab(5)),lab,elem('button','お店づくり',()=>goTab(1)))
+}
+function prepPanel(){
+ const farm=elem('a','鉄板畑へ');farm.href='planet.html?field=1';
+ row(elem('strong','鉄板畑のボディ　'+bodies()+' 個'),farm);
+ for(const m of listed()){
+  const item=elem('section',''),info=elem('div','');
+  info.append(elem('b',m.name),elem('p','残り '+available(m)+' 食'));
+  const prep=elem('button','１食仕込む ・ '+bodyCost(m)+' 個使用',()=>restock(m));
+  prep.disabled=bodies()<bodyCost(m);
+  info.append(allowed(m)?prep:elem('small','定番の仕込みは初売り後に解放'));
+  item.append(plate(m),info);$('panel').append(item)
+ }
+ const lab=elem('a','研究所で新作を作る →');lab.href='lab.html';row(lab)
+}
+function notesPanel(){
+ row(elem('strong','お客様のヒント　'+s.notes.length+' / '+tips.length));
+ if(!s.notes.length)row(elem('p','食事中のお客様とお話しすると、レシピのヒントが残ります。'));
+ for(const i of s.notes)row(elem('b',names[i]+'　♥ '+s.affinity[i]+'/100'),elem('p',tips[i]));
+ const lab=elem('a','研究所で試す →');lab.href='lab.html';row(lab)
 }
 function staffPanel(){
  row(elem('strong','スタッフ '+s.team.length+' / 4人'),elem('small','採用費は初回のみ'));
@@ -431,9 +604,9 @@ function staffPanel(){
  row(elem('small','上から順番に採用できます。閉店後は担当を入れ替えられます。'))
 }
 function panel(){
-$('panel').replaceChildren();document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i===tab?'on':'';b.hidden=!!visiting&&i!==3;b.onclick=()=>{tab=i;panel();$("panel").scrollIntoView({behavior:"smooth"})}});
+$('panel').replaceChildren();document.querySelectorAll('nav button').forEach((b,i)=>{b.className=i===tab?'on':'';b.hidden=!!visiting&&i!==3;b.onclick=()=>{if(i===7){window.scrollTo({top:0,behavior:'smooth'});return}goTab(i)}});
 if(!visiting)row(elem('button','↑ 営業画面に戻る',()=>window.scrollTo({top:0,behavior:'smooth'})));
-if(tab===0)bookPanel();
+if(tab===0)bookPanel();if(tab===5)prepPanel();if(tab===6)notesPanel();
 if(tab===4)staffPanel();
 if(tab===1){const input=elem('input','');input.value=s.name;input.maxLength=11;input.setAttribute('aria-label','店名');row(input,elem('button','店名を保存',()=>{s.name=input.value.trim()||s.name;save();hud()}));row(...['朱色','深緑','藍色','藤色'].map((n,i)=>{let b=elem('button',n,()=>{s.color=i;save();panel()});b.style.background=colors[i];b.style.color='white';if(i===s.color)b.style.outline='3px solid #eaa22d';return b}));for(const [l,n,k]of levels)row(elem('small','Lv.'+l+'　'+n),elem('button',k+'席・見てみる',()=>showStage(l)))}
 if(tab===2){row(elem('strong','累計 '+s.sold+'食　'+s.revenue+' G'));for(const v of s.history)row(elem('small',v))}
