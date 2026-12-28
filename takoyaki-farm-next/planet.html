@@ -112,7 +112,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 <dialog id="panel"><div id="body"></div><button onclick="closePanel()">閉じる</button></dialog>
-<script>window.FARMELUNE_ART??={}</script><script src="../tako-farm-world/assets09/sprites-10.js"></script><script src="../tako-farm-world/assets09/restaurant-art-065.js?v=065"></script><script src="js/cast.js?v=1"></script><script src="../tako-farm-world/season-art-warm88.js?v=088"></script><script src="../tako-farm-world/season-art-cold88.js?v=088"></script><script>
+<script>window.FARMELUNE_ART??={}</script><script src="../tako-farm-world/assets09/sprites-10.js"></script><script src="../tako-farm-world/assets09/restaurant-art-065.js?v=065"></script><script src="js/cast.js?v=2"></script><script src="../tako-farm-world/season-art-warm88.js?v=088"></script><script src="../tako-farm-world/season-art-cold88.js?v=088"></script><script>
 const $=x=>document.getElementById(x),canvas=$('map'),ctx=canvas.getContext('2d'),key='nana_planet_01'
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const types=[
@@ -312,7 +312,7 @@ function arrival(){
 }
 function portrait(r){
  let actor=NanaCast.villager(r.id)
- if(actor){let portrait=NanaCast.avatar(actor,108);portrait.style.margin='auto';$('body').querySelector('.face').append(portrait);return}
+ if(actor){let portrait=NanaCast.avatar(actor,128);portrait.style.margin='auto';$('body').querySelector('.face').append(portrait);return}
  let cv=document.createElement('canvas');cv.width=32;cv.height=27;cv.className='portrait'
  g=cv.getContext('2d');person(16,23,0,r.id+1);g=ctx
  $('body').querySelector('.face').append(cv)
@@ -358,7 +358,7 @@ function roster(){
  ['惑星の発展記録',report],['勤務日誌',()=>pop('勤務日誌',s.log.join('<br>')||'まだ勤務記録がありません。',['住民手帳',roster])],
  ...s.folk.map(r=>[r.name+'　'+(jobs[r.onDuty??r.job]?.[0]||'未配属')+'　♥'+r.heart+'　'+r.purse+' G',()=>profile(r)]))
  const buttons=$('body').querySelectorAll('button')
- s.folk.forEach((r,i)=>buttons[i+2].prepend(NanaCast.avatar(NanaCast.villager(r.id),43)))
+ s.folk.forEach((r,i)=>buttons[i+2].prepend(NanaCast.avatar(NanaCast.villager(r.id),52)))
 }
 function market(){
  pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。'+(camp()?'最初の家の分は取り置きします。':'')+'',
@@ -406,7 +406,7 @@ function refresh(){
  settle()
  N=9+s.level*2;forest()
  let size=(N+1)*32
- if(mapSize!==size){mapSize=size;canvas.width=canvas.height=size*2;ctx.scale(2,2);ctx.imageSmoothingEnabled=false;scaleMap()}
+ if(mapSize!==size){mapSize=size;const density=Math.min(5,Math.floor(2880/size));canvas.width=canvas.height=size*density;ctx.scale(density,density);ctx.imageSmoothingEnabled=false;scaleMap()}
  $('info').textContent=camp()?'仮住まい '+people+' 人 ›':'住民 '+people+'人 ›'
  $('stats').innerHTML='<span>木材 '+qty(0)+'</span><span>土地 '+N+'×'+N+'</span><span>ボディ '+bodies()+' 個</span><span>販売 '+sold+' 食</span>'
  let goal=!s.harvest?(!s.batter&&!s.ready?0:1):!recipes?2:!sold?3:!space?4:people<2?3:!count(5)?5:people<4?4:!count(6)?6:people<8?(space<=people?4:3):!count(7)?7:8
@@ -778,7 +778,9 @@ function pinLabels(list){
 }
 function scaleMap(){
  let unit=Math.max(28,Math.min(69,(innerWidth-18)/10,Math.max(28,(innerHeight-(innerWidth>630&&innerHeight<520?144:264))/10)))
- canvas.style.width=Math.round((N+1)*unit*zoom)+'px'
+ const display=Math.round((N+1)*unit*zoom)
+ canvas.style.width=display+'px'
+ canvas.style.imageRendering=display*(window.devicePixelRatio||1)>canvas.width?'pixelated':'auto'
 }
 function magnify(z){
  let v=$('view'),old=canvas.getBoundingClientRect()
