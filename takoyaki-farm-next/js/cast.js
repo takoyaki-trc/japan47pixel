@@ -22,14 +22,18 @@ window.NanaCast=(()=>{
  function avatar(im,size){
   if(!im)return document.createElement('span')
   const img=document.createElement('img')
-  img.src=im.src;img.alt='';img.style.cssText='height:'+size+'px;width:auto;object-fit:contain;image-rendering:pixelated;flex:none'
+  img.src=im.src;img.alt='';img.style.cssText='height:'+size+'px;width:auto;object-fit:contain;image-rendering:auto;flex:none'
   return img
  }
  function paint(ctx,im,x,y,h,col=0,row=0,cols=1,rows=1){
   if(!im?.naturalWidth)return false
-  const sw=im.naturalWidth/cols,sh=im.naturalHeight/rows,w=Math.round(h*sw/sh)
-  ctx.imageSmoothingEnabled=false
-  ctx.drawImage(im,col*sw,row*sh,sw,sh,Math.round(x-w/2),Math.round(y-h),w,h)
+  const sw=im.naturalWidth/cols,sh=im.naturalHeight/rows,w=h*sw/sh
+  const density=ctx.getTransform().a
+  ctx.save()
+  ctx.imageSmoothingEnabled=h*density<sh
+  if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high'
+  ctx.drawImage(im,col*sw,row*sh,sw,sh,Math.round(x*density-w*density/2)/density,Math.round(y-h),w,h)
+  ctx.restore()
   return true
  }
  const farmer=picture('farmer',window.FARMELUNE_ART?.farmer)
@@ -40,9 +44,9 @@ window.NanaCast=(()=>{
   return paint(ctx,sheet,x,y,h,frame,row,4,20)||paint(ctx,sprite('staff',row*2+(frame?1:0)),x,y,h)
  }
  function badge(id){
-  const cv=document.createElement('canvas');cv.width=90;cv.height=123
-  cv.style.cssText='width:42px;height:57px;flex:none;image-rendering:pixelated'
-  const draw=()=>staff(cv.getContext('2d'),id,0,45,123,123)
+  const cv=document.createElement('canvas');cv.width=120;cv.height=168
+  cv.style.cssText='width:44px;height:auto;flex:none;image-rendering:auto'
+  const draw=()=>staff(cv.getContext('2d'),id,0,60,168,168)
   if(!draw())(sheet||sprite('staff',crew[id]*2))?.addEventListener('load',draw,{once:true})
   return cv
  }
