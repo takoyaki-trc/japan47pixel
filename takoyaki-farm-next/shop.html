@@ -9,20 +9,23 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}nav bu
 <section><canvas id="dish" width="320" height="240"></canvas><div id="desc"></div><button id="open" class="green"></button></section>
 <button id="action" class="hot"></button><p id="note" role="status"></p>
 <div id="panel"></div>
-<footer>このブラウザに試遊データを保存。農園の通貨・在庫とは別です。</footer><div class="row"><a href="index.html">農園へ</a><a href="lab.html">研究所で新作を作る</a></div></main>
+<footer>このブラウザに試遊データを保存。惑星の所持金・収穫ボディと連動します。</footer><div class="row"><a href="planet.html">惑星へ</a><a href="lab.html">研究所で新作を作る</a></div></main>
 <script src="data/assets.js"></script><script>
 const $=id=>document.getElementById(id),key='nana_stall_01',A=window.ASSETS,all=Object.values(A).flat(),byId=Object.fromEntries(all.map(a=>[a.id,a])),category=id=>id.split('-')[0],width=p=>({bodies:24,toppings:16,effects:28}[category(p.id)]||20)*p.s/100;
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
-const s=read(key,{name:'星のたこ焼き屋',coins:0,sold:0,color:0,menu:'classic',history:[],book:[],fans:{},stock:9});
+const s=read(key,{name:'星のたこ焼き屋',coins:0,sold:0,color:0,menu:'classic',history:[],book:[],fans:{},stock:0});
 function budget(){return s.coins+(read('nana_planet_01',{}).net||0)}
-window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});window.addEventListener('storage',e=>{if(e.key==='nana_planet_01')hud()});
-function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('note').textContent='保存できません。端末の空き容量をご確認ください'}}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});window.addEventListener('storage',e=>{if(e.key==='nana_planet_01')hud();if(e.key===key||e.key==='farmelune_takoyaki_next_recipes_v1'&&!queue.length)location.reload()});
+function save(){try{localStorage.setItem(key,JSON.stringify(s));return true}catch{$('note').textContent='保存できません。端末の空き容量をご確認ください'}}
 const classic={id:'classic',name:'すっぴん焼き',dish:{plate:'plates-01',pieces:[0,1,2,3].map(i=>({id:'bodies-01',s:85,r:0,x:23+18*i,y:49}))}};
 function standard(id,name,top){
  return {id,name,dish:{plate:classic.dish.plate,pieces:[...classic.dish.pieces,...classic.dish.pieces.map(p=>({...p,id:top,y:43,s:92}))]}}
 }
 const menu=[classic,standard('green','山盛りねぎ焼き','toppings-03'),standard('flakes','かつお節焼き','toppings-02'),...read('farmelune_takoyaki_next_recipes_v1',[]).filter(q=>q?.dish?.pieces?.some(p=>p.id?.startsWith('bodies-')))];
-let visiting=null;
+const own=menu.slice(3),requested=own.find(m=>m.id===new URLSearchParams(location.search).get('recipe'))
+ const bodyCost=m=>m.dish.pieces.filter(p=>p?.id?.startsWith('bodies-')).length
+ const bodies=()=>Math.max(0,(read('nana_planet_01',{}).harvest||0)*12-(s.bodyUsed||0))
+ let visiting=null;
 try{const v=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(typeof v.shop==='string'&&typeof v.name==='string'&&v.dish.pieces.length<=100&&v.dish.pieces.every(p=>Object.hasOwn(byId,p.id)&&[p.s,p.r,p.x,p.y].every(Number.isFinite))&&A.plates.some(a=>a.id===v.dish.plate))visiting=v}catch{}
 let meal=visiting||menu.find(m=>m.id===s.menu)||classic,opened=false,queue=[],serial=0,tab=0,notice='',timer,next=0;
 const levels=[[1,'青空屋台',4],[5,'大屋台',8],[10,'街のたこ焼き屋',8],[20,'広い店内の専門店',12],[30,'大型専門店',16],[50,'たこ焼き御殿',20],[99,'宇宙一のたこ焼き屋',30]];
@@ -115,12 +118,21 @@ const roles=['注文受付','配膳','レジ','清掃'],crew=['あかり','ハ�
 const home=[[108,103],[148,103],[180,103],[90,103]];
 const team=home.map(([x,y],i)=>({i,x,y,path:[],job:null}));
 s.team??=[];s.work??=[0,0,0,0];s.revenue??=s.coins;
-const original=menu.find(q=>q.id===s.menu)||classic;
+const legacy=!!(s.sold||s.stock||Object.values(s.pans||{}).some(n=>n>0));const original=menu.find(q=>q.id===s.menu)||classic;
 s.list=(s.list||[original.id,'classic','green','flakes']).filter((id,i,a)=>menu.some(m=>m.id===id)&&a.indexOf(id)===i).slice(0,5);
 if(!s.list.length)s.list=['classic'];
 if(!visiting&&!s.list.includes(meal.id))meal=menu.find(m=>m.id===s.list[0]);
-s.pans??={[original.id]:s.stock??9};
-for(const m of menu)s.pans[m.id]??=m.id==='green'||m.id==='flakes'?3:0;
+s.pans??={[original.id]:s.stock??0};
+for(const m of menu)s.pans[m.id]??=0;
+if(!legacy&&own.length&&!s.list.some(id=>own.some(m=>m.id===id)))s.list=[own[0].id]
+const featured=requested||(!s.sold&&own.length&&!s.list.some(id=>own.some(m=>m.id===id))?own[0]:null)
+if(!visiting&&featured&&(s.list.includes(featured.id)||s.list.length<5)){
+ if(!s.list.includes(featured.id))s.list.push(featured.id)
+ meal=featured;s.menu=meal.id
+}else if(!visiting&&!s.list.includes(meal.id))meal=menu.find(m=>m.id===s.list[0])
+const allowed=m=>own.includes(m)||s.sold>0
+const needsRecipe=()=>!s.sold&&!own.length
+
 const listed=()=>s.list.map(id=>menu.find(m=>m.id===id));
 const available=m=>s.pans[m.id]-queue.filter(g=>g.m===m&&g.state!=='dirty').length;
 const total=()=>listed().reduce((n,m)=>n+available(m),0);
@@ -178,7 +190,7 @@ function complete(a){
   s.history.unshift(names[g.i]+' ／ '+m.name+' ＋'+p+' G');s.history.length=Math.min(10,s.history.length);
   exits.push({x:g.x,y:g.y,i:g.i,eat:g.eat});
   if(g.eat)changeState(g,'dirty');else queue.splice(queue.indexOf(g),1);
-  save();say(old!==stage()[0]?'改装完了！ '+stage()[1]:names[g.i]+'「ごちそうさま！」 ＋'+p+' G')
+  save();say(s.sold===1?'初売り成功！ 左上から惑星に戻って木こりを迎えよう':old!==stage()[0]?'改装完了！ '+stage()[1]:names[g.i]+'「ごちそうさま！」 ＋'+p+' G')
  }else queue.splice(queue.indexOf(g),1);
  release(a)
 }
@@ -253,14 +265,23 @@ function draw(now=performance.now()){
 }
 function handle(g){
  if(!g||visiting)return;
- if(g.state==='call'&&!total())return restock(meal);
+ if(g.state==='call'&&!total())return say('仕込みが足りません。お品書きを確認してください');
  dispatch(g)
 }
 $('scene').onclick=e=>{
  let r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*256/r.width,y=(e.clientY-r.top)*300/r.height;
  handle(targets.find(t=>Math.abs(t.x-x)<20&&y>=t.y-39&&y<=t.y+10)?.g)
 };
-function restock(m){s.pans[m.id]+=9;save();hud();say(m.name+'を9食仕込みました')}
+function restock(m){
+ if(visiting)return
+ if(!allowed(m)){location.href='lab.html';return}
+ const n=bodyCost(m)
+ if(n>bodies()){say('ボディが足りません。惑星の鉄板畑で収穫しよう');return}
+ const old=s.bodyUsed||0
+ s.bodyUsed=old+n;s.pans[m.id]++
+ if(!save()){s.bodyUsed=old;s.pans[m.id]--;return}
+ hud();say(m.name+'を１食仕込みました。ボディ残り '+bodies()+' 個')
+}
 function hud(){
  $('status').textContent=stage()[1]+'　'+(inside()?'店内':'屋外')+' '+stage()[2]+'席　'+(visiting?'訪問中':opened?'営業中':queue.length?'閉店準備中':'準備中');
  const target=levels.find(a=>a[0]>lv()),g=pending();
@@ -274,21 +295,22 @@ function hud(){
  action.disabled=false;
  if(visiting)action.textContent='試食して図鑑に記録';
  else if(g&&!(g.state==='call'&&!total()))action.textContent=['注文を聞きに行く','料理を運ぶ','会計する','片付ける'][tasks.indexOf(g.state)]+'　'+(g.m?.name||names[g.i]);
- else if(!total())action.textContent='おすすめを9食仕込む（無料）';
+ else if(!total()&&queue.some(a=>a.m&&a.state!=='dirty')){action.textContent='注文分を準備中';action.disabled=true}
+ else if(!total())action.textContent=!allowed(meal)?'研究所で一品作る':bodies()<bodyCost(meal)?'鉄板畑に戻って収穫する':'１食仕込む（ボディ '+bodyCost(meal)+' 個）';
  else if(!opened)action.textContent='お店を開ける';
  else{action.textContent=queue.length?'接客中':'お客さんを待っています';action.disabled=true}
  if([0,2,4].includes(tab))panel()
 }
 function arrive(){
- if(visiting||!opened||!total()||queue.filter(g=>!g.eat).length>=3)return;
+ if(visiting||!opened||total()<=queue.filter(g=>!g.m).length||queue.filter(g=>!g.eat).length>=3)return;
  const free=Array.from({length:stage()[2]},(_,i)=>i).find(i=>!queue.some(g=>g.seat===i));
  const eat=free!==undefined&&serial%3!==2;
  queue.push({id:++seq,x:116,y:311,i:serial++%6,state:'arrive',age:0,seat:eat?free:-1,eat});hud()
 }
-$('open').onclick=()=>{opened=!opened;if(opened&&!queue.length)arrive();say(opened?'手を上げたお客さんをタップ。雇った担当は自動で動きます':'新しい受付を終了しました');hud()};
+$('open').onclick=()=>{if(!opened&&!total()){say('まずお品書きで１食仕込もう');return}opened=!opened;if(opened&&!queue.length)arrive();say(opened?'手を上げたお客さんをタップ。雇った担当は自動で動きます':'新しい受付を終了しました');hud()};
 $('action').onclick=()=>{
  if(visiting){if(!s.book.some(a=>a.shop===meal.shop&&a.name===meal.name)){s.book.push(meal);save()}say('食べ歩き図鑑に記録しました');tab=3;panel();return}
- const g=pending();if(g)handle(g);else if(!total())restock(meal);else if(!opened)$('open').click()
+ const g=pending();if(g)handle(g);else if(!total()){if(allowed(meal)&&bodies()<bodyCost(meal))location.href='planet.html?field=1';else restock(meal)}else if(!opened)$('open').click()
 };
 function elem(tag,str,click){const el=document.createElement(tag);el.textContent=str;if(click)el.onclick=click;return el}
 function row(...items){const d=elem('div','');d.className='row';d.append(...items);$('panel').append(d)}
@@ -302,6 +324,9 @@ document.body.append(d);d.onclose=()=>d.remove();d.showModal()}
 function bookPanel(){
  const book=elem('article','');book.className='book';$('panel').append(book);
  const locked=opened||queue.length>0;
+ book.append(elem('strong','鉄板畑のボディ　'+bodies()+' 個'))
+ const farm=elem('a','鉄板畑へ →');farm.href='planet.html?field=1';book.append(farm)
+ if(requested&&!s.list.includes(requested.id))book.append(elem('p','お品書きが満杯です。１品外してから追加してください。'))
  book.append(elem('h2','◆　たこ焼き お品書き　◆'),elem('small',locked?'受付終了後、片付けが終わると編集できます':'最大5品。おすすめは注文されやすくなります。'));
  for(const m of [meal,...listed().filter(q=>q!==meal)]){
   const line=elem('div',''),info=elem('div',''),pic=elem('canvas','');pic.width=160;pic.height=120;
@@ -310,13 +335,16 @@ function bookPanel(){
   info.append(elem('b',(meal===m?'★ 本日のおすすめ　':'')+m.name),elem('div',price(m)+' G　'+(qty?'残り '+qty+'食':'売り切れ')));
   line.append(pic,info);book.append(line);
   const controls=elem('div','');controls.className='ops';book.append(controls);
-  controls.append(elem('button','＋9食 仕込む',()=>restock(m)));
+  if(allowed(m)){
+ const prep=elem('button','１食仕込む ・ '+bodyCost(m)+' 個使用',()=>restock(m))
+ prep.disabled=bodies()<bodyCost(m);controls.append(prep)
+ }else controls.append(elem('small','定番の仕込みは初売り後に解放'))
   if(!locked&&m!==meal){
    controls.append(elem('button','おすすめに',()=>{meal=m;s.menu=m.id;save();preview();hud()}),elem('button','外す',()=>{s.list=s.list.filter(id=>id!==m.id);save();hud()}))
   }
  }
  if(!locked){
- const extras=menu.filter(m=>!s.list.includes(m.id));
+ const extras=menu.filter(m=>allowed(m)&&!s.list.includes(m.id));
  if(extras.length){
  book.append(elem('h2','追加できる料理'));
  for(const m of extras){
@@ -365,5 +393,5 @@ row(elem('strong','宇宙たこ焼き食べ歩き図鑑　'+s.book.length+'品')
 for(const v of s.book){let im=elem('img','');canvasFor(v.dish,160,120).then(a=>im.src=a.toDataURL()).catch(()=>{});row(im,elem('small',v.shop+' ／ '+v.name),elem('button',v.like?'♥':'♡',()=>{v.like=!v.like;save();panel()}))}
 }}
 if(visiting){tab=3;opened=true}
-setInterval(arrive,3900);panel();hud();preview();draw();say(visiting?'店主が共有した一皿を試食できます':'「スタッフ」で注文係を無料で雇えます');
+setInterval(arrive,3900);panel();hud();preview();draw();say(visiting?'店主が共有した一皿を試食できます':needsRecipe()&&!total()?'研究所で最初のレシピを保存しよう':!total()?'仕込みに必要なボディは鉄板畑で収穫できます':'「スタッフ」で注文係を無料で雇えます');
 </script></html>
