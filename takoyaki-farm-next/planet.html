@@ -112,7 +112,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 <dialog id="panel"><div id="body"></div><button onclick="closePanel()">閉じる</button></dialog>
-<script src="../tako-farm-world/season-art-warm88.js?v=088"></script><script src="../tako-farm-world/season-art-cold88.js?v=088"></script><script>
+<script>window.FARMELUNE_ART??={}</script><script src="../tako-farm-world/assets09/sprites-10.js"></script><script src="../tako-farm-world/assets09/restaurant-art-065.js?v=065"></script><script src="js/cast.js?v=1"></script><script src="../tako-farm-world/season-art-warm88.js?v=088"></script><script src="../tako-farm-world/season-art-cold88.js?v=088"></script><script>
 const $=x=>document.getElementById(x),canvas=$('map'),ctx=canvas.getContext('2d'),key='nana_planet_01'
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const types=[
@@ -127,7 +127,7 @@ const names='コハク ミナモ ユズ ナギ フウ ソラ ミツバ アオ �
 const day=()=>Math.floor((Date.now()+32400000)/86400000),cash=()=>Number(read('nana_stall_01',{}).coins||0)+s.net
 const qty=i=>i===4?s.batter:s.bag[i]||0
 function add(i,n){if(i===4)s.batter+=n;else s.bag[i]=qty(i)+n}
-let walkers=[],hook,auto=false
+let mapSize=0;let walkers=[],hook,auto=false
 function persist(){if(!trial)try{localStorage.setItem(key,JSON.stringify(s))}catch{alert('保存できません。ブラウザの設定をご確認ください。')}}
 const camp=()=>!!sold&&!count(4)
 const readyHouse=()=>qty(0)>=3&&qty(1)>=1
@@ -176,7 +176,7 @@ function forest(){
  if(changed){stamp='';persist()}
 }
 function routeTo(r,k){
- let [X,Y]=cellXY(k),[sx,sy]=walk(Math.floor(Date.now()/200),r.id+1,canvas.width)
+ let [X,Y]=cellXY(k),[sx,sy]=walk(Math.floor(Date.now()/200),r.id+1,mapSize)
  let starts=[]
  for(let y=-s.level;y<9+s.level;y++)for(let x=-s.level;x<9+s.level;x++){
  let v=x+','+y
@@ -258,9 +258,9 @@ function workArt(t){
  for(let i=0;i<Math.floor(p*6);i++)box(X-14,Y+4-i*4,29,4,'#f5c178')
  }
  person(x,y,t,o.id+1)
- R(x-7,y-19,15,3,o.cut?'#e45639':'#ffce4c')
+ 
  let up=p&&t%2?-6:0
- R(x+6,y-12+up,2,9,'#865338');box(x+4,y-14+up,7,5,'#dddde0')
+ R(x+9,y-12+up,2,9,'#865338');box(x+7,y-14+up,7,5,o.cut?'#b3e3ec':'#ffce4c')
  box(X-15,Y-17,31,5,'#473432');R(X-14,Y-16,Math.round(29*p),3,'#ffd469')
  }
  if(s.orders.length&&!brush&&mode===null)$('msg').textContent=s.orders.map(o=>s.folk[o.id].name+' '+(now<o.arrive?'移動中':o.cut?'伐採中':'建設中')+' '+Math.max(0,Math.ceil((o.end-now)/1000))+'秒').join('　')
@@ -311,6 +311,8 @@ function arrival(){
  if(r)choose(r,true)
 }
 function portrait(r){
+ let actor=NanaCast.villager(r.id)
+ if(actor){let portrait=NanaCast.avatar(actor,108);portrait.style.margin='auto';$('body').querySelector('.face').append(portrait);return}
  let cv=document.createElement('canvas');cv.width=32;cv.height=27;cv.className='portrait'
  g=cv.getContext('2d');person(16,23,0,r.id+1);g=ctx
  $('body').querySelector('.face').append(cv)
@@ -355,6 +357,8 @@ function roster(){
  pop('住民手帳　'+s.folk.length+' 人','毎日0時（日本時間）に更新。休んだ日も給料を支払います。残高不足なら仕事を休止し、入金後に当日分から再開。♥１つでサボる確率が３ポイント下がります。<br>１日分の給料 '+s.folk.filter(r=>r.job>=0).length*10+' G ／ 残高 '+cash()+' G',
  ['惑星の発展記録',report],['勤務日誌',()=>pop('勤務日誌',s.log.join('<br>')||'まだ勤務記録がありません。',['住民手帳',roster])],
  ...s.folk.map(r=>[r.name+'　'+(jobs[r.onDuty??r.job]?.[0]||'未配属')+'　♥'+r.heart+'　'+r.purse+' G',()=>profile(r)]))
+ const buttons=$('body').querySelectorAll('button')
+ s.folk.forEach((r,i)=>buttons[i+2].prepend(NanaCast.avatar(NanaCast.villager(r.id),43)))
 }
 function market(){
  pop('素材市場　'+cash()+' G','素材を１つずつ売れます。お金はたこ焼き屋と共通です。'+(camp()?'最初の家の分は取り置きします。':'')+'',
@@ -402,7 +406,7 @@ function refresh(){
  settle()
  N=9+s.level*2;forest()
  let size=(N+1)*32
- if(canvas.width!==size){canvas.width=canvas.height=size;scaleMap()}
+ if(mapSize!==size){mapSize=size;canvas.width=canvas.height=size*2;ctx.scale(2,2);ctx.imageSmoothingEnabled=false;scaleMap()}
  $('info').textContent=camp()?'仮住まい '+people+' 人 ›':'住民 '+people+'人 ›'
  $('stats').innerHTML='<span>木材 '+qty(0)+'</span><span>土地 '+N+'×'+N+'</span><span>ボディ '+bodies()+' 個</span><span>販売 '+sold+' 食</span>'
  let goal=!s.harvest?(!s.batter&&!s.ready?0:1):!recipes?2:!sold?3:!space?4:people<2?3:!count(5)?5:people<4?4:!count(6)?6:people<8?(space<=people?4:3):!count(7)?7:8
@@ -471,26 +475,26 @@ function commit(i,k){
 }
 canvas.onclick=e=>{
  if(brush)return
- let r=canvas.getBoundingClientRect(),a=v=>Math.floor(v*canvas.width/r.width/32-.5)-s.level,x=a(e.clientX-r.left),y=a(e.clientY-r.top)
+ let r=canvas.getBoundingClientRect(),a=v=>Math.floor(v*mapSize/r.width/32-.5)-s.level,x=a(e.clientX-r.left),y=a(e.clientY-r.top)
  if(mode===null){
  let k=x+','+y
  if(atSite(k))return
  if(standing(k))return dispatch(k,-1)
  if(!(k in s.tiles)){
- let crown=s.trees.find(v=>{if(!v.k||v.until)return false;let [u,w]=cellXY(v.k);return Math.abs((e.clientX-r.left)*canvas.width/r.width-u)<16&&Math.abs((e.clientY-r.top)*canvas.width/r.height-w+5)<16})
+ let crown=s.trees.find(v=>{if(!v.k||v.until)return false;let [u,w]=cellXY(v.k);return Math.abs((e.clientX-r.left)*mapSize/r.width-u)<16&&Math.abs((e.clientY-r.top)*mapSize/r.height-w+5)<16})
  if(crown)return dispatch(crown.k,-1)
  }
  let stump=s.trees.find(a=>a.k===k&&a.until)
  if(stump)return pop('切り株','再生まであと '+Math.max(0,Math.ceil((stump.until-Date.now())/1000))+' 秒。ここに建設すると別の空き地に生えます。',['ここに建てる',()=>catalog(k)])
  }
  if(!trial&&mode===null){
- let px=(e.clientX-r.left)*canvas.width/r.width,py=(e.clientY-r.top)*canvas.width/r.width
- let hit=walkers.find(w=>Math.abs(px-w.x)<=12&&Math.abs(py-w.y+10)<=14)
+ let px=(e.clientX-r.left)*mapSize/r.width,py=(e.clientY-r.top)*mapSize/r.width
+ let hit=walkers.find(w=>Math.abs(px-w.x)<=12&&Math.abs(py-w.y+12)<=15)
  if(hit)return profile(s.folk[hit.j-1])
  }
  if([x,y].some(v=>v< -s.level||v>=9+s.level))return
  if(mode===null&&!(x+','+y in s.tiles)){
- let px=(e.clientX-r.left)*canvas.width/r.width,py=(e.clientY-r.top)*canvas.width/r.width
+ let px=(e.clientX-r.left)*mapSize/r.width,py=(e.clientY-r.top)*mapSize/r.width
  let hits=Object.keys(s.tiles).map(k=>{let [a,b]=k.split(',').map(Number);return {a,b,d:Math.abs(px-(a+s.level+1)*32),v:py-(b+s.level+1)*32}}).filter(q=>q.d<=26&&q.v>=-29&&q.v<=36).sort((a,b)=>Math.hypot(a.d,a.v)-Math.hypot(b.d,b.v))
  if(hits.length){x=hits[0].a;y=hits[0].b}
  }
@@ -544,7 +548,7 @@ function sky(){
 }
 $('sky').onclick=()=>pop('季節と時間','日本時間に合わせて６時間ごとに季節が巡ります。景色のお試し中も勤務や収穫の時刻は変わりません。',...[[null,'現在の時刻に戻す'],[2,'冬の夜　0〜6時'],[7,'春の朝　6〜10時'],[11,'春の昼　10〜12時'],[14,'夏の昼　12〜18時'],[20,'秋の夜　18〜24時']].map(([h,n])=>[n,()=>{preview=h;draw()}]))
 function scenery(){
- let w=canvas.width,parts=artBook[season]||{},cold=season==='winter'
+ let w=mapSize,parts=artBook[season]||{},cold=season==='winter'
  bg.width=bg.height=w;g=bg.getContext('2d');g.imageSmoothingEnabled=false
  R(0,0,w,w,({winter:'#e4eaf0',spring:'#a4bd88',summer:'#8fa77a',autumn:'#b3b18a'})[season])
  if(parts.grass){
@@ -568,7 +572,7 @@ function scenery(){
  let p=((x-s.level)*379+(y-s.level)*661+(x-s.level)*(y-s.level)*79+3144)%13
  if(p<4&&parts.flowers)g.drawImage(parts.flowers,a-11,b-9,22,19)
  }
- paths.length=0
+ walkingLanes();paths.length=0
  let seen=new Set()
  function visitRoad(k,route){
  seen.add(k);route.push(k)
@@ -593,15 +597,15 @@ function scenery(){
 }
 function lights(list,t){
  if(phase==='夜'){
- R(0,0,canvas.width,canvas.height,'#10164070')
+ R(0,0,mapSize,mapSize,'#10164070')
  for(let a of list)if(!a.compact&&[2,3,4,6].includes(a.i)){
  let x=a.x,y=a.y+3
  for(let i=4;i>0;i--)O(x,y,i*7,i*5,'#ffbe4211')
  for(let dx of [-14,14]){R(x+dx-3,y-4,6,7,'#ffce5d');R(x+dx-2,y-3,4,4,'#fff2aa');R(x+dx,y-4,1,7,'#a46635')}
  }
- }else if(phase==='朝')R(0,0,canvas.width,canvas.height,'#ffe5a022')
+ }else if(phase==='朝')R(0,0,mapSize,mapSize,'#ffe5a022')
  if(season!=='summer')for(let j=0;j<28;j++){
- let w=canvas.width,x=(j*73+Math.round(4*Math.sin(t/5+j))+w)%w,y=(j*j*29+t*(j%2+1))%w
+ let w=mapSize,x=(j*73+Math.round(4*Math.sin(t/5+j))+w)%w,y=(j*j*29+t*(j%2+1))%w
  R(x,y,2,j%2+1,season==='winter'?'#fff':season==='spring'?'#ffc2cb':'#ffad51')
  }
 }
@@ -616,7 +620,7 @@ function roadMode(v){
 $('road').onclick=()=>roadMode('path')
 for(let b of $('tools').children)b.onclick=()=>roadMode(b.dataset.kind)
 function paint(e){
- let r=canvas.getBoundingClientRect(),cell=v=>Math.floor(v*canvas.width/r.width/32-.5)-s.level
+ let r=canvas.getBoundingClientRect(),cell=v=>Math.floor(v*mapSize/r.width/32-.5)-s.level
  let x=cell(e.clientX-r.left),y=cell(e.clientY-r.top)
  if([x,y].some(v=>v< -s.level||v>=9+s.level))return
  let [a,b]=stroke.last||[x,y]
@@ -637,13 +641,35 @@ canvas.onpointerdown=e=>{
 }
 canvas.onpointermove=e=>{if(stroke?.id===e.pointerId)paint(e)}
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(stroke?.id===e.pointerId){stroke=null;forest();persist();$('goal').textContent='道路づくり　'+Object.keys(s.roads).length+' マス　｜　完了する'}}
+const meadow=[]
+function walkingLanes(){
+ meadow.length=0
+ for(let y=0;y<N;y++){
+ let line=[]
+ function finish(){
+ if(line.length>=2)meadow.push(line.concat(line.slice(1,-1).reverse()))
+ line=[]
+ }
+ for(let x=0;x<N;x++){
+ let k=[x-s.level,y-s.level].join(',')
+ if(blocked(k)||standing(k)||s.tiles[[x-s.level,y-s.level-1].join(',')]<4)finish()
+ else line.push(k)
+ }
+ finish()
+ }
+ meadow.sort((a,b)=>b.length-a.length)
+}
 function walk(t,j,w){
  let route=paths[j%paths.length]
+ if(!route||Math.floor(j/paths.length)>=Math.max(1,Math.floor(route.length/3)))route=meadow[j%meadow.length]||route
  if(!route)return [w/2+Math.round(6*Math.sin(t/12)),w/2+Math.abs((t*2+j*41)%360-180)-90]
  let f=(t+j*19)/16,i=Math.floor(f),p=route[i%route.length].split(',').map(Number),q=route[(i+1)%route.length].split(',').map(Number)
  return p.map((v,k)=>Math.round((v+(q[k]-v)*(f-i)+s.level+1)*32)+(k?7:0))
 }
 function person(x,y,t,j){
+ const image=j<0?NanaCast.chef(0):j===0?NanaCast.farmer:NanaCast.villager(j-1)
+ if(NanaCast.paint(g,image,x,y-(t%2),j<0?23:26))return
+ 
  let hair=['#723937','#39364e','#a45942','#a63c57'][j%4],coat=['#347993','#df6749','#804b93','#e99944'][j%4]
  O(x,y,6,2,'#69774588');box(x-4,y-4,4,5-t%2,ink);box(x+1,y-4,4,4+t%2,ink)
  y-=t%2;box(x-5,y-9,11,7,coat);R(x-2,y-7,3,4,cream);O(x,y-13,6,6,ink);O(x,y-13,5,5,hair)
@@ -673,7 +699,7 @@ function art(x,y,i,t){
  let roof=i===3?['#942f28','#dc4635','#ff7952']:i===2?['#244160','#35749a','#65b2bc']:i===6?['#643052','#a14c75','#df7c91']:['#7f392a','#bf5b31','#fc9a4d']
  box(x-21,y-12,43,28,'#ab6034');box(x-19,y-10,39,23,'#ffdb95')
  for(let k=-18;k<19;k+=6)R(x+k,y-10,1,22,'#e6ac6b')
- if(i===3){box(x-18,y-8,37,18,'#523331');person(x,y+11,0,0);box(x-24,y+5,49,11,'#b45b36');R(x-22,y+6,45,2,gold);for(let k=-3;k<=3;k++)O(x+k*5,y+5,2,2,'#f79639')}
+ if(i===3){box(x-18,y-8,37,18,'#523331');person(x,y+11,0,-1);box(x-24,y+5,49,11,'#b45b36');R(x-22,y+6,45,2,gold);for(let k=-3;k<=3;k++)O(x+k*5,y+5,2,2,'#f79639')}
  else{box(x-6,y-3,13,18,'#99502f');R(x-4,y,9,5,'#523a39');R(x+3,y+7,2,2,gold)
  for(let k of [-14,14]){box(x+k-4,y-3,9,11,'#6bb7c2');R(x+k,y-2,1,9,ink);R(x+k-3,y+2,7,1,ink);R(x+k-3,y-2,3,2,'#c5eeea')}}
  for(let j=0;j<6;j++){let a=14+j*2;box(x-a,y-26+j*3,a*2+1,6,roof[0]);R(x-a+1,y-25+j*3,a*2-1,3,roof[1]);for(let k=-a+2;k<a;k+=5)R(x+k,y-25+j*3,3,1,roof[2])}
@@ -682,7 +708,7 @@ function art(x,y,i,t){
  bush(x-21,y+12);bush(x+21,y+12)
 }
 function draw(){
- walkers=[];let t=Math.floor(Date.now()/200),w=canvas.width,h=w/2
+ walkers=[];let t=Math.floor(Date.now()/200),w=mapSize,h=w/2
  sky();sea()
  if(s.ready&&Date.now()>=s.ready&&$('goal').textContent.includes('鉄板畑で育成中'))$('goal').innerHTML=$('goal').innerHTML.replace('鉄板畑で育成中','鉄板畑でボディを収穫しよう')
  let amount=s.ready&&Date.now()>=s.ready?'12':''
@@ -706,7 +732,7 @@ function draw(){
  }else for(let j=0;j<=Math.min(people,16);j++){
  if(s.orders.some(o=>o.id===j-1))continue
  let [x,y]=walk(t,j,w)
- if(!standing([Math.round(x/32)-1-s.level,Math.round(y/32)-1-s.level].join(','))&&list.every(a=>Math.abs(a.x-x)>23||Math.abs(a.y-y)>26)){
+ if(!walkers.some(v=>Math.abs(v.x-x)<14&&Math.abs(v.y-y)<17)&&!standing([Math.round(x/32)-1-s.level,Math.round(y/32)-1-s.level].join(','))&&list.every(a=>Math.abs(a.x-x)>23||Math.abs(a.y-y)>26)){
  person(x,y,t,j)
  if(j&&!trial)walkers.push({x,y,j})
  }
@@ -744,9 +770,9 @@ function pinLabels(list){
  if(standing(above.join(','))||atSite(above.join(','))){
  above[1]+=2
  if(standing(above.join(','))||atSite(above.join(','))||above.join(',') in s.tiles)continue
- p.style.top=(a.y+22)*100/canvas.height+'%';p.style.transform='translateX(-50%)';p.classList.add('under')
+ p.style.top=(a.y+22)*100/mapSize+'%';p.style.transform='translateX(-50%)';p.classList.add('under')
  }
- p.style.left='clamp(40px,'+a.x*100/canvas.width+'%,100% - 40px)';if(!p.style.top)p.style.top=(a.y-28)*100/canvas.height+'%'
+ p.style.left='clamp(40px,'+a.x*100/mapSize+'%,100% - 40px)';if(!p.style.top)p.style.top=(a.y-28)*100/mapSize+'%'
  $('pins').append(p)
  }
 }
@@ -779,7 +805,7 @@ function center(){let v=$('view');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v
 auto=true;let lastDay=day();setInterval(()=>{if(!trial&&lastDay!==day()){lastDay=day();closePanel();refresh()}},10000)
 window.onpageshow=e=>{if(e.persisted&&!trial){closePanel();s=read(key,s);refresh()}}
 window.onstorage=()=>{if(!trial){s=read(key,s);closePanel();cancel()}}
-window.onresize=()=>{canvas.width=0;refresh();center()}
+window.onresize=()=>{mapSize=0;refresh();center()}
 refresh();center();setInterval(advance,140)
 if(new URLSearchParams(location.search).has('field')){
  history.replaceState(null,'',location.pathname)
